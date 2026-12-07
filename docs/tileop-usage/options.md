@@ -6,6 +6,21 @@
 本文中的 API、字段和合法组合以当前仓库为准；具体矩阵操作是否支持某个属性，还必须同时
 满足对应的 `TMATMUL*`、`TGEMV*` 操作页约束。
 
+## Scalar conversion 舍入选择
+
+`linx_cvt` / `linx_cvt_as` 的调用语法、默认值、支持类型与编译器要求见
+[Janus scalar conversion](scalar-conversion.md)。其历史 `pto::LINX_*`
+selector 不是 `CORE_STATE.FRM` 或 ASL public conversion ordinal，跨空间时
+必须按行为显式转换；映射表见该页。
+
+## Local TIMG2COL
+
+Local `TIMG2COL` 不使用 `fixp::Options`。基础重载从 `dst.GetValidRow()`
+读取四 PE 共同的核心总行数；显式 `groupRows` 重载才允许 `dst` 保存各 PE
+各自的分片行数。四 PE 均执行 producer，只有非空分片可消费输出。
+完整 shape 表、避免 unsigned 下溢的计算和 17 行尾分片示例见
+[Local TIMG2COL 调用契约](../block/TIMG2COL.md#local-输出的协作与消费契约issue-323)。
+
 ## TCMP 窄列 carrier
 
 `fixp::Options` 不改变 `TCMP` 的 source carrier。构造参数 `(rows, 1)`
@@ -13,12 +28,19 @@
 的 packed / one-column source 不能混用，编译期诊断见
 [TCMP 约束](elementwise-tile-tile/logical/TCMP.md)。
 
+## 列 ARG 归约输出形状
+
+[TCOLARGMAX](reduce-and-expand/column/TCOLARGMAX.md) 与
+[TCOLARGMIN](reduce-and-expand/column/TCOLARGMIN.md) 直接从源有效列数 `C`
+推导 U32 输出的有效形状 `1 × C`。RowMajor 保留源行 pitch，M16 输出物理列数为
+`align_up(C, 2)`，M32 为 `C`。成功调用后，动态目的有效维度会更新为归约的结果。
+这些操作的接口没有 `fixp::Options` 参数。
+
 ## 实验性 PredicateCell adapters
 
 `predicate::compare_scalar` 的强类型结果可以直接供给
-`predicate::scatter`，或作为 `predicate::atomic_add<Invert>` 的
-ExecutionMask。`Invert` 是编译期布尔参数，默认 false，不属于
-`fixp::Options`。显式 `logical_and/or/xor` 组合产生 U8-basis PredicateCell，
+`predicate::scatter`；旧的实验性 `predicate::atomic_add` 已退役，公共 ExecutionMask 接口见 #353。
+显式 `logical_and/or/xor` 组合产生 U8-basis PredicateCell，
 `select/select_scalar` 可选择不同 basis 的 Numeric payload；`subview` 保留
 basis，`concatenate` 只返回已封闭 parent。混合逻辑 `logical_numeric<6/7/8>`
 返回 Numeric U8 而非谓词。当前支持边界和 CELL/byte-offset 单位见
@@ -166,13 +188,14 @@ bit 10 是 reserved，必须为零。低位固定编码由当前实现的 `0x202
 `ElementWiseEn`、`Opc1`、`Opcode` 和 `W` 等 discriminator 必须使用规范规定的固定值。
 固定位不匹配时不会解码为 `B.FPATR`。
 
-可用 `encoding()` 验证 builder 结果：
+builder 返回 `fixp::Options`，其静态成员 `Attr` 保存 `FixpAttr`。可通过
+`Attr.encoding()` 验证编码结果：
 
 ```cpp
 constexpr auto transposed = fixp::keep_acc().transpose_a().transpose_b();
-static_assert(transposed.encoding() == 0x000021a3u);
+static_assert(transposed.Attr.encoding() == 0x000021a3u);
 constexpr auto cscaled = fixp::keep_acc().cscale_enable();
-static_assert(cscaled.encoding() == 0x00002223u);
+static_assert(cscaled.Attr.encoding() == 0x00002223u);
 ```
 
 ## 5. PreQuantMode 取值与参数类别
@@ -283,27 +306,75 @@ PRelu prelu;
 TMATMUL(d, a, b, fixp::f16().prelu(prelu));
 ```
 
-## 6.1 Reduction result prefix views
+## 6.1 动态有效区域与物理列数
 
-## 6.2 TCMPS predicate GPR carriers
+动态 shape 的 CUBE Tile 可以保留较大的静态容量，同时让一次操作使用较小的运行时
+descriptor。`Tile<..., Rows, Cols, ..., DYNAMIC, DYNAMIC>` 中的 `Rows` 和 `Cols`
+仍决定 Tile 的容量上限和 SizeCode；它们不要求每次操作都把 `Cols` 作为 `LB2`。
+
+以下接口在原有 `UserValidCol`、`UserValidRow` 参数之后接受可选的
+`UserPhysicalCol`：
+
+- 二元逐元素操作，如 `TADD`、`TSUB`、`TMUL`、`TDIV`、位运算和 min/max；
+- `TEXPANDS`；
+- 二元 `TROWEXPAND*` 操作。
+
+三个参数都为零时，接口保留原有行为。进入运行时 geometry 重载后，省略的
+valid 维度从对应 Tile 实例读取（静态 Tile 返回类型常量），省略的物理列数使用
+`Tile::Cols`。调用时建议同时给出三个值。API 在发出 inline asm
+之前检查 `0 < ValidCol <= PhysicalCol <= Tile::Cols` 和
+`0 < ValidRow <= Tile::Rows`；非法范围直接失败。对 CUBE layout，`PhysicalCol`
+是逻辑物理列数，实际存储列数继续由 layout 和 dtype 的 CELL geometry 对齐，因此
+奇数列（例如 FP32 CUBE_M32 的 5 列）本身是合法输入。
+
+下面的 Tile 仍保留 32 KiB 的 FP32 容量，但本次计算使用
+`ValidRow=2, ValidCol=6, PhysicalCol=6`：
+
+```cpp
+using Wide = Tile<Location::Vec, float, 32, 256,
+                  BLayout::CubeM32, DYNAMIC, DYNAMIC>;
+using Row = Tile<Location::Vec, float, 32, 1,
+                 BLayout::CubeM32, DYNAMIC, 1>;
+
+Wide ga(2, 6), ba(2, 6), bf(2, 6), tmp(2, 6);
+Row mean(2);
+
+TEXPANDS(ga, 0.0f, 6, 2, 6);
+TADD(ba, ba, bf, 6, 2, 6);
+TSUB(tmp, ga, bf, 6, 2, 6);
+TROWEXPANDMUL(tmp, bf, mean, 6, 2, 6);
+```
+
+这个重载不会缩小 Tile 的分配容量，也不会把有效区拆成多个幂次宽度片段。它只让
+当前 bundle 的 `LB0/LB1/LB2` 与实际 producer descriptor 一致。CUBE `TLOAD`
+和 CUBE `TCVT` 按 valid shape 派生持久 descriptor，CUBE `TSTORE` 使用绑定源的
+descriptor；后续逐元素操作必须传递与该来源一致的运行时物理列数。完整的 6 列、
+奇数 5 列和非法范围编译 fixture 见
+`test/tileop_api/src/RuntimePhysicalCols.cpp`。
+
+## 6.2 Reduction result prefix views
+
+## 6.3 TCMPS predicate GPR carriers
 
 `TCMPS` 的 CUBE GPR 输出重载使用 source-only `B.IOT` 和带 destination GPR
 的 `B.IOR`，不会分配 PredicateCell。非 `U8` 类型使用低半 predicate carrier；
 `U8` 可通过 `High=true` 选择高半 carrier。valid shape 必须满足一个 GPR
 carrier 的字段容量，跨多个 GPR 的结果需要由调用者拆分 source view 或分组处理。
 
-## 6.3 TCMP/TSEL partial-column shape
+## 6.4 TCMP/TSEL partial-column shape
 
-`TCMP`、Tile 输出 `TCMPS` 及 `TSEL` 显式发射 CUBE_M16/M32 的 `B.DATR.Layout`；
-比较同时保留 `CmpMode`。NORM 仍使用默认布局，不需要新增调用参数。
+`TCMP` 和 `TCMPS` 从比较源推导布局，`B.DATR` 的 Layout 字段保持为零，
+并编码 `CmpMode`。`TSEL` 从两个数值源的描述符推导布局。当前 `TSEL`
+包装器省略 `B.DATR`，padding 取默认值 `Null`。
 CUBE 比较输出是 PredicateCell，不是普通 Numeric U8。两个 PredicateCell 的
 U8 `TAND/TOR/TXOR` 结果使用 U8 basis；与 Numeric U8 混合时结果为 Numeric U8，
 前提是布局与有效形状匹配。循环携带的 COPY 也必须保留这个区分。
 
 `TCMP` 和 `TSEL` 可以处理 `ValidCol < Cols` 的 partial-column Tile，但参与同一
-compare/select 操作的操作数仍必须保持相同的物理 `Rows x Cols` 和 `BLayout`，并且
-valid shape 必须一致。不能用 `[M, N]`、`ValidCol=1` 的 Tile 与物理 `[M, 1]` Tile
-混用；这两种 Tile 的行距和 descriptor geometry 不同，应在 API 层编译期拒绝。
+compare/select 操作的数值操作数仍必须保持相同的物理形状和 `BLayout`，并且
+valid shape 必须一致。TSEL 的 CUBE PredicateCell 只需匹配布局和逻辑有效形状，
+其 U8 物理存储和比较 basis 不约束所选数值类型。不能用 `[M, N]`、`ValidCol=1`
+的数值 Tile 与物理 `[M, 1]` 数值 Tile 混用；这两种 Tile 的行距和 descriptor geometry 不同，应在 API 层编译期拒绝。
 
 PTO #311 row-reduction results may retain a wide physical CUBE carrier while
 publishing only `ValidCol=1`. Use `TREDUCEPREFIXVIEW<OneCellTile>(reduction)`

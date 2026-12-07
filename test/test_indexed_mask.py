@@ -74,6 +74,10 @@ class HostContract(ContractChecks, unittest.TestCase):
         shim.write_text((ROOT / "test/linx_host_type_shim.hpp").read_text().replace(
             "using __half = _Float16;", "struct __half { unsigned short value; };"))
         cls.flags = [os.environ.get("CXX", "c++"), "-std=c++20", "-D__linx",
+                     # The host shim checks overload contracts; it does not
+                     # provide target lowering, so opt in to parsing the
+                     # range overloads explicitly.
+                     "-D__linx_indexed_tlsu_range=1",
                      "-include", str(shim),
                      "-I", str(directory / "include")]
 
@@ -190,7 +194,11 @@ indexed_mask_stop:
 
 class DocumentationContract(unittest.TestCase):
     def test_regeneration_keeps_contract_and_examples(self):
-        generator = load_module("indexed_mask_docs", ROOT / "tools/generate_tileop_usage_docs.py")
+        sys.path.insert(0, str(ROOT / "tools"))
+        try:
+            generator = load_module("indexed_mask_docs", ROOT / "tools/generate_tileop_usage_docs.py")
+        finally:
+            sys.path.pop(0)
         # Minimal standards input keeps this test independent of a sibling spec checkout.
         with tempfile.TemporaryDirectory() as work:
             directory = Path(work)
