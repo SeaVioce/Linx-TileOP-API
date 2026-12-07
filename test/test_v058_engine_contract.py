@@ -233,6 +233,40 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         self.assertIn('CubeTileM16', fixture)
         self.assertIn('CubeTileM32', fixture)
 
+    def test_tcvt_ass_omits_lb2_only_for_cube_m(self) -> None:
+        convert = re.search(
+            r'(?s)template <int Opcode, is_tile_data_v D, is_tile_data_v S>\n'
+            r'PTO_SHARED_INLINE void convert\(D &dst, S &src\) \{.*?\n\}',
+            self.header,
+        )
+        self.assertIsNotNone(convert)
+        carrier = convert.group(0)
+        self.assertIn('constexpr bool IsCubeMSource', carrier)
+        cube_branch, ordinary_branch = carrier.split(
+            'if constexpr (IsCubeMSource) {', 1)[1].split('} else {', 1)
+        self.assertNotIn('->lb2', cube_branch)
+        self.assertIn('->lb2', ordinary_branch)
+
+    def test_tcvt_subview_assembly_preserves_cube_and_omits_lb2(self) -> None:
+        region_header = (ROOT / 'include' / 'common' /
+                         'pto_tile_region_inline_asm.hpp').read_text(
+                             encoding='utf-8')
+        carrier = re.search(
+            r'(?s)void pto_region_tcvt_subview_assemble\(.*?\n\}',
+            region_header,
+        )
+        self.assertIsNotNone(carrier)
+        body = carrier.group(0)
+        self.assertIn('SubTile::BFractal == SourceSubTile::BFractal', body)
+        self.assertIn('SourceSubTile::BFractal == BLayout::CubeM16', body)
+        self.assertIn('SourceSubTile::BFractal == BLayout::CubeM32', body)
+        self.assertNotIn('->lb2', body)
+
+        fixture = (ROOT / 'test' / 'tileop_api' / 'src' /
+                   'TileRegionTCVTSubviewAssembly.cpp').read_text(
+                       encoding='utf-8')
+        self.assertIn('CubeTileM32<__bf16', fixture)
+
     def test_range_modifiers_expose_simple_factories(self) -> None:
         tile_header = PTO_TILE.read_text(encoding="utf-8")
         tile = (ROOT / "test" / "tileop_api" / "src" /
@@ -311,6 +345,11 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
                               re.S | re.M)
             self.assertIsNotNone(match, op)
             body = match.group(0)
+            if op in ("TCOLARGMAX", "TCOLARGMIN"):
+                opcode = 92 if op == "TCOLARGMAX" else 93
+                self.assertIn(f'pto_column_arg_detail::reduce<{opcode}>', body)
+                body = self.header.split('namespace pto_column_arg_detail {', 1)[1]
+                body = body.split('} // namespace pto_column_arg_detail', 1)[0]
             # TROWSUM additionally carries a session-opening INIT branch
             # (issue #145), so its plain form has five asm blocks.
             expected_blocks = 5 if op == "TROWSUM" else 4
@@ -326,20 +365,24 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
             self.header, re.S).group(1)
         self.assertIn("[ElemLayout] == 29", row_layout)
         self.assertIn("[ElemLayout] == 31", row_layout)
-        self.assertIn("B.DATR CUBE_M32, Null", row_layout)
-        self.assertIn("B.DATR CUBE_M16, Null", row_layout)
+        self.assertIn('PTO_ROW_EXPAND_CUBE_DATR_ASM("CUBE_M32",', row_layout)
+        self.assertIn('PTO_ROW_EXPAND_CUBE_DATR_ASM("CUBE_M16",', row_layout)
         self.assertIn("%c[BroadcastByteOffset]", row_layout)
         # Reductions read the source geometry through B.DIM and normally
         # require the destination layout to match, so the selector comes from
         # the source. TROWSUM deliberately has no physical destination-layout
         # restriction.
-        for op in ("TCOLMAX", "TCOLARGMIN"):
+        for op in ("TCOLMAX",):
             match = re.search(r'^void ' + op + r'\(.*?\n}\n', self.header,
                               re.S | re.M)
             body = match.group(0)
             self.assertIn('local_layout_code_v<tile_shape_in>', body, op)
             self.assertIn(
                 'destination layout must match the source', body, op)
+        column_arg = self.header.split('namespace pto_column_arg_detail {', 1)[1]
+        column_arg = column_arg.split('} // namespace pto_column_arg_detail', 1)[0]
+        self.assertIn('local_layout_code_v<Src>', column_arg)
+        self.assertIn('destination layout must match the source', column_arg)
         # Expansions derive the geometry from the destination and require both
         # sources to share its layout.
         for op in ("TROWEXPAND", "TCOLEXPANDEXPDIF", "TROWEXPANDADD"):
@@ -718,29 +761,15 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         self.assertIn("row stride in **bytes**", tlsu_doc)
 
     def test_tsel_binds_explicit_false_source_on_both_shape_paths(self) -> None:
-        start = self.header.index("void TSEL(")
-        end = self.header.index("// TABS:", start)
-        tsel = self.header[start:end]
-        # Per-dimension dispatch: four B.DIM combinations, each a full asm
-        # statement with the same binder shape.
-        self.assertEqual(
-            tsel.count('"B.IOT %6, %7, mask=1111\\n"'), 4
-        )
-        self.assertEqual(
-            tsel.count(
-                '"B.IOT %1, mask=1111, last, ->%0<%Z8>\\n"'
-            ),
-            4,
-        )
-        self.assertEqual(tsel.count(': [Dst] "=Tr"(dst.data())'), 4)
-        self.assertEqual(tsel.count('[Prior] "0"(dst.data())'), 4)
-        self.assertIn('"B.DIM zero, %c3, ->lb0\\n"', tsel)
-        self.assertIn('"B.DIM %[mask____dimcol], 0, ->lb0\\n"', tsel)
-        self.assertIn('"B.DIM %[mask____dimrow], 0, ->lb1\\n"', tsel)
-        self.assertIn("::ValidCol > 0 && ", tsel)
-        self.assertNotIn(
-            '"B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\\n"', tsel
-        )
+        # The common emitter owns all four immediate/runtime dimension paths.
+        select = (ROOT / "include/common/pto_select.hpp").read_text()
+        self.assertIn('TSEL(dst, mask, when_true, dst);', self.header)
+        self.assertIn('"B.IOT %[Predicate], %[True], mask=1111\\n"', select)
+        self.assertIn('"B.IOT %[False], mask=1111, last, ->%[Result]<%Z[Size]>\\n"', select)
+        self.assertIn('[False] "Tr"(when_false.data())', select)
+        self.assertIn('"B.DIM zero, %c[Columns], ->LB0', select)
+        self.assertIn('"B.DIM %[Columns], 0, ->LB0', select)
+        self.assertIn('B.DIM %[Rows], 0, ->LB1', select)
 
     def test_valid_shape_immediate_fixture_separates_static_and_dynamic_paths(self) -> None:
         fixture = (ROOT / "test" / "tileop_api" / "src" / "ValidShapeImmediate.cpp").read_text(
@@ -768,20 +797,17 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
             self.assertIn(spelling, header)
         # A register must never land in the immediate slot of B.DIM.
         self.assertNotIn("B.DIM zero, %[", header)
-        # lb2 must always stay the static immediate form; the only allowed
-        # dynamic lb2 is TPREFETCH's dynamic-GM fallback branch.
+        # lb2 stays immediate unless the public call explicitly supplies a
+        # runtime physical column, or TPREFETCH uses its dynamic-GM fallback.
         dyn_lb2 = [
             line for line in header.split("\n")
             if "->lb2" in line and "B.DIM" in line and "%c" not in line
         ]
-        tprefetch = header[header.index("void TPREFETCH"):]
-        tprefetch = tprefetch[: tprefetch.index("\n}")]
-        self.assertEqual(
-            len(dyn_lb2),
-            tprefetch.count('"B.DIM %[Col], 0, ->lb2\\n"'),
-            "lb2 must be immediate-form everywhere except TPREFETCH's "
-            "dynamic-GM fallback",
-        )
+        self.assertEqual(len(dyn_lb2), 4)
+        self.assertTrue(any('%[pcol], 0, ->lb2' in line for line in dyn_lb2))
+        self.assertTrue(any('%[PhysicalCol], 0, ->lb2' in line
+                            for line in dyn_lb2))
+        self.assertTrue(any('%[Col], 0, ->lb2' in line for line in dyn_lb2))
         # TMATMUL: M stays a runtime register (group_M), N/K are compile-time
         # immediates per resolve_matmul_shape.
         self.assertIn('"B.DIM %[M], 0, ->lb0\\n"', header)
@@ -818,6 +844,16 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
     def test_cube_accumulator_is_explicit_and_destination_is_distinct(self) -> None:
         self.assertIn('"B.IOT %[C], mask=1111\\n"', self.header)
         self.assertIn('[Dst] "=&Tr"(dst.data())', self.header)
+
+    def test_tprefetch_uses_element_stride(self) -> None:
+        tprefetch = self.header[self.header.index("void TPREFETCH"):]
+        tprefetch = tprefetch[: tprefetch.index("\n}")]
+        self.assertIn("src.GetStride(3)", tprefetch)
+        self.assertNotIn("src.GetStrideBytes(3)", tprefetch)
+
+    def test_rowarg_destinations_are_u32(self) -> None:
+        self.assertIn("TROWARGMAX destination must use U32 indices", self.header)
+        self.assertIn("TROWARGMIN destination must use U32 indices", self.header)
 
     def test_tgemv_uses_a_then_b_source_and_type_order(self) -> None:
         self.assertIn('"B.IOT %[Vec], %[Mtx], mask=1111\\n"', self.header)
@@ -1023,9 +1059,9 @@ int main() { return sizeof(E3M2) + sizeof(E2M3); }
     def test_deleted_tile_operations_are_migration_stubs(self) -> None:
         # Every deleted tile operation either has no wrapper (truly absent)
         # or is an instance-time static_assert stub; in no case is a
-        # retired TEPL selector emitted by an asm block. TFMOD (5), TLRELU
-        # (46), TRANDOM (105) etc. must not appear next to BSTART.TEPL.
-        for sel in (5, 14, 24, 25, 37, 46, 47, 56, 57, 97, 105):
+        # retired TEPL selector emitted by an asm block. TFMOD (5),
+        # TRANDOM (105), etc. must not emit. Old TLRELU selector 46 is now TLEA.
+        for sel in (5, 14, 24, 25, 37, 47, 56, 57, 97, 105):
             self.assertNotRegex(
                 self.header,
                 rf'BSTART\.TEPL\s+{sel},',
@@ -1165,13 +1201,25 @@ int main() { return sizeof(E3M2) + sizeof(E2M3); }
             self.assertIn("TESTCASE=TCvt object", calls.read_text(encoding="utf-8"))
 
     def test_pto_identity_verifier_rejects_hostile_elf_notes(self) -> None:
-        verifier = ROOT / "test" / "tileop_api" / "verify_pto_identity.py"
+        self._check_identity_verifier("0.58.3", "verify_pto_identity.py")
+
+    def test_pto059_identity_verifier_rejects_hostile_elf_notes(self) -> None:
+        self._check_identity_verifier("0.59.0", "verify_pto059_identity.py")
+
+    def _check_identity_verifier(self, release, verifier_name) -> None:
+        verifier = ROOT / "test" / "tileop_api" / verifier_name
         expected = (
             b'{"encoding_abi":"pto-isa-0.58.3-mode-function-v1",'
             b'"encoding_projection_sha256":'
             b'"8a48b80e04484c70870f155bf9efc79d2a805cf99e809f4e4e8a7e6a7eb34172",'
             b'"release":"0.58.3"}'
         )
+
+        if release == "0.59.0":
+            pin = json.loads((ROOT / "contracts/pto-isa-0.59.0-sources.json").read_text())["release"]
+            expected = json.dumps({key: pin[key] for key in
+                ("release", "encoding_abi", "encoding_projection_sha256")},
+                sort_keys=True, separators=(",", ":")).encode()
 
         def make_elf(desc: bytes = expected, owner: bytes = b"PTO\0",
                      machine: int = 0xE9, magic: bytes = b"\x7fELF",
@@ -1227,11 +1275,11 @@ int main() { return sizeof(E3M2) + sizeof(E2M3); }
                 "missing": make_elf(owner=b"GNU\0"),
                 "corrupt": make_elf(magic=b"BAD!"),
                 "wrong-machine": make_elf(machine=0x3E),
-                "wrong-identity": make_elf(desc=expected.replace(b"0.58.3", b"0.58.2")),
+                "wrong-identity": make_elf(desc=expected.replace(release.encode(), b"0.58.2")),
                 "trailing-nul": make_elf(desc=expected + b"\0"),
                 "duplicate-segment": make_elf(extra_desc=expected),
                 "conflicting-segment": make_elf(
-                    extra_desc=expected.replace(b"0.58.3", b"0.58.2")),
+                    extra_desc=expected.replace(release.encode(), b"0.58.2")),
             }
             for name, contents in variants.items():
                 path = temporary_path / f"{name}.elf"

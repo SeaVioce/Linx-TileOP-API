@@ -19,16 +19,20 @@ jobs:
     timeout-minutes: 330
     env:
       LLVM_REPO: https://github.com/LinxISA/llvm-project.git
-      LLVM_REF: '0.59'
+      LLVM_REF: dev-llvm15_56
+      LLVM_PIN: 6b1119d8fb25142cdefeb37aeddc2f65c9ede636
+      MUSL_PIN: 798f0fb819154d1484113a3c8011655ca7c26754
+      LINUX_PIN: 12342453fa8c0bbcd30493c45eca14ecae852931
+      JEMALLOC_PIN: 4495309cd11cae1a0a2d008c65acd9c410076f06
       TOOLCHAIN_REPO: LinxISA/linx-toolchain-build
       TOOLCHAIN_REF: e6a31efb4cfb17f1f1c33265cbf6dbb61bbba156
       TOOLCHAIN_INSTALL_DIR: ${{ github.workspace }}/toolchain/output/linx_blockisa_llvm_musl
       LINX_TARGET: linx64v5-unknown-linux-musl
     steps:
-      - name: Checkout TileOP linx
+      - name: Checkout workflow TileOP revision
         uses: actions/checkout@v4
         with:
-          ref: linx
+          ref: ${{ github.sha }}
           path: tileop-api
 
       - name: Prepare shared toolchain and install candidate headers
@@ -140,7 +144,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: linx
+          ref: ${{ github.sha }}
           path: tileop-api
           persist-credentials: false
       - uses: actions/download-artifact@v4

@@ -6,22 +6,26 @@
 
 ## 版本与兼容性
 
-本目录当前以 PTO-ISA/pto-spec 的 **0.58.7** 架构规范为对照基线：
+本目录当前以 PTO-ISA/pto-spec 的 **0.59.0** 架构规范为对照基线：
 
-- architecture version：`0.58.7`
-- publication version：`0.58.7.0`
+- architecture version：`0.59.0`
+- publication version：`0.59.0.0`
 - stable release commit：`de57af400cf607f03730aa522a4e9bfb160596de`
-- release tag：`v0.58.7.0`
-- encoding ABI：`pto-isa-0.58.7-mode-function-v1`
+- release tag：`v0.59.0.0`
+- encoding ABI：`pto-isa-0.59.0-mode-function-v1`
 
 PTO `main` 是开发分支；需要可复现构建时应锁定上面的 release commit。本文档描述
-的是架构规范和本仓库 wrapper 的交集，并不表示 wrapper 已实现 0.58.7 的全部操作。
+的是架构规范和本仓库 wrapper 的交集，并不表示 wrapper 已实现 0.59.0 的全部操作。
 每个操作页中的 C++ 签名以本仓库头文件为准，PTO ASL/NDF 是架构合法性的权威来源。
 
 [0.58.3 迁移说明](migration/pto-0583-migration.md)是历史文档，保留用于迁移旧
 kernel；其中的旧版本数量、旧 engine inventory 和旧 encoding identity 不能当作
 当前规范。不要混用历史 headers、compiler 和规范内容；出现汇编编码、SizeCode
 或 bundle 字段不匹配时，先确认三者的版本是否一致。
+
+Janus 已提供 FP32→BF16x2 转换和 packed BF16 算术的软件实现；其余历史
+`linx_cvt*` 和 scalar BF16 接口仍要求 legacy SIMT。支持范围、舍入语义和位读写见
+[legacy SIMT / packed BF16 迁移说明](migration/legacy-simt-packed-bf16.md)。
 
 安装后的 `<common/pto_tileop_api_revision.hpp>` 提供以下自检宏：
 
@@ -30,8 +34,10 @@ kernel；其中的旧版本数量、旧 engine inventory 和旧 encoding identit
 - `PTO_TILEOP_API_REVISION`：`make install` 时实际 checkout 的 Git commit；
 - `PTO_TILEOP_API_REVISION_IS_EXACT`：revision 是否来自干净 checkout；
 - `PTO_TILEOP_API_HAS_LOCAL_B_KN_FIX`：local Right B 使用逻辑 `[K,N]` 契约。
+- `PTO_TILEOP_API_HAS_TILE_ARRAY_PARTICIPANT_MASK`：`TileArray` raw `TMOV`
+  assembly 支持显式参与 PE mask。
 
-当前 wrapper 与 PTO 0.58.7 catalog 的覆盖边界见
+当前 wrapper 与 PTO 0.59.0 catalog 的覆盖边界见
 [统一支持状态表](support-status.md)。该表区分“已实现”“仅部分 layout 支持”“尚无
 wrapper”和“仅历史参考”，并单独记录 CPU simulator/JCORE、LLVM MC、LLVM
 compiler lowering 及 AArch64/SME 的 backend 能力；PTO catalog 中存在某个操作名，
@@ -55,12 +61,8 @@ dense M32 profile，U32/S32 另提供匹配的 logical64 part。
 
 - `TPARTVIEW<32>(parent, valid_elements)` 复用 `BorrowedTileArray`，提供 `size()`、
   `part(index)` 和 `valid_size(index)`；view 借用 parent，不能超过 parent 的生命周期。
-- `TPARTELEMENT(part_tile)` 接受 logical32 或 logical64 part profile，并返回同一
-  carrier 的强类型元素引用。超过 part 容量的 parent、其他 CUBE shape 和 b64 不得直接索引。
-  U32、S32、F32、F16、U16 携带各自 dtype 与精确 shape，不会把 signed
-  或浮点元素伪装成 U32。正式接口携带元素 view 的类型、shape 和布局合同；普通 indexed gather 的前端
-  必须检查该合同，不能把同大小的原始 vector 自动当作此 view。已安装版本用
-  `PTO_TILEOP_API_HAS_TYPED_ELEMENT_VIEWS` 检查强类型 view 能力。
+- `TPARTELEMENT` 及 typed view/metadata 能力宏已在 0.59 退役。
+  使用显式 Tile 操作，或由上层结构化语言编译器生成操作和执行 mask。
 - F16/U16 及匹配的 U32/S32 索引使用 `TPARTVIEW<64>`。F16/U16 part 占 128 bytes，
   匹配的 U32/S32 part 占 256 bytes；API 保持同一逻辑元素与 predicate 映射。
   分片内 element 顺序跨两列交错，`logical_index`、`valid_size` 和
@@ -95,7 +97,6 @@ dense M32 profile，U32/S32 另提供匹配的 logical64 part。
 这些接口定义在既有 `pto_tile.hpp`、`pto_tile_region.hpp` 和 `jcore/template_asm.hpp`
 中。它们没有新 ISA 编码，不复制 TADDS/TSHRS/TANDS，也不引入另一套 Tile 实现。
 消费方使用 `PTO_TILEOP_API_HAS_ELEMENT_TILE` 检查逻辑 Tile 接口，并使用
-`PTO_TILEOP_API_HAS_TYPED_ELEMENT_VIEWS` 检查 typed view，并使用
 `PTO_TILEOP_API_HAS_DENSE_F16_U16_ELEMENT_TILE` 检查 dense logical64 profile。
 多层闭合 storage assembly 另用
 `PTO_TILEOP_API_HAS_HIERARCHICAL_ELEMENT_STORAGE` 检查。
@@ -103,14 +104,9 @@ dense M32 profile，U32/S32 另提供匹配的 logical64 part。
 模板追加了默认 profile 参数；默认 Tile 的存储、大小、对齐和 data carrier 不变，
 但跨二进制边界传递 C++ Tile 类型的使用方需要随本版本重新编译。
 
-完整、实际编译并运行的 Tile/element-wise kernel 及逐例 gfrun 检查见
-[SuperNPUBench PR #202](https://github.com/PTO-ISA/SuperNPUBench/pull/202)。
-`#pragma pto element for` 的条件/atomic lowering 需要匹配的 Linx compiler，当前
-可执行模型的 atomic profile 是 U32 32-element MGATHER.ADD。纯 U32 表达式支持
-十种二元运算以及一元负号/补码，局部变量进入 Tile SSA；这不能用于宣称任意 C++
-循环都已支持自动并行。API metadata/拒绝边界由 `test/test_element_tile_api.py` 检查，执行语义
-由 benchmark 的独立 golden 和 gfrun 实际内存结果检查。当前整数、FP16、FP32
-统一采用此功能验收标准；历史双模型结果保留其原始版本，gfsim 改动另行提交。
+历史 element-for kernel 的测试结果对应旧版工具链。当前编译器对旧 pragma
+明确报错，不再恢复逐元素区域；迁移方式见 [Element 区域迁移](element-if.md)。
+显式 Tile 算术、执行 mask、原子访存和存储分片继续遵守各操作合同。
 
 ## 快速开始
 
@@ -147,7 +143,7 @@ clang++ --target=linx64v5-unknown-linux-musl -mlxbc -fenable-matrix \
 
 - 先了解 [Tile 约束、location、shape 和 bundle](concepts/README.md)。
 - 需要在 typed Tile 元素上编写普通 C++ 条件、tail、gather 或 atomic 时，阅读
-  [Element-if 开发者使用手册](element-if.md)。
+  [Element 区域迁移（0.59）](element-if.md)。
 - 需要从 GM 传输数据时，阅读 [TLSU load/store/move](tlsu/load-store-move/TLOAD.md)。
   其中卷积权重 GM 到 Shared NK 的 `OHWI2NK`/`OIHW2NK` 专用 `TLOAD` overload
   也在该页面说明。
@@ -156,7 +152,7 @@ clang++ --target=linx64v5-unknown-linux-musl -mlxbc -fenable-matrix \
   需要配套 compiler builtin，不代表当前发布工具链已经支持。
 - 常规逐元素算子从 [TADD](elementwise-tile-tile/arithmetic/TADD.md) 开始；按目录选择
   算术、逻辑、转换、归约、布局和不规则操作。
-- PTO ISA v0.58.7 的 CUBE layout 重排操作从
+- PTO ISA v0.59.0 的 CUBE layout 重排操作从
   [TPERMUTE](layout-and-rearrangement/layout/TPERMUTE.md) 开始；
   [TSHUF](layout-and-rearrangement/layout/TSHUF.md)、
   [TPACK](layout-and-rearrangement/layout/TPACK.md)、
@@ -190,3 +186,7 @@ Tile 的物理容量；Shared Tile、CUBE layout、PE mask 和 range lifecycle �
 [B.SUBVIEW / B.ASSEMBLE 使用指南](b-subview-b-assemble.md#开发者自检)。
 
 - [Indexed TLSU 字节范围参数（PR #424）](indexed-tlsu-range.md)
+
+- [四 PE 启动、协作计算与退出](multi-pe-lifecycle.md)
+
+- [0.59 门禁与工具链缓存](ci-gate.md)

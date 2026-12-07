@@ -93,6 +93,28 @@ class MXOperandOrderTest(unittest.TestCase):
                 body = bodies[name]
                 roles = dict(re.findall(
                     r'(%[\w.]+) = .*?asm sideeffect "// mx-role (\w+)"', body))
+                # The carrier transport pass can spill a marked value to a
+                # Tile object and reload it before the CUBE asm. Track actual
+                # stores and loads in order, without inferring roles from SSA
+                # names or accepting unrecognized sources.
+                stored_roles = {}
+                for instruction in body.splitlines():
+                    store = re.search(
+                        r'@llvm\.linx\.blk\.tstore\.[\w.]+\((.*)\)', instruction)
+                    if store:
+                        args = store[1].split(', ')
+                        address = args[-3].rsplit(' ', 1)[-1]
+                        value = args[-1].rsplit(' ', 1)[-1]
+                        stored_roles.pop(address, None)
+                        if value in roles:
+                            stored_roles[address] = roles[value]
+                    load = re.search(
+                        r'(%[\w.]+) = .*?@llvm\.linx\.blk\.tload\.[\w.]+\((.*)\)',
+                        instruction)
+                    if load:
+                        address = load[2].split(', ')[-2].rsplit(' ', 1)[-1]
+                        if address in stored_roles:
+                            roles[load[1]] = stored_roles[address]
                 call = re.search(r'asm sideeffect "(BSTART.CUBE.*?)", "([^"]*)"\((.*?)\)', body)
                 self.assertIsNotNone(call, body)
                 template, constraints, arguments = call.groups()
