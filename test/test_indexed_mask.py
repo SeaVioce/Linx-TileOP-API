@@ -125,8 +125,8 @@ class NativeContract(ContractChecks, unittest.TestCase):
             str(Path(self.compiler).parent / "llvm-objdump"), "-d",
             "--no-show-raw-insn", "--disassembler-options=no-tile-macros", str(obj),
         ], text=True)
-        self.assertEqual(len(re.findall(r"BSTART.TLSU\s+MGATHER.MASK,", listing)), 4)
-        self.assertEqual(len(re.findall(r"BSTART.TLSU\s+MSCATTER.MASK,", listing)), 4)
+        self.assertEqual(len(re.findall(r"\bBSTART\.MGATHER\.MASK\s", listing)), 4, listing)
+        self.assertEqual(len(re.findall(r"\bBSTART\.MSCATTER\.MASK\s", listing)), 4, listing)
 
     def check_model_case(self, operation, noncanonical=False):
         model = os.environ.get("LINX_MODEL_BIN")
