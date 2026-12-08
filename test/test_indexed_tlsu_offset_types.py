@@ -21,6 +21,10 @@ class IndexedTLSUOffsetTypes(unittest.TestCase):
             args += ', IndexedByteRange{0, 4096}'
         offset_type = (f'ElementTile<{dtype}, {elements}>' if element else
                        f'Tile<Location::Vec, {dtype}, 1, {elements}, BLayout::RowMajor>')
+        # ElementTile uses CUBE_M32 geometry. The linx masked TLSU contract
+        # requires data, index and mask layouts and valid extents to agree.
+        geometry = (f'32, {elements // 32}, BLayout::CubeM32' if element else
+                    f'1, {elements}, BLayout::RowMajor')
         offset_parameter = 'backing_offsets' if view_dtypes else 'offsets'
         parameter = offset_parameter
         views = []
@@ -31,9 +35,9 @@ class IndexedTLSUOffsetTypes(unittest.TestCase):
         view_source = '\n'.join(views)
         return f'''#include <common/pto_tileop.hpp>
 using namespace pto;
-using Data = Tile<Location::Vec, float, 1, {elements}, BLayout::RowMajor>;
+using Data = Tile<Location::Vec, float, {geometry}>;
 using Offset = {offset_type};
-using Mask = Tile<Location::Vec, uint8_t, 1, {elements}, BLayout::RowMajor>;
+using Mask = Tile<Location::Vec, uint8_t, {geometry}>;
 using GM = global_tensor<float, RowMajor<1, {elements}>>;
 void check(Data &data, Offset &{offset_parameter}, Mask &mask, GM &gm) {{
 {view_source}
