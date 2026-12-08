@@ -134,7 +134,7 @@ class MXOperandOrderTest(unittest.TestCase):
                     elif line == '.endif':
                         enabled = True
                     elif enabled and line.startswith(('B.IOT ', 'B.IOS ')):
-                        operands = line.split('mask=')[0]
+                        operands = line.partition('->')[0]
                         for index in re.findall(r'\$(?:\{(\d+):S\}|(\d+))', operands):
                             value = values[int(index[0] or index[1])]
                             self.assertIn(value, roles, line)
