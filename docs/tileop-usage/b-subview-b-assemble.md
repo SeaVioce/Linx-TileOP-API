@@ -119,10 +119,9 @@ mask，并在最终操作上显式指定。当前非默认 mask 只开放给 raw
 其他仍按默认 mask 定义的 TileArray destination overload 会在类型检查时拒绝该 slot。
 
 ```cpp
-template<unsigned PE_MASK>
 __attribute__((always_inline))
 auto assemble_parts(ElementTile<uint32_t, 32> (&parts)[4]) {
-  TileArray<ElementTile<uint32_t, 32>, 1, 4, PE_MASK> outputs;
+  TileArray<ElementTile<uint32_t, 32>, 1, 4> outputs;
   for (int i = 0; i < 4; ++i)
     TMOV(outputs[0][i], parts[i]);
   return TASSEMBLY<ElementTile<uint32_t, 128>>(std::move(outputs));
@@ -367,7 +366,7 @@ BSTART.TLSU TSTORE, F32
 B.DIM <vcol>, 0, ->lb0
 B.DIM <vrow>, 0, ->lb1
 B.DIM zero, <cols>, ->lb2
-B.IOT <src>, mask=1111, last
+B.IOT <src>, last
 B.SUBVIEW <SrcSelect>, <zero-or-compiler-gpr>, <OffsetUnits>, <SizeCode>
 B.IOR [<dst>,<stride>], []
 ```
@@ -588,17 +587,17 @@ BSTART.TEPL <opcode>, <source-dtype>
 B.DIM      <valid-col>, 0, ->lb0
 B.DIM      <valid-row>, 0, ->lb1
 B.DIM      zero, <physical-cols>, ->lb2
-B.IOT      <source>, <assembled-destination>, mask=1111, last
+B.IOT      <source>, <assembled-destination>, last
 B.ASSEMBLE <INIT>, <LAST>, <RegSrc>, <OffsetUnits>, <WriterSizeCode>
 
 # tile/scalar：同样合并两个 Tile operand，scalar modifier 随后发出
-B.IOT      <source>, <assembled-destination>, mask=1111, last
+B.IOT      <source>, <assembled-destination>, last
 B.IOR      [<scalar>],[]
 B.ASSEMBLE <INIT>, <LAST>, <RegSrc>, <OffsetUnits>, <WriterSizeCode>
 
 # 两个 Tile source：前一条已占满，destination 保留在末尾 binder
-B.IOT      <source0>, <source1>, mask=1111
-B.IOT      <assembled-destination>, mask=1111, last
+B.IOT      <source0>, <source1>
+B.IOT      <assembled-destination>, last
 B.ASSEMBLE <INIT>, <LAST>, <RegSrc>, <OffsetUnits>, <WriterSizeCode>
 ```
 
@@ -693,7 +692,7 @@ Shared 尺寸遵循 Shared `B.IOS` 合同（`128 B..256 KiB`，SizeCode `1..12`�
 
 同一批非法编码在 LLVM 汇编器/反汇编器侧同样 fail closed
 （`v5-subview-assemble{-neg,-encoding}.s`）。range modifier 不改变被包装
-Tile 的 dtype、layout、shape、valid region 或 PE mask；这些不满足时由对应
+Tile 的 dtype、layout、shape、valid region ；这些不满足时由对应
 TileOP 的约束报错。
 
 ## 开发自检

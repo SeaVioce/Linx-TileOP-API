@@ -85,7 +85,7 @@ void THISTOGRAM(tile_shape_out &dst, tile_shape_in &src, tile_shape_in &Idx, int
 ```asm
 BSTART.SFU THISTOGRAM, U16|U32
 B.DATR      DstDataType=U32, ByteId=0..3 (mandatory)
-B.IOT       SourceTile, FilterTile, mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       SourceTile, FilterTile, last, ->DstTile<TSize>
 BSTOP
 ```
 

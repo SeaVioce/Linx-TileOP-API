@@ -102,7 +102,7 @@ BSTART.MSCATTER.POPC DataType
 B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional, default 1)
 B.DIM       rCol, 0, ->LB2
-B.IOT       IndexTile, mask=PE_MASK, last
+B.IOT       IndexTile, last
 B.IOR       BaseGPR, zero, zero, ->zero
 BSTOP
 ```

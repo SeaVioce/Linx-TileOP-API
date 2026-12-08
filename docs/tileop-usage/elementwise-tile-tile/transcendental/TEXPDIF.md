@@ -27,7 +27,7 @@ B.DATR      Layout, DstDataType, Null   ; mixed dtype/layout 时合并为一条
 B.DIM       ValidCol, 0, ->LB0
 B.DIM       ValidRow, 0, ->LB1
 B.DIM       Col, 0, ->LB2
-B.IOT       SrcTile0, SrcTile1, mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       SrcTile0, SrcTile1, last, ->DstTile<TSize>
 BSTOP
 ```
 

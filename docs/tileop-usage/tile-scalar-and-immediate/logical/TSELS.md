@@ -88,7 +88,7 @@ B.DATR      PadValue (optional)
 B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional)
 B.DIM       rCol, 0, ->LB2  ; (optional)
-B.IOT       Predicate, SrcTrue, mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       Predicate, SrcTrue, last, ->DstTile<TSize>
 B.IOR       ScalarFalseGPR, zero, zero, ->zero (optional)
 BSTOP
 ```

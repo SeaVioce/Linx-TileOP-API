@@ -7,7 +7,7 @@
 当前 API 中可用的调用形式：
 
 ```cpp
-template <int PEMask = 15, is_tile_data_v tile_shape_dst, is_tile_data_v tile_shape_src>
+template <is_tile_data_v tile_shape_dst, is_tile_data_v tile_shape_src>
 void GMOV(tile_shape_dst &dst, uint64_t peer_tid, const tile_shape_src &src);
 ```
 

@@ -65,7 +65,7 @@ GPR 掩码的有效区域还受以下覆盖上限约束（物理 `Col` 可以更
 PredicateTile IOT；原子操作也有对应宏形式。默认反汇编会保留这些属性。
 
 `min > max` 在当前参与 PE 产生副作用之前 fault，不回滚其他 PE 的副作用。
-PE mask 为零时不读取边界。API 不在主机侧增加统一 preflight 或 trap；
+API 不在主机侧增加统一 preflight 或 trap；
 这些执行语义由支持该 ISA 扩展的目标实现负责。
 
 验证覆盖汇编/反汇编往返、显式零范围、64 位负/大边界、23 个 C++ wrapper 的 IR 和对象生成；不将编译测试视作硬件执行验证。

@@ -26,7 +26,7 @@ void TGPR2T(D &dst, uint64_t gpr0, uint64_t gpr1, uint64_t gpr2,
 - `dst` 必须是 Local U8，且 valid shape/layout 只能是 `CUBE_M32 32x4` 或 `CUBE_M16 16x8`。
 - 四个 GPR 的顺序有语义，不得交换或省略。wrapper 将其编码为两个立即连续的 source-only `B.IOR`，arity 必须为 `3+1`。
 - `CUBE_M32` 将每 32 行的 8 个 predicate bit 打包到一个选定 U8 byte；`CUBE_M16` 将每 16 行打包到两个选定 U8 byte。
-- 当前 C++ wrapper 使用全 PE mask，并采用省略 `B.DATR` 的默认行为：Zero padding、ByteOffset0。
+- 当前 C++ wrapper 采用省略 `B.DATR` 的默认行为：Zero padding、ByteOffset0。
 - 操作不读取旧 destination payload，不修改 GPR 或数值状态，也没有内存副作用。
 
 ## 默认值
@@ -43,7 +43,7 @@ B.DIM       LB0=ValidCol
 B.DIM       LB1=ValidRow
 B.IOR       GPR0, GPR1, GPR2
 B.IOR       GPR3
-B.IOT       mask=PE_MASK, last, ->destination<TSize>
+B.IOT       last, ->destination<TSize>
 BSTOP
 ```
 

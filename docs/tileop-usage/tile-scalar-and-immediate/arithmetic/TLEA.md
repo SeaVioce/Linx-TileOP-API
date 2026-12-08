@@ -59,11 +59,10 @@ void TLEA(tile_shape_out &dst, tile_shape_in &src, unsigned element_bits);
 - 省略 `B.DATR` 时,PadValue 使用 `Null`,layout 使用 RowMajor;Layout 字段 29/31 分别选择 CUBE_M32/CUBE_M16(CUBE_M16 b64 输出未分配)。
 - `LB0` 给出 `ValidCol`,必须存在且非零;省略 `LB1` 时 `ValidRow=1`,省略 `LB2` 时目的物理列数等于 `ValidCol`。
 - `B.IOR` 必须存在,`RegSrc0` 提供元素位宽;没有隐含宽度或基址。其余字段编码为零。
-- `PE_MASK=0000` 在任何读取、分配和 fault 之前都是严格 no-op。
 
 ## 异常和边界行为
 
-不支持的索引类型或元素宽度、非法 layout/descriptor/schema、逻辑 shape 不匹配,会在效果产生前被拒绝;目的容量不足走 `Fault_TileAllocation`。`TLEA` 不引入溢出、访存或数值状态 fault。`PE_MASK=0000` 时不产生状态或内存影响;非法调用不会发布部分输出或部分副作用。padding、alias 及 fault 行为以本页已经列出的约束为准,未明确声明的状态不可依赖。
+不支持的索引类型或元素宽度、非法 layout/descriptor/schema、逻辑 shape 不匹配,会在效果产生前被拒绝;目的容量不足走 `Fault_TileAllocation`。`TLEA` 不引入溢出、访存或数值状态 fault。非法调用不会发布部分输出或部分副作用。padding、alias 及 fault 行为以本页已经列出的约束为准,未明确声明的状态不可依赖。
 
 ## 结果说明
 
@@ -79,7 +78,7 @@ B.DATR      PadValue, Layout (optional)
 B.DIM       ValidCol, 0, ->LB0
 B.DIM       ValidRow, 0, ->LB1  ; (optional)
 B.DIM       DstCol, 0, ->LB2    ; (optional)
-B.IOT       IndexTile, mask=PE_MASK, last, ->ByteOffsetTile<TSize>
+B.IOT       IndexTile, last, ->ByteOffsetTile<TSize>
 B.IOR       ElementBitsGPR, zero, zero, ->zero
 BSTOP
 ```

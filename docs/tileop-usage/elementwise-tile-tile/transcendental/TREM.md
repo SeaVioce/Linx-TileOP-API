@@ -89,7 +89,7 @@ B.DATR      PadValue (optional)
 B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional)
 B.DIM       rCol, 0, ->LB2  ; (optional)
-B.IOT       Dividend, Divisor, mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       Dividend, Divisor, last, ->DstTile<TSize>
 BSTOP
 ```
 

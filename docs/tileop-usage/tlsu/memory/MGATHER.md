@@ -102,7 +102,7 @@ B.DATR      PadValue, Layout (optional)
 B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional)
 B.DIM       rCol, 0, ->LB2  ; (optional)
-B.IOT       IndexTile, mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       IndexTile, last, ->DstTile<TSize>
 B.IOR       BaseGPR, zero, zero, ->zero
 BSTOP
 ```

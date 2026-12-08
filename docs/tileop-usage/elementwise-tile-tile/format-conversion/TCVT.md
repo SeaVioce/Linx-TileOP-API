@@ -43,8 +43,7 @@ TCVT<LINX_RDN>(scale_e8m0, scale_bf16);   // -> B.DATR ..., RTM
 同类型浮点的显式 `RNE/RTZ/RTM/RTP/RNA/RHB` 只改变有效有限值的数值，结果
 仍是原浮点格式；非整数输入设置 `NX`，整数、零和无穷值保持其编码，负数舍入到
 零时保留负零。`Sat` 不改变该专用路径的有限结果。显式 `RTO` 在完整预检阶段
-被拒绝，且不会分配目标 Tile 或发布部分结果。`PE_MASK=0000` 仍优先保持严格
-no-op。跨类型转换、scalar conversion、E8M0/E6M2 及 packed 类型不适用这条
+被拒绝，且不会分配目标 Tile 或发布部分结果。跨类型转换、scalar conversion、E8M0/E6M2 及 packed 类型不适用这条
 同类型浮点规则。
 
 这里的“同类型”指 TCVT 的操作类型；`reinterpret_tile` 的 backing 类型不改变
@@ -196,7 +195,7 @@ B.DATR DstDataType, RNONE
 B.DIM rValidCol, 0, ->lb0
 B.DIM rValidRow, 0, ->lb1
 B.DIM zero, PhysicalCol, ->lb2
-B.IOT SrcTile, mask=1111, last, ->DstTile<DstTSize>
+B.IOT SrcTile, last, ->DstTile<DstTSize>
 ```
 
 对于 `CUBE_M16` 和 `CUBE_M32`，ADR-0110 定义如下：
@@ -211,7 +210,7 @@ BSTART.TEPL TCVT, SrcDataType
 B.DATR DstDataType, RNONE
 B.DIM rValidCol, 0, ->lb0
 B.DIM rValidRow, 0, ->lb1
-B.IOT SrcTile, mask=1111, last, ->DstTile<DstTSize>
+B.IOT SrcTile, last, ->DstTile<DstTSize>
 ```
 
 在 `TileArray` 的 CUBE-M TCVT 中，writer 同样只编码 `LB0=ValidCol` 和

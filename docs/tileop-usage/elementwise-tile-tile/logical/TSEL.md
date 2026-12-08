@@ -77,8 +77,8 @@ BSTART.TEPL TSEL, DataType
 B.DIM ValidCol ->LB0
 B.DIM ValidRow ->LB1
 B.DIM PhysicalCol ->LB2
-B.IOT Predicate, SrcTrue, mask=1111
-B.IOT SrcFalse, mask=1111, last, ->Dst<TSize>
+B.IOT Predicate, SrcTrue
+B.IOT SrcFalse, last, ->Dst<TSize>
 ```
 
 GPR mask：
@@ -88,7 +88,7 @@ BSTART.TEPL TSEL, DataType
 B.DIM ValidCol ->LB0
 B.DIM ValidRow ->LB1
 B.DIM PhysicalCol ->LB2
-B.IOT SrcTrue, SrcFalse, mask=1111, last, ->Dst<TSize>
+B.IOT SrcTrue, SrcFalse, last, ->Dst<TSize>
 B.IOR [MaskLow], []            ; 16/32/64-bit
 ; B.IOR [MaskLow, MaskHigh], [] ; 8-bit
 ```

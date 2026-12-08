@@ -92,8 +92,8 @@ B.DATR      PadValue (optional)
 B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional)
 B.DIM       rCol, 0, ->LB2  ; (optional)
-B.IOT       SrcLeft, SrcRight, mask=PE_MASK
-B.IOT       SrcAddend, mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       SrcLeft, SrcRight
+B.IOT       SrcAddend, last, ->DstTile<TSize>
 BSTOP
 ```
 

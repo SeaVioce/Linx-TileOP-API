@@ -11,15 +11,15 @@
 template <is_tile_data_v tile_shape, is_global_data_v gm_shape>
 requires(!tile_shape::IsCubeLayout) void TLOAD(tile_shape &dst, gm_shape &src);
 
-template <is_tile_data_v shp, int PEMask = 15, is_global_data_v gm_shape>
+template <is_tile_data_v shp, is_global_data_v gm_shape>
 PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src);
-template <is_tile_data_v shp, int PEMask = 15, is_global_data_v gm_shape>
+template <is_tile_data_v shp, is_global_data_v gm_shape>
 PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src);
 template <is_tile_data_v cube_shape, is_global_data_v gm_shape>
 requires(cube_shape::IsCubeLayout) void TLOAD(cube_shape &dst, gm_shape &src);
 
 // Convolution weight conversion: GM OHWI/OIHW -> Shared row-major [N][K].
-template <WeightLayoutEnum WeightLayout, int PEMask = 1,
+template <WeightLayoutEnum WeightLayout,
           is_tile_data_v shp, is_global_data_v gm_shape>
 PTO_SHARED_INLINE void TLOAD(
     SharedTile<shp> &dst, const gm_shape &src, WeightTLOADParams params);
@@ -75,11 +75,7 @@ convolution、Local/CUBE 目标或新的 assembly/publication 协议。
 
 #### PE participation 与 Shared generation
 
-该 overload 默认 `PEMask=1`，表示单 PE 发布完整 Shared generation；不带
-`B.ASSEMBLE` carrier 时只能使用单 bit mask。公开的非零 PE mask 为
-`1, 2, 4, 8, 12, 14, 15`。多 PE 分片需要由规范定义的 `B.ASSEMBLE` range
-carrier 负责显式范围和最终 LAST publication，不能仅将 `PEMask` 改成多 bit
-值来替代 assemble。
+完整写入由调用它的 PE 发布；多个写者用 B.ASSEMBLE 提供各自的 CELL 范围。
 
 共享 generation metadata 的字段编码可通过
 `encode_weight_tload_generation_metadata` 生成；它是 metadata 编码辅助函数，
@@ -295,7 +291,7 @@ BSTART.TLSU TLOAD, FP16
 B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1
 B.DIM       rCol, 0, ->LB2
-B.IOT       mask=1111, last, ->T<4KB>
+B.IOT       last, ->T<4KB>
 B.IOR       a0, a1, 0
 ```
 

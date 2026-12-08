@@ -37,19 +37,18 @@ TSTORE_ATOMIC_INC(dst, src);
 TSTORE_ATOMIC_DEC(dst, src);
 ```
 
-所有八个接口都可用模板参数选择参与 PE：
+在调用点用 PE_ID 选择写者。
 
 ```cpp
-TSTORE_ATOMIC_ADD<12>(dst, src); // PE mask 1100
-TSTORE_ATOMIC_ADD<0>(dst, src);  // 架构严格空操作
+if (get_thread_idx() < 2) TSTORE_ATOMIC_ADD(dst, src);
 ```
 
-`PEMask` 可为 `0, 1, 2, 4, 8, 12, 14, 15`。Local `CUBE_M16/M32`
-还可以使用 Predicate Tile execution mask；第二个模板参数控制反选：
+Local `CUBE_M16/M32`
+还可以使用 Predicate Tile execution mask；布尔模板参数控制反选：
 
 ```cpp
-TSTORE_ATOMIC_ADD<15, false>(dst, local_cube, predicate);
-TSTORE_ATOMIC_ADD<15, true>(dst, local_cube, predicate); // PredInv=1
+TSTORE_ATOMIC_ADD<false>(dst, local_cube, predicate);
+TSTORE_ATOMIC_ADD<true>(dst, local_cube, predicate); // PredInv=1
 ```
 
 Predicate 的 CUBE layout 和 valid shape 必须与 Local 源一致。该重载固定
@@ -121,16 +120,15 @@ LB2 物理列数。每个有效元素对对应 GM 地址执行一次原子读改
 
 ### Shared Tile 与部分 PE 存储
 
-`TSTORE(gm, shared)` 只接受完整的 `PE_MASK=1111` Shared store。需要写入非零
-PE 子集时使用：
+`TSTORE(gm, shared)` 从已发布的 Shared 源写入 GM。部分写回接口如下。
 
 ```cpp
-template <int PEMask = 15, is_global_data_v gm_shape,
+template <is_global_data_v gm_shape,
           is_shared_tile_v SharedTileT>
 PTO_SHARED_INLINE void TSTORE_PART(gm_shape &dst, const SharedTileT &src);
 ```
 
-`PEMask` 只能是 `1, 2, 4, 8, 12, 14, 15`。Shared Tile 的 Local payload
+Shared Tile 的 Local payload
 必须与 GM dtype 相同，必须是非 boxed RowMajor，且容量在 `128 B..256 KiB`
 （`SizeCode=1..12`）内。Shared handle 必须在当前函数或 inline SSA 生命周期
 内保持有效。`TSTORE`/`TSTORE_PART` 只存储 runtime valid rectangle；物理

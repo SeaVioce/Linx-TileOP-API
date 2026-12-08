@@ -110,8 +110,8 @@ B.DATR      Layout (optional)
 B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional)
 B.DIM       rCol, 0, ->LB2  ; (optional)
-B.IOT       DataTile, IndexTile, mask=PE_MASK
-B.IOT       MaskTile, mask=PE_MASK, last
+B.IOT       DataTile, IndexTile
+B.IOT       MaskTile, last
 B.IOR       BaseGPR, zero, zero, ->zero
 BSTOP
 ```

@@ -55,7 +55,7 @@ Shared Tile 必须使用 `TMOV_L2S_INSERT` / `TMOV_L2S_PUBLISH` 或
 转换不在此接口范围内。
 
 ```cpp
-template <int PEMask = 15, is_shared_tile_v SharedND,
+template <is_shared_tile_v SharedND,
           is_local_tile_v Cube>
 PTO_SHARED_INLINE void TMOV_CUBE_TO_SHARED_ND(SharedND &dst,
                                                const Cube &src);
@@ -64,7 +64,7 @@ PTO_SHARED_INLINE void TMOV_CUBE_TO_SHARED_ND(SharedND &dst,
 TMOV_CUBE_TO_SHARED_ND(assemble_writer, cube_fragment);
 ```
 
-未带 `B.ASSEMBLE` 的形式只允许单 bit `PEMask`，并要求源 capacity 等于完整
+未带 `B.ASSEMBLE` 的完整写入要求源 capacity 等于完整
 Shared parent capacity。多 PE 生产者必须用 `range::assemble`、
 `range::assemble_middle`、`range::assemble_last` 描述明确的 128-byte range；
 writer SizeCode 必须等于源 CUBE capacity，最终 `LAST` 才发布完整 parent。
@@ -93,7 +93,7 @@ source `B.IOT`。
 版本号与已固定的 0.58.7 catalog 快照保持原有含义。
 
 ```cpp
-// PEMask 默认 15。完整 parent 形式可由多个 PE 读取同一个完整源；
+// 完整 parent 形式可由多个 PE 读取同一个完整源；
 // 每个参与 PE 都分配一个独立 Local 目标，不按 PE identity 自动切片。
 TMOV_SHARED_ND_TO_CUBE(dst_cube, shared_nd);
 

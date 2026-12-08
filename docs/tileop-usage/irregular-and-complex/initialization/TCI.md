@@ -103,7 +103,7 @@ B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional, default 1; when present must equal 1)
 B.DIM       rCol, 0, ->LB2  ; (optional, default ValidCol)
 B.IOR       Start, Direction (optional; omission selects 0 and ascending)
-B.IOT       mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       last, ->DstTile<TSize>
 BSTOP
 ```
 
@@ -116,7 +116,7 @@ B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1
 B.DIM       rPhysicalCol, 0, ->LB2
 B.IOR       [StartGPR, Step2DGPR], []
-B.IOT       mask=1111, last, ->DstTile<TSize>
+B.IOT       last, ->DstTile<TSize>
 BSTOP
 ```
 

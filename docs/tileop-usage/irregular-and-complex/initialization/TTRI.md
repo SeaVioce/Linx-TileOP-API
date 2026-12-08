@@ -87,7 +87,7 @@ B.DIM       rValidCol, 0, ->LB0
 B.DIM       rValidRow, 0, ->LB1  ; (optional, default 1)
 B.DIM       rCol, 0, ->LB2  ; (optional, default ValidCol)
 B.IOR       Diagonal, Orientation (optional; omission selects 0 and lower)
-B.IOT       mask=PE_MASK, last, ->DstTile<TSize>
+B.IOT       last, ->DstTile<TSize>
 BSTOP
 ```
 

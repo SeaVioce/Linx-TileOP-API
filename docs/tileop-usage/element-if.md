@@ -5,7 +5,7 @@ Clang/LLVM 已移除 element-for/element-if 区域框架。
 `TPARTELEMENT` 已删除，view metadata、typed element view 和 NORM view 能力宏不再提供。
 
 逐元素循环、条件、活跃集合、重汇合、布局及临时结果应由上层结构化语言编译器完成。
-交给 LLVM 的操作须包含明确的 Tile 输入/输出、PE_MASK、支持的
+交给 LLVM 的操作须包含明确的 Tile 输入/输出、支持的
 GPR/PredicateCell ExecutionMask，以及数据和副作用依赖。
 
 `ElementTile` 仍是独立存储形状；`TPARTVIEW`、`TileArray`、`TASSEMBLY`、
