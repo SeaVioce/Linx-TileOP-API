@@ -60,12 +60,12 @@ PE0 成功后与 workers 到达 worker runtime 内的同一静态 `SYNC.CORE`。
 musl group 平台必须提供符合 musl 内部 TCB、DTV、TLS image、locale、canary 和宿主服务约定的四套私有状态；“非零 TP”不是充分条件。已有 Linx musl 原子操作仍有历史 stub，因此不能据此宣称 pthread、并发 libc 服务已验收。静态 PIE 的自重定位发生在 CRT shared 初始化之前，目前明确拒绝多 PE，worker 在 relocation 写入前 trap；需要专门 loader 后才能支持。动态加载器及 Linux 实际设备启动尚无四 PE 运行验收。
 
 采用 PR #191 后，未标注的外部函数、间接调用和 runtime helper 使用普通 Private ABI。
-`-mlinx-runtime-intra-abi` 仅作为兼容选项接受，不再注入任何共享调用合同。
+`-mlinx-runtime-intra-abi` 和整函数共享属性已删除，升级构建参数时须移除旧选项。
 compiler-rt 的 group worker 对共享 descriptor、state/result/error 使用显式 IntraCore
 访问，callback 使用普通 Private 调用 ABI；每个 callback 必须显式指定自身共享访问的域。
 musl、构造函数、process/invocation 初始化钩子和平台 launcher 中依赖旧自动转换的共享
 访问也必须迁移，并与调用方重新构建。PE0 准备供其他 PE 或 Tile 消费的数据时，应使用
-scoped store/copy/atomic 接口或显式共享函数实现，随后满足启动发布与同步要求。
+scoped store/copy/atomic 接口逐次选择共享域，随后满足启动发布与同步要求。
 仅增加函数声明属性或保留旧编译选项不能使旧库实现满足新契约。
 
 ## 3. 协作加载与 Shared publication
@@ -104,8 +104,8 @@ SYNC_CORE();                 // 全部消费者完成后，才进入下一轮覆
 ```
 
 上述是控制流程示意；`produce/consume` 可使用普通 Private 调用 ABI，并在实现中显式
-指定共享 Scalar 访问的域。若选择显式共享函数属性，其声明、实现及内存调用合同必须
-匹配。Tile/IndexedGenerated 请求固定为 IntraCore，与其交互的 Scalar 初始化和读取
+逐次指定共享 Scalar 访问的域；整函数共享属性不再可用。
+Tile/IndexedGenerated 请求固定为 IntraCore，与其交互的 Scalar 初始化和读取
 即使由同一 PE 发出也必须显式使用 IntraCore。不要在 `if (pe == 0)` 内单独调用 SYNC，
 也不要让不同 PE 用不同循环次数到达屏障。
 

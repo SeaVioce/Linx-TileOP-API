@@ -62,24 +62,19 @@ orders; neither implicitly selects a shared scope. Scalar stack spills and
 reloads remain Private. Tile carriers and marked element loops retain their
 fixed-IntraCore Tile/IndexedGenerated lowering.
 
-`PTO_SCALAR_SHAREABILITY("intra")` before a function declaration sets an explicit
-whole-function shared contract (`inter` is also supported). Ordinary accesses,
-including supported memory copies, lower to scoped requests before optimization.
-Explicit builtins retain their selected scope. Shared functions stay out of
-line; memory-accessing callees need matching declarations or call-site contracts
-and implementations that honor them. Inline assembly, indirect memory calls
-without a matching contract, and unsupported memory intrinsics are diagnosed
-inside shared functions. Unsupported aggregate/scalable shared accesses,
-non-GM address spaces, and unaligned or wider-than-64-bit shared atomics require
-a separate implementation. `PTO_SCALAR_SHAREABILITY("private")` retains ordinary
-memory semantics, like the unmarked default.
+LLVM PR #191 removes the whole-function `linx_scalar_shareability` attribute,
+its feature macro and automatic lowering pass. `PTO_SCALAR_SHAREABILITY` cannot
+be used with that compiler. Select IntraCore or InterCore separately at every
+shared access through scoped builtins or the library wrappers above; ordinary
+accesses in the same function remain Private. Helpers using scoped interfaces
+can inline normally.
 
-Unmarked external functions, indirect calls and runtime helpers use the ordinary
-Private ABI and do not require a sharing annotation merely to be called. Shared
-copies and initialization across library boundaries still require scoped
-interfaces or explicitly attributed implementations. The legacy
-`-mlinx-runtime-intra-abi` flag is accepted for build-script compatibility but
-has no effect; it no longer injects sharing contracts into functions or calls.
+External functions, indirect calls and runtime helpers use the ordinary Private
+ABI and do not require a sharing annotation merely to be called. Shared copies
+and initialization across library boundaries require explicit scoped accesses
+in the implementation. The legacy `-mlinx-runtime-intra-abi` option is removed;
+both the driver and cc1 reject it. Remove it when upgrading build scripts and
+rebuild libraries whose shared accesses relied on the previous policy.
 
 When migrating code that relied on automatic sharing:
 
@@ -92,7 +87,7 @@ When migrating code that relied on automatic sharing:
   a private source copied into Tile input needs Private reads and IntraCore writes.
 - Use explicit scoped atomics for shared state and migrate shared operations in
   musl, launchers and runtime adapters. Rebuild affected libraries and callers;
-  retaining the compatibility flag does not migrate their memory accesses.
+  remove the old flag and migrate the accesses in each implementation.
 
 For example, copying a private per-PE buffer into GM input consumed by Tile uses:
 

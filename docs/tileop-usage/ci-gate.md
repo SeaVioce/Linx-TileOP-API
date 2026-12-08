@@ -15,13 +15,13 @@ musl 分支头混用。
 [LLVM PR #191](https://github.com/LinxISA/llvm-project/pull/191) 将普通 Scalar
 访存改为默认 Private，停止根据指针逃逸、全局变量或调用自动推导 IntraCore。
 未标注的外部函数、间接调用和 runtime helper 使用普通 Private ABI。
-`-mlinx-runtime-intra-abi` 在新工具链中仅为兼容空选项；即使
-`LINX_TEST_CXXFLAGS` 中保留它，也不会建立共享调用合同。
+`-mlinx-runtime-intra-abi` 和整函数 `linx_scalar_shareability` 属性已删除；
+升级时必须从 `LINX_TEST_CXXFLAGS` 及其他构建参数中移除旧选项，Driver/cc1 均会拒绝它。
 这份文档描述升级契约，不表示工作流 pin、musl 或 fixture 已完成迁移。
 
 升级门禁工具链时，先按 [Scalar GM shareability](scalar-shareability.md) 迁移
 fixture、runtime adapter、launcher 和库中的共享 Scalar 访问，再更新配套 pin 并重建。
-共享初始化、拷贝和原子操作需要显式 scoped 接口或满足合同的共享函数实现；
+共享初始化、拷贝和原子操作需要在实现中逐次使用显式 scoped 接口；
 只修改调用方声明或添加兼容选项不能迁移旧库。特别是
 `test/test_scalar_shareability.py` 的混合 Scalar/TLOAD/TSTORE fixture 仍含普通
 初始化和读取，切换新编译器前须改为显式 IntraCore，才能继续要求共享指令编码。
@@ -29,7 +29,7 @@ fixture、runtime adapter、launcher 和库中的共享 Scalar 访问，再更�
 当前 fixture 不验收 C++ exception runtime，因此使用 `-fno-exceptions`；断言保持开启。
 `-fno-builtin` 控制 libc builtin 优化，并不选择共享域。
 新工具链默认 Private 函数的普通外部/间接调用不再因缺少共享合同而被拒绝；
-显式 IntraCore/InterCore 函数内的内存调用仍需匹配合同，应分别验证这两种情形。
+函数调用不会传递共享域；共享访问由被调用实现通过 scoped 接口逐次指定。
 
 ## 缓存
 
@@ -66,9 +66,9 @@ required gate 不下载、构建或运行 `SuperScalarModel`，也不检查模�
 
 ## 编译器与寄存器载体
 
-采用 PR #191 后，未标注或显式 Private 函数的普通 Scalar 访存保留普通 LLVM
-内存语义，可进行常量传播、store-to-load forwarding 和 DSE。显式 IntraCore/InterCore
-函数中的普通访问在优化前降低为 scoped 请求；显式 builtin 保留其所选 scope。
+采用 PR #191 后，普通 Scalar 访存默认为 Private，保留普通 LLVM
+内存语义，可进行常量传播、store-to-load forwarding 和 DSE。共享域由每次访问的
+显式 builtin 或 scoped 库接口选择，同一函数可混合 Private/IntraCore/InterCore。
 旧自动共享流水线的 InlineAsmConstantPrepare、TileHelperPrepare、CarrierPrepare
 和 PrivateObjectPromotion 已移除，不能继续依赖它们恢复或推导共享访问。
 
