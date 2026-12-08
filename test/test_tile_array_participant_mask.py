@@ -81,7 +81,9 @@ class TileArrayParticipantMaskTest(unittest.TestCase):
             pe0 = text[text.index("define dso_local void @assemble_pe0"):]
             pe0 = pe0[:pe0.index("define dso_local void @assemble_default")]
             self.assertIn("B.ASSEMBLE", pe0)
-            self.assertIn("== 8\\0A", pe0)
+            # PE selection is expressed by the surrounding control flow. The
+            # Tile binders themselves are mask-free.
+            self.assertNotRegex(pe0, r"B\.IOT[^\n]*mask=")
             default = text[text.index("define dso_local void @assemble_default"):]
             self.assertIn("BSTART.TEPL 40,", default)
             self.assertNotIn("pto.pe_domain", text)

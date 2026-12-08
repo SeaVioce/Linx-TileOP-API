@@ -460,7 +460,7 @@ class TileArrayOutputRef {
 public:
   using SubTileType = SubTile;
 
-  template <typename, int, int, unsigned>
+  template <typename, int, int>
   friend class TileArray;
 
   __attribute__((always_inline)) int row() const { return row_; }
@@ -523,7 +523,7 @@ public:
   }
 
 private:
-  template <typename, int, int, unsigned>
+  template <typename, int, int>
   friend class TileArray;
   template <typename Carrier>
   __attribute__((always_inline))

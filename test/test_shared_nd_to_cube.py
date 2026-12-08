@@ -28,7 +28,9 @@ NEGATIVES = {
     "RANGE": "range must fit the parent capacity",
     "LENGTH": "fragment must equal destination capacity",
     "SIZE_CODE": "length must be 128B..256KiB power of two",
-    "MASK": "requires an encodable PE mask",
+    # The former template argument was the encoded PE mask. Keep its spelling
+    # as a rejection test after the mask parameter was removed.
+    "MASK": "invalid explicitly-specified argument",
     "ASSEMBLE": "no matching function",
     "SLOT": "requires a compiler-managed SharedTile",
     "OLD_SUBVIEW": "no matching function",
