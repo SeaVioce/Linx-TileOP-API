@@ -47,7 +47,7 @@ class WeightTLOADContractTest(unittest.TestCase):
         ):
             self.assertIn(command, block)
         self.assertIn('B.IOS ->%S[Shared]', block)
-        self.assertIn('[Shared] "+Sr"(dst.handle_ref())', block)
+        self.assertIn('[Shared] "=Sr"(dst.handle_ref())', block)
         self.assertNotIn("PEMask", block)
 
     def test_compile_fixture_exercises_weight_overload(self):

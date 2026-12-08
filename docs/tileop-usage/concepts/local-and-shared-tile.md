@@ -118,7 +118,6 @@ void shared_roundtrip(float *out, float *in) {
   auto shared = TMOV_L2S_INSERT(src);       // SharedTile<Local>
   TMOV_S2L_BROADCAST(restored, shared);
   TSTORE(dst, shared);
-  SA_CLOSE(shared);
 }
 ```
 

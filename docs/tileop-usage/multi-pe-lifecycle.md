@@ -70,11 +70,11 @@ scoped store/copy/atomic 接口逐次选择共享域，随后满足启动发布�
 
 ## 3. 协作加载与 Shared publication
 
-同一 Core 的 PE 共享 S0–S63。启动 PE 用 `SA_OPEN<Slot>(expected)` 建立一代，并在其他 PE 绑定前完成交接。每条成功的生产操作贡献一次。单个 PE 可以生产不同分片。分片由 CELL 偏移和 writer extent 表达；计数达到预期值、数据和覆盖都完整之后，才允许消费者读取这一代。
+同一 Core 的 PE 共享 S0–S63。对 Sx 的整块写入定义一个新版本。对于分片写入，首个被接纳的目的绑定建立候选版本；其他写者按各自的 CELL 范围加入。同一分片的重试只生效一次。父对象的全部所需范围已覆盖、数据就绪后，硬件原子发布 descriptor 和 payload。软件无需提供贡献数或单独建立和关闭世代。
 
-例如 `SharedTileSlot<0, MatrixA>` 的两个生产者可各调用一次 `TLOAD_SLOT<SlotA, halfRows>(src, dstCell)`，另一个槽 B 由一次 `TLOAD_SLOT<SlotB>(src)` 完成。Group MATMUL 绑定两代数据，各 PE 依照 `group_M` 与自己的 PE ID 写出对应行。晚到的消费者可以读取仍然开放的已发布代。软件确认全部使用者用毕后，启动 PE 执行 `SA_CLOSE<Slot>()`，排空后可再次使用这个 ID。
+例如两个 PE 各调用一次 `TLOAD_SLOT<SlotA, halfRows>(src, dstCell)`，分别将上、下半片写入 S0。任意一片都可先到；一个 PE 也可执行两次不同的分片写。Group MATMUL 绑定 S0 与 S1 的对应版本，等待两者就绪后读取数据。跨 PE 控制流通过 `SharedTileSlot` 指定相同的架构名，物理版本由实现分配。
 
-直线代码也可用 `SA_OPEN(shared, N)` 和 `SA_CLOSE(shared)` 管理由编译器分配的 Shared 寄存器。目的操作数绑定到已建立的同一个寄存器。不同 PE 经不同控制流交换数据时，应使用显式 Slot。
+程序在重用同一 Sx 时，应让旧读者先绑定旧版本，并让定义新版本的写先于新读者绑定。既有同步可以提供这个顺序。已经绑定的读者保留原版本直到读取结束或被撤销；等待期间不会改绑到新版本。
 
 Group `TGATHER(slot, local, dstCell)` 将本 PE 的分片写入 Shared。`TSCATTER(local, slot, srcCell)` 将已发布的 Shared 分片读至 Local。普通索引选行的重载仍以 Local index Tile 为参数。
 

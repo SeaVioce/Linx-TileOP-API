@@ -3106,21 +3106,6 @@ blkv_bf16x2_max(const BLKV_BF16X2_TYPE &a, const BLKV_BF16X2_TYPE &b) {
 // All variants below are the NORM (no layout conversion) generic form.
 //===----------------------------------------------------------------------===//
 
-// For straight-line code the compiler can allocate the S register. Cross-PE
-// control flow should use a fixed SharedTileSlot so every PE names the same Sx.
-template <is_tile_data_v Shape>
-PTO_SHARED_INLINE void SA_OPEN(SharedTile<Shape> &slot, uint64_t expected) {
-  asm volatile("BSTART.SYS FALL\nSA.OPEN %S[Slot], %[Expected]\nC.BSTOP\n"
-               : [Slot] "=Sr"(slot.handle_ref())
-               : [Expected] "r"(expected) : "memory");
-}
-
-template <is_tile_data_v Shape>
-PTO_SHARED_INLINE void SA_CLOSE(SharedTile<Shape> &slot) {
-  asm volatile("BSTART.SYS FALL\nSA.CLOSE %S[Slot]\nC.BSTOP\n"
-               : [Slot] "+Sr"(slot.handle_ref()) : : "memory");
-}
-
 // TLOAD: GM -> Local Tile (BSTART.TLSU TLOAD). dst[i,j] = src[r0+i, c0+j].
 template <is_tile_data_v tile_shape, is_global_data_v gm_shape>
   requires(!tile_shape::IsCubeLayout)
@@ -3165,7 +3150,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
           "B.IOS ->%S[d0]<%Z[TileSize]>\n"
           "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
           "B.IOR [%[s0],%[GmStride]], []\n"
-          : [d0] "+Sr"(dst.handle_ref())
+          : [d0] "=Sr"(dst.handle_ref())
           : [s0]"r"(src.data()),
             [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
             [TileSize]"i"(tile_type_traits<typename ParentTile::TileDType>::TilesizeCode),
@@ -3191,7 +3176,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
             "B.IOS ->%S[d0]<%Z[TileSize]>\n" \
             "B.ASSEMBLE %c[Init], %c[Last], r" #N ", %c[Off], %c[WriterSize]\n" \
             "B.IOR [%[s0],%[GmStride]], []\n" \
-            : [d0] "+Sr"(dst.handle_ref()) \
+            : [d0] "=Sr"(dst.handle_ref()) \
             : [s0]"r"(src.data()), \
               [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode), \
               [TileSize]"i"(tile_type_traits<typename ParentTile::TileDType>::TilesizeCode), \
@@ -3473,7 +3458,6 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
       tile_type_traits<shp_dtype>::IsValidSharedActiveSize,
       "TLOAD Shared dst logical Tile size must be 128 B..256 KB (SizeCode=1..12)");
   SharedTile<shp> result;
-  SA_OPEN(result, 1);
   const size_t valid_col = result.GetValidCol();
   const size_t valid_row = result.GetValidRow();
   // ASL B.DIM: dynamic dims load from a GPR; per-dim SS/SD/DS/DD dispatch.
@@ -3485,7 +3469,7 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(result.handle_ref())
+    : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3501,7 +3485,7 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(result.handle_ref())
+    : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3517,7 +3501,7 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(result.handle_ref())
+    : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3533,7 +3517,7 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(result.handle_ref())
+    : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3562,7 +3546,7 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(dst.handle_ref())
+    : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3578,7 +3562,7 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(dst.handle_ref())
+    : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3594,7 +3578,7 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(dst.handle_ref())
+    : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3610,7 +3594,7 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM zero, %c[COL], ->lb2\n"
     "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
-    : [Shared] "+Sr"(dst.handle_ref())
+    : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
@@ -3664,7 +3648,7 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src,
       "B.DIM zero, %c[TotalK], ->lb2\n"
       "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
       "B.IOR [%[Base],%[Shape],%[Start]], []\n"
-      : [Shared] "+Sr"(dst.handle_ref())
+      : [Shared] "=Sr"(dst.handle_ref())
       : [Base] "r"(src.data()), [Shape] "r"(shape_word),
         [Start] "r"(start_word), [WeightLayout] "i"(static_cast<int>(WeightLayout)),
         [SrcType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -3674,22 +3658,7 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src,
       : "memory");
 }
 
-// A physical SharedTileSlot names the same architectural S register in all PEs.
-template <unsigned Slot>
-PTO_SHARED_INLINE void SA_OPEN(uint64_t expected) {
-  static_assert(Slot < 64);
-  asm volatile("BSTART.SYS FALL\nSA.OPEN S%c[Slot], %[Expected]\nC.BSTOP\n"
-               : : [Slot] "i"(Slot), [Expected] "r"(expected) : "memory");
-}
-
-template <unsigned Slot>
-PTO_SHARED_INLINE void SA_CLOSE() {
-  static_assert(Slot < 64);
-  asm volatile("BSTART.SYS FALL\nSA.CLOSE S%c[Slot]\nC.BSTOP\n"
-               : : [Slot] "i"(Slot) : "memory");
-}
-
-// Row-major GM rectangle into an opened Shared generation. In the fragment
+// Row-major GM rectangle into a fixed architectural Shared register. In the fragment
 // form the source points at the first element of this writer's own rectangle.
 template <typename Slot, unsigned WriterRows = Slot::Rows, is_global_data_v GM>
   requires(is_shared_tile_slot_v<Slot>)
@@ -6150,7 +6119,7 @@ TMOV_L2S_INSERT(SharedTile<tile_shape_src> &dst,
       "BSTART.TLSU TMOV.L2S.INSERT, %D[DataType]\n"
       "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
       "B.IOT %[src], last\n"
-      : [Shared] "+Sr"(dst.handle_ref())
+      : [Shared] "=Sr"(dst.handle_ref())
       : [src] "Tr"(src.data()),
         [DataType] "i"(type_traits<typename tile_shape_src::DType>::TypeCode),
         [TileSize] "i"(
@@ -6162,7 +6131,6 @@ template <is_tile_data_v tile_shape_src>
 PTO_SHARED_INLINE SharedTile<tile_shape_src>
 TMOV_L2S_INSERT(const tile_shape_src &src) {
   SharedTile<tile_shape_src> result(src);
-  SA_OPEN(result, 1);
   TMOV_L2S_INSERT(result, src);
   return result;
 }
@@ -6179,7 +6147,7 @@ TMOV_L2S_PUBLISH(SharedTile<tile_shape_src> &dst,
       "BSTART.TLSU TMOV.L2S.PUBLISH, %D[DataType]\n"
       "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
       "B.IOT %[src], last\n"
-      : [Shared] "+Sr"(dst.handle_ref())
+      : [Shared] "=Sr"(dst.handle_ref())
       : [src] "Tr"(src.data()),
         [DataType] "i"(type_traits<typename tile_shape_src::DType>::TypeCode),
         [TileSize] "i"(
@@ -6191,7 +6159,6 @@ template <is_tile_data_v tile_shape_src>
 PTO_SHARED_INLINE SharedTile<tile_shape_src>
 TMOV_L2S_PUBLISH(const tile_shape_src &src) {
   SharedTile<tile_shape_src> result(src);
-  SA_OPEN(result, 1);
   TMOV_L2S_PUBLISH(result, src);
   return result;
 }
@@ -6231,7 +6198,7 @@ PTO_SHARED_INLINE void TMOV_CUBE_TO_SHARED_ND(SharedND &dst,
       ".else\nB.DATR M162ND, DTYPE_NONE, Zero\n.endif\n"
       "B.IOS ->%S[Shared]<%Z[ParentSize]>\n"
       "B.IOT %[Src], last\n"
-      : [Shared] "+Sr"(dst.handle_ref())
+      : [Shared] "=Sr"(dst.handle_ref())
       : [Src] "Tr"(src.data()), [Layout] "i"(Cube::CubeStoreLayout),
         [ParentSize] "i"(ND::TilesizeCode)
       : "memory");
@@ -6315,7 +6282,7 @@ PTO_SHARED_INLINE void tmov_assemble_shared_nd(
         "B.IOS ->%S[Shared]<%Z[ParentSize]>\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RangeBase], %c[Offset], %c[WriterSize]\n"
         "B.IOT %[Src], last\n"
-        : [Shared] "+Sr"(dst.handle_ref())
+        : [Shared] "=Sr"(dst.handle_ref())
         : [Src] "Tr"(src.data()), [Layout] "i"(Convert ? Local::CubeStoreLayout : 0),
           [ParentSize] "i"(Parent::TilesizeCode), [Init] "i"(1),
           [Last] "i"(static_cast<int>(LAST)), [RangeBase] "r"(range_base),
@@ -18021,7 +17988,7 @@ PTO_SHARED_INLINE void TIMG2COL(SharedTile<shp> &dst, gm_shape &src,
       "B.IOR [%[GMBase], zero, zero], []\n"
       "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
       "B.IOS ->%[Shared]<%Z[TileSize]>\n"
-      : [Shared] "+Sr"(dst.handle_ref())
+      : [Shared] "=Sr"(dst.handle_ref())
       : [GMBase] "r"(src.data()),
         [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
         [Layout] "i"(timg2col_shared_layout_code(SourceOrder)),
@@ -18071,7 +18038,7 @@ PTO_SHARED_INLINE void TIMG2COL_SPART(SharedTile<shp> &dst, gm_shape &src,
       "B.IOR [%[GMBase], zero, zero], []\n"
       "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
       "B.IOS ->%[Shared]<%Z[TileSize]>\n"
-      : [Shared] "+Sr"(dst.handle_ref())
+      : [Shared] "=Sr"(dst.handle_ref())
       : [GMBase] "r"(src.data()),
         [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
         [Layout] "i"(timg2col_shared_layout_code(SourceOrder)),
