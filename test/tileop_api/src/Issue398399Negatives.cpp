@@ -53,21 +53,21 @@ void test(GM &gm, Source &source) { TSTORE_ATOMIC_ADD<3>(gm, source); }
 using Cube = CubeTileM32<uint32_t, 32, 8>;
 using ND = Tile<Location::Left, uint16_t, 32, 16, BLayout::RowMajor>;
 void test(SharedTile<ND> &dst, Cube &source) {
-  TMOV_CUBE_TO_SHARED_ND<1>(dst, source);
+  TMOV_CUBE_TO_SHARED_ND(dst, source);
 }
 
 #elif defined(SHOULD_FAIL_CUBE_SHARED_COLS)
 using Cube = CubeTileM32<uint32_t, 32, 8>;
 using ND = Tile<Location::Left, uint32_t, 16, 16, BLayout::RowMajor>;
 void test(SharedTile<ND> &dst, Cube &source) {
-  TMOV_CUBE_TO_SHARED_ND<1>(dst, source);
+  TMOV_CUBE_TO_SHARED_ND(dst, source);
 }
 
 #elif defined(SHOULD_FAIL_CUBE_SHARED_CAPACITY)
 using Cube = CubeTileM32<uint32_t, 32, 8>;
 using ND = Tile<Location::Left, uint32_t, 64, 8, BLayout::RowMajor>;
 void test(SharedTile<ND> &dst, Cube &source) {
-  TMOV_CUBE_TO_SHARED_ND<1>(dst, source);
+  TMOV_CUBE_TO_SHARED_ND(dst, source);
 }
 
 #elif defined(SHOULD_FAIL_CUBE_SHARED_WRITER_SIZE)

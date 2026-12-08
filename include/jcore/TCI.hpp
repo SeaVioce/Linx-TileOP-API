@@ -108,7 +108,7 @@ void TCI_2D_Impl(tile_shape &dst, T s) {
       "B.DIM zero, %c[ValidRow], ->lb1\n"
       "B.DIM zero, %c[PhysicalCol], ->lb2\n"
       "B.IOR [%[Start],%[Steps]],[]\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=Tr"(dst.data())
       : [DataType] "i"(type_traits<T>::TypeCode),
         [Layout] "i"(tile_shape::BFractal == BLayout::CubeM32 ? 29 : 31),

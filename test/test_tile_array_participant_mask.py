@@ -33,25 +33,9 @@ class TileArrayParticipantMaskTest(unittest.TestCase):
             self.assertEqual(result.returncode == 0, accepts, result.stderr)
 
     def test_public_type_and_invalid_masks(self):
-        self.host_compile(
-            "using A=TileArray<ElementTile<unsigned,32>,1,4,8>;"
-            "static_assert(A::participant_mask==8);"
-            "using R=decltype(std::declval<A&>()[0][0]);"
-            "static_assert(R::participant_mask==8);",
-            True,
-        )
-        for mask in (1, 2, 4, 8, 12, 14, 15):
-            with self.subTest(valid_mask=mask):
-                self.host_compile(
-                    f"TileArray<ElementTile<unsigned,32>,1,4,{mask}> ok;",
-                    True,
-                )
-        for mask in (0, 3, 5, 16):
-            with self.subTest(mask=mask):
-                self.host_compile(
-                    f"TileArray<ElementTile<unsigned,32>,1,4,{mask}> bad;",
-                    False,
-                )
+        self.host_compile("TileArray<ElementTile<unsigned,32>,1,4> local;", True)
+        for mask in (0, 1, 8, 15):
+            self.host_compile(f"TileArray<ElementTile<unsigned,32>,1,4,{mask}> old;", False)
 
     def test_nondefault_mask_rejects_unadapted_writer(self):
         self.host_compile(
@@ -128,20 +112,18 @@ class TileArrayParticipantMaskTest(unittest.TestCase):
             # four. Check the phase protocol as well as every site's PE mask.
             self.assertIn(len(assembly_blocks), (3, 4))
             for block in assembly_blocks:
-                self.assertRegex(block, r"B\.IOT[^\n]*mask=1000")
-                self.assertNotRegex(block, r"B\.IOT[^\n]*mask=1111")
+                self.assertRegex(block, r"B\.IOT")
+                self.assertNotRegex(block, r"B\.IOT[^\n]*mask=")
             self.assertRegex(pe0_asm, r"B\.ASSEMBLE\s+1, 0, [^,]+, 0, 1")
             self.assertRegex(pe0_asm, r"B\.ASSEMBLE\s+0, 1,")
             self.assertEqual(
                 len(re.findall(r"BSTART(?:\.TLSU\s+|\.)TSTORE\b", pe0_asm)), 1
             )
             default_asm = dumped.stdout[dumped.stdout.index("<assemble_default"):]
-            self.assertRegex(default_asm, r"B\.IOT[^\n]*mask=1111")
-            self.assertNotRegex(default_asm, r"B\.IOT[^\n]*mask=1000")
+            self.assertRegex(default_asm, r"B\.IOT")
+            self.assertNotRegex(default_asm, r"B\.IOT[^\n]*mask=")
             self.assertRegex(default_asm, r"BSTART\.TEPL\s+TXOR")
-            # Every PE0 producer, writer and consumer must use the template
-            # mask. No function annotation rewrites an implicit default.
-            self.assertNotRegex(pe0_asm, r"B\.IOT[^\n]*mask=1111")
+            self.assertNotRegex(pe0_asm, r"B\.IOT[^\n]*mask=")
 
             assembly = work / "mask.s"
             transport = work / "transport.o"
@@ -191,7 +173,7 @@ class TileArrayParticipantMaskTest(unittest.TestCase):
                 text=True, capture_output=True,
             )
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("no matching function", result.stderr)
+            self.assertIn("template argument", result.stderr)
 
 
 if __name__ == "__main__":

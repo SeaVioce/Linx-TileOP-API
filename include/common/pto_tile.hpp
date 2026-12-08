@@ -2687,9 +2687,6 @@ constexpr bool is_timg2col_type_code(int type_code) {
   }
 }
 
-constexpr bool is_timg2col_single_pe_mask(unsigned mask) {
-  return mask == 1 || mask == 2 || mask == 4 || mask == 8;
-}
 constexpr bool is_valid_subview_size_code(unsigned code) {
   return code >= 1 && code <= 12;
 }

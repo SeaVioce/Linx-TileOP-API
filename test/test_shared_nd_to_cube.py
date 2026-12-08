@@ -176,17 +176,12 @@ int main() {
   auto view = range::shared_nd_subview<64>(shared, 64);
   TMOV_SHARED_ND_TO_CUBE(fixed, view);
 ''', False),
-            "zero": (r'''
-  shared.SetValidShape(ValidShape{-1, 233});
-  auto view = range::shared_nd_subview<64>(shared, ~uintptr_t{0});
-  TMOV_SHARED_ND_TO_CUBE<0>(dst, view);
-  return dst.GetValidRow() != 7 || dst.GetValidCol() != 9;
-''', True),
-            "nonparticipant": (r'''
-  shared.SetValidShape(ValidShape{-1, 233});
-  auto view = range::shared_nd_subview<64>(shared, ~uintptr_t{0});
-  // Host shim is PE0 (mask bit 8); mask=0001 selects PE3.
-  TMOV_SHARED_ND_TO_CUBE<1>(dst, view);
+            "other_pe": (r'''
+  // The application selects PE3 before forming or consuming its view.
+  if (get_thread_idx() == 3) {
+    auto view = range::shared_nd_subview<64>(shared, ~uintptr_t{0});
+    TMOV_SHARED_ND_TO_CUBE(dst, view);
+  }
   return dst.GetValidRow() != 7 || dst.GetValidCol() != 9;
 ''', True),
         }
@@ -305,7 +300,7 @@ class NativeLowering(unittest.TestCase):
         self.compile("-S", "-fno-integrated-as",
                      str(FIXTURES / "SharedNDToCube.cpp"), "-o", str(output))
         text = output.read_text()
-        self.assertRegex(text, r"B\.IOS S\d+(?:\.reuse)?, mask=1111")
+        self.assertRegex(text, r"B\.IOS S\d+(?:\.reuse)?")
         self.assertRegex(text, r"B\.SUBVIEW 0, \w+, 0, 6")
         self.assertIn("B.SUBVIEW 0, zero, 64, 6", text)
         self.assertIn("B.DATR ND2M32, DTYPE_NONE, Zero", text)
@@ -314,10 +309,10 @@ class NativeLowering(unittest.TestCase):
     def test_shared_movement_overloads(self):
         for fixture, assertions in {
             "SharedMovement": (r"BSTART\.TIMG2COL\s+FP16", r"DN2ND\.normal",
-                               r"B\.IOS[^\n]*mask=0010", r"B\.ASSEMBLE",
+                               r"B\.IOS\s+->S\d+", r"B\.ASSEMBLE",
                                r"B\.SUBVIEW"),
             "TStoreShared": (r"BSTART\.TSTORE\s+FP32",
-                             r"B\.IOS[^\n]*mask=1100",
+                             r"B\.IOS\s+S\d+",
                              r"B\.SUBVIEW\s+0, zero, 8, 4"),
         }.items():
             with self.subTest(fixture=fixture):

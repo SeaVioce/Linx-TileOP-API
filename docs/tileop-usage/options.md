@@ -640,8 +640,8 @@ interface, not a replacement for matrix `fixp::Options`.
 using A = SharedTileSlot<0, SharedMatrixLeft<float, 64, 32>>;
 using B = SharedTileSlot<1, SharedMatrixRight<float, 16, 32>>;
 
-TIMG2COL_SPART_SLOT<DN2ND, 0, 1, A::LocalTileType>(input, image_params);
-TLOAD_SLOT<OIHW2NK, 1, 1, B::LocalTileType>(weights, weight_params);
+TIMG2COL_SPART_SLOT<DN2ND, 0, A::LocalTileType>(input, image_params);
+TLOAD_SLOT<OIHW2NK, 1, B::LocalTileType>(weights, weight_params);
 TMATMUL_SLOT<output_tile, 0, A, 1, B>(output);
 ```
 

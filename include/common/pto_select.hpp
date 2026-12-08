@@ -147,8 +147,8 @@ __attribute__((always_inline)) inline void
 emit_tile(D &dst, const Carrier &mask, const T &when_true, const F &when_false) {
   validate_numeric<D>(when_true, when_false);
   PTO_SELECT_EMIT(
-      "B.IOT %[Predicate], %[True], mask=1111\n"
-      "B.IOT %[False], mask=1111, last, ->%[Result]<%Z[Size]>\n",
+      "B.IOT %[Predicate], %[True]\n"
+      "B.IOT %[False], last, ->%[Result]<%Z[Size]>\n",
       [Predicate] "Tr"(mask), PTO_SELECT_INPUTS);
   publish_shape(dst, when_true);
 }
@@ -171,12 +171,12 @@ emit_gpr(D &dst, uint64_t low, uint64_t high, const T &when_true, const F &when_
   assert(when_true.GetValidRow() <= rows && when_true.GetValidCol() <= columns);
   if constexpr (TwoWords) {
     PTO_SELECT_EMIT(
-        "B.IOT %[True], %[False], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+        "B.IOT %[True], %[False], last, ->%[Result]<%Z[Size]>\n"
         "B.IOR [%[Low],%[High]], []\n",
         [Low] "r"(low), [High] "r"(high), PTO_SELECT_INPUTS);
   } else {
     PTO_SELECT_EMIT(
-        "B.IOT %[True], %[False], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+        "B.IOT %[True], %[False], last, ->%[Result]<%Z[Size]>\n"
         "B.IOR [%[Low]], []\n",
         [Low] "r"(low), PTO_SELECT_INPUTS);
   }

@@ -26,7 +26,7 @@ pto_region_unary(Out &dst, region::SubTileView<Parent, SubTile> &src) {
         "B.DIM zero, %c3, ->lb0\n"
         "B.DIM zero, %c4, ->lb1\n"
         "B.DIM zero, %c5, ->lb2\n"
-        "B.IOT %2, mask=1111, last, ->%0<%Z6>\n"
+        "B.IOT %2, last, ->%0<%Z6>\n"
         "B.SUBVIEW 0, %9, 0, %c7\n"
         : [Dst] "=Tr"(dst.data())
         : "i"(type_traits<typename SubTile::DType>::TypeCode),
@@ -61,7 +61,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_scalar(
         "B.DIM zero, %c3, ->lb0\n"
         "B.DIM zero, %c4, ->lb1\n"
         "B.DIM zero, %c5, ->lb2\n"
-        "B.IOT %2, mask=1111, last, ->%0<%Z6>\n"
+        "B.IOT %2, last, ->%0<%Z6>\n"
         "B.SUBVIEW 0, %9, 0, %c7\n"
         "B.IOR [%8],[]\n"
         : [Dst] "=Tr"(dst.data())
@@ -150,7 +150,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_unary_assemble(
   "B.DIM zero, %c3, ->lb0\n"                                                    \
   "B.DIM zero, %c4, ->lb1\n"                                                    \
   "B.DIM zero, %c5, ->lb2\n"                                                \
-  "B.IOT %2, mask=1111, last, ->%0<%Z6>\n"                                   \
+  "B.IOT %2, last, ->%0<%Z6>\n"                                   \
   "B.ASSEMBLE %c10, %c11, %8, 0, %c9\n"
 #define PTO_REGION_UNARY_ASSEMBLY_INPUTS                                   \
   "i"(type_traits<typename In::DType>::TypeCode),                          \
@@ -175,7 +175,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_unary_assemble(
                  "B.DIM zero, %c3, ->lb0\n"
                  "B.DIM zero, %c4, ->lb1\n"
                  "B.DIM zero, %c5, ->lb2\n"
-                 "B.IOT %2, %0, mask=1111, last\n"
+                 "B.IOT %2, %0, last\n"
                  "B.ASSEMBLE %c10, %c11, %8, 0, %c9\n"
                  :
                  : [Dst] "Tr"(dst.template parent_data<ParentSize>()),
@@ -255,7 +255,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_scalar_assemble(
   "B.DIM zero, %c3, ->lb0\n"                                                  \
   "B.DIM zero, %c4, ->lb1\n"                                                  \
   "B.DIM zero, %c5, ->lb2\n"                                              \
-  "B.IOT %2, mask=1111, last, ->%0<%Z6>\n"                                 \
+  "B.IOT %2, last, ->%0<%Z6>\n"                                 \
   "B.IOR [%[Scalar]],[]\n"                                                 \
   "B.ASSEMBLE %c10, %c11, %8, 0, %c9\n"
 #define PTO_REGION_SCALAR_ASSEMBLY_INPUTS                                  \
@@ -280,7 +280,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_scalar_assemble(
                  "B.DIM zero, %c3, ->lb0\n"
                  "B.DIM zero, %c4, ->lb1\n"
                  "B.DIM zero, %c5, ->lb2\n"
-                 "B.IOT %2, %0, mask=1111, last\n"
+                 "B.IOT %2, %0, last\n"
                  "B.IOR [%[Scalar]],[]\n"
                  "B.ASSEMBLE %c10, %c11, %8, 0, %c9\n"
                  :
@@ -376,7 +376,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_scalar_subview_assemble(
   "B.DIM zero, %c3, ->lb0\n"                                                  \
   "B.DIM zero, %c4, ->lb1\n"                                                  \
   "B.DIM zero, %c5, ->lb2\n"                                              \
-  "B.IOT %2, mask=1111, last, ->%0<%Z6>\n"                                 \
+  "B.IOT %2, last, ->%0<%Z6>\n"                                 \
   "B.SUBVIEW 0, %8, 0, %c9\n"                                             \
   "B.IOR [%14],[]\n"                                                       \
   "B.ASSEMBLE %c12, %c13, %10, 0, %c11\n"
@@ -385,7 +385,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_scalar_subview_assemble(
   "B.DIM zero, %c3, ->lb0\n"                                                  \
   "B.DIM zero, %c4, ->lb1\n"                                                  \
   "B.DIM zero, %c5, ->lb2\n"                                              \
-  "B.IOT %2, %0, mask=1111, last\n"                                       \
+  "B.IOT %2, %0, last\n"                                       \
   "B.SUBVIEW 0, %8, 0, %c9\n"                                             \
   "B.IOR [%14],[]\n"                                                       \
   "B.ASSEMBLE %c12, %c13, %10, 0, %c11\n"
@@ -503,7 +503,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_unary_subview_assemble(
   "B.DIM zero, %c3, ->lb0\n"                                                  \
   "B.DIM zero, %c4, ->lb1\n"                                                  \
   "B.DIM zero, %c5, ->lb2\n"                                              \
-  "B.IOT %2, mask=1111, last, ->%0<%Z6>\n"                                 \
+  "B.IOT %2, last, ->%0<%Z6>\n"                                 \
   "B.SUBVIEW 0, %8, 0, %c9\n"                                             \
   "B.ASSEMBLE %c12, %c13, %10, 0, %c11\n"
 #define PTO_REGION_UNARY_SUBVIEW_CONT_BODY                                  \
@@ -511,7 +511,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_unary_subview_assemble(
   "B.DIM zero, %c3, ->lb0\n"                                                  \
   "B.DIM zero, %c4, ->lb1\n"                                                  \
   "B.DIM zero, %c5, ->lb2\n"                                              \
-  "B.IOT %2, %0, mask=1111, last\n"                                       \
+  "B.IOT %2, %0, last\n"                                       \
   "B.SUBVIEW 0, %8, 0, %c9\n"                                             \
   "B.ASSEMBLE %c12, %c13, %10, 0, %c11\n"
 #define PTO_REGION_UNARY_SUBVIEW_ASSEMBLY_INPUTS                           \
@@ -695,10 +695,9 @@ PTO_REGION_SCALAR_SUBVIEW_DEST_WRAPPER(TMINS, 44)
 
 // Raw TileArray assembly transport. INIT allocates the parent; continuation
 // writers retain that ParentRef and use the same participant mask.
-template <int ParentSize, bool Init, bool Last, typename SubTile,
-          unsigned ParticipantMask>
+template <int ParentSize, bool Init, bool Last, typename SubTile>
 PTO_REGION_ALWAYS_INLINE void pto_region_tmov_assemble(
-    region::TileArrayOutputRef<SubTile, ParticipantMask> &dst,
+    region::TileArrayOutputRef<SubTile> &dst,
     const SubTile &src) {
   static_assert(is_element_assembly_fragment_v<SubTile>,
                 "TMOV assembly requires a supported full-storage element "
@@ -718,21 +717,19 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tmov_assemble(
   [ValidCol] "i"(SubTile::ValidCol), [ValidRow] "i"(SubTile::ValidRow),    \
   [PhysicalCol] "i"(SubTile::Cols), [ParentSize] "i"(ParentSize),          \
   [WriterSize] "i"(SubTile::TilesizeCode), [Offset] "r"(offset),           \
-  [Init] "i"(Init), [Last] "i"(Last), [PEMask] "i"(ParticipantMask),      \
+  [Init] "i"(Init), [Last] "i"(Last), \
   [ElemLayout] "i"(local_layout_code_v<SubTile>)
   if constexpr (Init) {
     asm volatile(PTO_REGION_TMOV_PREFIX
-                 PTO_PE_MASK_ASM(
-                     "B.IOT %[Src].reuse, mask=",
-                     ", last, ->%[Dst]<%Z[ParentSize]>\n")
+                 "B.IOT %[Src].reuse, last, ->%[Dst]<%Z[ParentSize]>\n"
                  PTO_REGION_TMOV_ASSEMBLE
                  : [Dst] "=Tr"(dst.template parent_data<ParentSize>())
                  : PTO_REGION_TMOV_INPUTS
                  : "memory");
   } else {
     asm volatile(PTO_REGION_TMOV_PREFIX
-                 PTO_PE_MASK_ASM("B.IOT %[Src].reuse, mask=", ", last\n")
-                 PTO_PE_MASK_ASM("B.IOT %[Dst].reuse, mask=", "\n")
+                 "B.IOT %[Src].reuse, last\n"
+                 "B.IOT %[Dst].reuse\n"
                  PTO_REGION_TMOV_ASSEMBLE
                  :
                  : [Dst] "Tr"(dst.template parent_data<ParentSize>()),
@@ -744,9 +741,9 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tmov_assemble(
 #undef PTO_REGION_TMOV_PREFIX
 }
 
-template <int ParentSize, typename SubTile, unsigned ParticipantMask>
+template <int ParentSize, typename SubTile>
 PTO_REGION_ALWAYS_INLINE void pto_region_tmov_phase(
-    region::TileArrayOutputRef<SubTile, ParticipantMask> &dst,
+    region::TileArrayOutputRef<SubTile> &dst,
     const SubTile &src) {
   if (dst.slot_count() == 1)
     pto_region_tmov_assemble<ParentSize, true, true>(dst, src);
@@ -758,10 +755,10 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tmov_phase(
     pto_region_tmov_assemble<ParentSize, false, false>(dst, src);
 }
 
-template <typename SubTile, unsigned ParticipantMask>
+template <typename SubTile>
   requires(is_element_assembly_fragment_v<SubTile>)
 PTO_REGION_ALWAYS_INLINE void TMOV(
-    region::TileArrayOutputRef<SubTile, ParticipantMask> dst,
+    region::TileArrayOutputRef<SubTile> dst,
     const SubTile &src) {
   switch (dst.parent_size_code()) {
 #define PTO_REGION_TMOV_PARENT_CASE(N)                                      \
@@ -849,7 +846,7 @@ pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
   "B.DIM zero, %c4, ->lb0\n"                                               \
   "B.DIM zero, %c5, ->lb1\n"
 #define PTO_REGION_TCVT_ASSEMBLY_SUFFIX                                    \
-  "B.IOT %3, mask=1111, last, ->%0<%Z7>\n"                                 \
+  "B.IOT %3, last, ->%0<%Z7>\n"                                 \
   "B.ASSEMBLE %c10, %c11, %8, 0, %c9\n"
 #define PTO_REGION_TCVT_ASSEMBLY_INPUTS                                    \
   "i"(type_traits<typename In::DType>::TypeCode),                           \
@@ -882,7 +879,7 @@ pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
     // record has L=1). The math input shares the final record.
     if constexpr (SourceCubeM) {
       asm volatile(PTO_REGION_TCVT_ASSEMBLY_PREFIX
-                   "B.IOT %3.reuse, %0.reuse, mask=1111, last\n"
+                   "B.IOT %3.reuse, %0.reuse, last\n"
                    "B.ASSEMBLE %c10, %c11, %8, 0, %c9\n"
                    :
                    : [Dst] "Tr"(dst.template parent_data<ParentSize>()),
@@ -891,7 +888,7 @@ pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
     } else {
       asm volatile(PTO_REGION_TCVT_ASSEMBLY_PREFIX
                    "B.DIM zero, %c6, ->lb2\n"
-                   "B.IOT %3.reuse, %0.reuse, mask=1111, last\n"
+                   "B.IOT %3.reuse, %0.reuse, last\n"
                    "B.ASSEMBLE %c10, %c11, %8, 0, %c9\n"
                    :
                    : [Dst] "Tr"(dst.template parent_data<ParentSize>()),
@@ -984,7 +981,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
   "B.DATR %D2, RNONE\n"                                                    \
   "B.DIM zero, %c4, ->lb0\n"                                               \
   "B.DIM zero, %c5, ->lb1\n"                                               \
-  "B.IOT %3, mask=1111, last, ->%0<%Z6>\n"                                 \
+  "B.IOT %3, last, ->%0<%Z6>\n"                                 \
   "B.SUBVIEW 0, %7, 0, %c8\n"                                             \
   "B.ASSEMBLE %c11, %c12, %9, 0, %c10\n"
 #define PTO_REGION_TCVT_SUBVIEW_CONT_BODY                                   \
@@ -992,7 +989,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
   "B.DATR %D2, RNONE\n"                                                    \
   "B.DIM zero, %c4, ->lb0\n"                                                   \
   "B.DIM zero, %c5, ->lb1\n"                                                   \
-  "B.IOT %3.reuse, %0.reuse, mask=1111, last\n"                                       \
+  "B.IOT %3.reuse, %0.reuse, last\n"                                       \
   "B.SUBVIEW 0, %7, 0, %c8\n"                                             \
   "B.ASSEMBLE %c11, %c12, %9, 0, %c10\n"
 #define PTO_REGION_TCVT_SUBVIEW_ASSEMBLY_INPUTS                            \
@@ -1090,7 +1087,7 @@ TCVT(Out &dst, region::SubTileView<Parent, SubTile> &src) {
         "B.DATR %D2, RNONE\n"
         "B.DIM zero, %c4, ->lb0\n"
         "B.DIM zero, %c5, ->lb1\n"
-        "B.IOT %3, mask=1111, last, ->%0<%Z6>\n"
+        "B.IOT %3, last, ->%0<%Z6>\n"
         "B.SUBVIEW 0, %7, 0, %c8\n"
         : [Dst] "=Tr"(dst.data())
         : "i"(type_traits<typename SubTile::DType>::TypeCode),
@@ -1108,7 +1105,7 @@ TCVT(Out &dst, region::SubTileView<Parent, SubTile> &src) {
         "B.DIM zero, %c4, ->lb0\n"
         "B.DIM zero, %c5, ->lb1\n"
         "B.DIM zero, %c6, ->lb2\n"
-        "B.IOT %3, mask=1111, last, ->%0<%Z7>\n"
+        "B.IOT %3, last, ->%0<%Z7>\n"
         "B.SUBVIEW 0, %8, 0, %c9\n"
         : [Dst] "=Tr"(dst.data())
         : "i"(type_traits<typename SubTile::DType>::TypeCode),
@@ -1152,7 +1149,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary(
       "B.DIM zero, %c4, ->lb0\n"
       "B.DIM zero, %c5, ->lb1\n"
       "B.DIM zero, %c6, ->lb2\n"
-      "B.IOT %2, %3, mask=1111, last, ->%0<%Z7>\n"
+      "B.IOT %2, %3, last, ->%0<%Z7>\n"
       "B.SUBVIEW 0, %8, 0, %c11\n"
       "B.SUBVIEW 1, %9, 0, %c11\n"
       : [Dst] "=Tr"(dst.data())
@@ -1188,7 +1185,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary(
       "B.DIM zero, %c3, ->lb0\n"
       "B.DIM zero, %c4, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %2, %6, mask=1111, last, ->%0<%Z9>\n"
+      "B.IOT %2, %6, last, ->%0<%Z9>\n"
       "B.SUBVIEW 0, %7, 0, %c8\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename SubTile::DType>::TypeCode),
@@ -1221,7 +1218,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary(
       "B.DIM zero, %c3, ->lb0\n"
       "B.DIM zero, %c4, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %6, %2, mask=1111, last, ->%0<%Z9>\n"
+      "B.IOT %6, %2, last, ->%0<%Z9>\n"
       "B.SUBVIEW 1, %7, 0, %c8\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename Tile::DType>::TypeCode), "Tr"(src1.data()),
@@ -1322,7 +1319,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_expand(
       "B.DIM zero, %c4, ->lb0\n"
       "B.DIM zero, %c5, ->lb1\n"
       "B.DIM zero, %c6, ->lb2\n"
-      "B.IOT %2, %3, mask=1111, last, ->%0<%Z7>\n"
+      "B.IOT %2, %3, last, ->%0<%Z7>\n"
       "B.SUBVIEW 0, %8, 0, %c11\n"
       "B.SUBVIEW 1, %9, 0, %c14\n"
       ".if %c12 == 29\n"
@@ -1379,7 +1376,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_row_expand(
       "B.DIM zero, %c3, ->lb0\n"
       "B.DIM zero, %c4, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %2, %6, mask=1111, last, ->%0<%Z9>\n"
+      "B.IOT %2, %6, last, ->%0<%Z9>\n"
       "B.SUBVIEW 0, %7, 0, %c8\n"
       ".if %c11 == 29\n"
       PTO_ROW_EXPAND_CUBE_DATR_ASM("CUBE_M32", "%c12")
@@ -1434,7 +1431,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_row_expand(
       "B.DIM zero, %c3, ->lb0\n"
       "B.DIM zero, %c4, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %6, %2, mask=1111, last, ->%0<%Z9>\n"
+      "B.IOT %6, %2, last, ->%0<%Z9>\n"
       "B.SUBVIEW 1, %7, 0, %c8\n"
       ".if %c11 == 29\n"
       PTO_ROW_EXPAND_CUBE_DATR_ASM("CUBE_M32", "%c12")
@@ -1477,7 +1474,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_col_expand(
       "B.DIM zero, %c3, ->lb0\n"
       "B.DIM zero, %c4, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %2, %6, mask=1111, last, ->%0<%Z9>\n"
+      "B.IOT %2, %6, last, ->%0<%Z9>\n"
       "B.SUBVIEW 0, %7, 0, %c8\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename SubTile::DType>::TypeCode),
@@ -1516,7 +1513,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_col_expand(
       "B.DIM zero, %c3, ->lb0\n"
       "B.DIM zero, %c4, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %6, %2, mask=1111, last, ->%0<%Z9>\n"
+      "B.IOT %6, %2, last, ->%0<%Z9>\n"
       "B.SUBVIEW 1, %7, 0, %c8\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename Tile::DType>::TypeCode), "Tr"(src1.data()),
@@ -1627,7 +1624,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_reduction_prefix(
       "B.DIM zero, %c4, ->lb0\n"
       "B.DIM %[DynValidRow], 0, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %2, %3, mask=1111, last, ->%0<%Z6>\n"
+      "B.IOT %2, %3, last, ->%0<%Z6>\n"
       "B.SUBVIEW 1, %7, 0, %c9\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename Tile::DType>::TypeCode),
@@ -1646,7 +1643,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_reduction_prefix(
       "B.DIM zero, %c4, ->lb0\n"
       "B.DIM zero, %c5, ->lb1\n"
       "B.DIM zero, %c6, ->lb2\n"
-      "B.IOT %2, %3, mask=1111, last, ->%0<%Z7>\n"
+      "B.IOT %2, %3, last, ->%0<%Z7>\n"
       "B.SUBVIEW 1, %8, 0, %c10\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename Tile::DType>::TypeCode),
@@ -1686,7 +1683,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_reduction_prefix(
       "B.DIM zero, %c4, ->lb0\n"
       "B.DIM %[DynValidRow], 0, ->lb1\n"
       "B.DIM zero, %c5, ->lb2\n"
-      "B.IOT %2, %3, mask=1111, last, ->%0<%Z6>\n"
+      "B.IOT %2, %3, last, ->%0<%Z6>\n"
       "B.SUBVIEW 0, %7, 0, %c9\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename SubTile::DType>::TypeCode),
@@ -1705,7 +1702,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_reduction_prefix(
       "B.DIM zero, %c4, ->lb0\n"
       "B.DIM zero, %c5, ->lb1\n"
       "B.DIM zero, %c6, ->lb2\n"
-      "B.IOT %2, %3, mask=1111, last, ->%0<%Z7>\n"
+      "B.IOT %2, %3, last, ->%0<%Z7>\n"
       "B.SUBVIEW 0, %8, 0, %c10\n"
       : [Dst] "=Tr"(dst.data())
       : "i"(type_traits<typename SubTile::DType>::TypeCode),
@@ -1751,7 +1748,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_reduction_prefix(
         "B.DIM zero, %c4, ->lb0\n"
         "B.DIM %[DynValidRow], 0, ->lb1\n"
         "B.DIM zero, %c5, ->lb2\n"
-        "B.IOT %2, %3, mask=1111, last, ->%0<%Z6>\n"
+        "B.IOT %2, %3, last, ->%0<%Z6>\n"
         "B.SUBVIEW 0, %7, 0, %c10\n"
         "B.SUBVIEW 1, %8, 0, %c10\n"
         : [Dst] "=Tr"(dst.data())
@@ -1771,7 +1768,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_reduction_prefix(
         "B.DIM zero, %c4, ->lb0\n"
         "B.DIM zero, %c5, ->lb1\n"
         "B.DIM zero, %c6, ->lb2\n"
-        "B.IOT %2, %3, mask=1111, last, ->%0<%Z7>\n"
+        "B.IOT %2, %3, last, ->%0<%Z7>\n"
         "B.SUBVIEW 0, %8, 0, %c11\n"
         "B.SUBVIEW 1, %9, 0, %c11\n"
         : [Dst] "=Tr"(dst.data())
@@ -1871,7 +1868,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_assemble(
   "B.DIM zero, %c4, ->lb0\n"                                                   \
   "B.DIM zero, %c5, ->lb1\n"                                                   \
   "B.DIM zero, %c6, ->lb2\n"                                               \
-  "B.IOT %2, %3, mask=1111, last, ->%0<%Z7>\n"                             \
+  "B.IOT %2, %3, last, ->%0<%Z7>\n"                             \
   "B.SUBVIEW 0, %8, 0, %c12\n"                                             \
   "B.SUBVIEW 1, %9, 0, %c12\n"                                             \
   "B.ASSEMBLE %c14, %c15, %10, 0, %c13\n"
@@ -1880,10 +1877,10 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_assemble(
   "B.DIM zero, %c4, ->lb0\n"                                                   \
   "B.DIM zero, %c5, ->lb1\n"                                                   \
   "B.DIM zero, %c6, ->lb2\n"                                               \
-  "B.IOT %2, %3, mask=1111\n"                                             \
+  "B.IOT %2, %3\n"                                             \
   "B.SUBVIEW 0, %8, 0, %c12\n"                                             \
   "B.SUBVIEW 1, %9, 0, %c12\n"                                             \
-  "B.IOT %0, mask=1111, last\n"                                           \
+  "B.IOT %0, last\n"                                           \
   "B.ASSEMBLE %c14, %c15, %10, 0, %c13\n"
 #define PTO_REGION_BINARY_ASSEMBLY_INPUTS                                  \
   "i"(type_traits<typename SubTile0::DType>::TypeCode),                    \
@@ -2031,7 +2028,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_tile_assemble(
       [ElemLayout] "i"(local_layout_code_v<SubTile>)
   if constexpr (Init) {
     asm volatile(PTO_REGION_BINARY_TILE_ASSEMBLY_PREFIX
-                 "B.IOT %[Src0], %[Src1], mask=1111, last, "
+                 "B.IOT %[Src0], %[Src1], last, "
                  "->%[Dst]<%Z[ParentSize]>\n"
                  "B.ASSEMBLE %c[Init], %c[Last], %[Offset], 0, %c[WriterSize]\n"
                  : [Dst] "=Tr"(dst.template parent_data<ParentSize>())
@@ -2039,8 +2036,8 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_tile_assemble(
                  : "memory");
   } else {
     asm volatile(PTO_REGION_BINARY_TILE_ASSEMBLY_PREFIX
-                 "B.IOT %[Src0], %[Src1], mask=1111\n"
-                 "B.IOT %[Dst], mask=1111, last\n"
+                 "B.IOT %[Src0], %[Src1]\n"
+                 "B.IOT %[Dst], last\n"
                  "B.ASSEMBLE %c[Init], %c[Last], %[Offset], 0, %c[WriterSize]\n"
                  :
                  : [Dst] "Tr"(dst.template parent_data<ParentSize>()),
@@ -2178,7 +2175,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_mixed_assemble(
   if constexpr (Init && ViewIsSrc0) {
     asm volatile(
         PTO_REGION_BINARY_MIXED_ASSEMBLY_PREFIX
-        "B.IOT %[View], %[Tile], mask=1111, last, "
+        "B.IOT %[View], %[Tile], last, "
         "->%[Dst]<%Z[ParentSize]>\n"
         "B.SUBVIEW 0, %[SourceOffset], 0, %c[SubviewSize]\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[DestinationOffset], 0, "
@@ -2189,7 +2186,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_mixed_assemble(
   } else if constexpr (Init) {
     asm volatile(
         PTO_REGION_BINARY_MIXED_ASSEMBLY_PREFIX
-        "B.IOT %[Tile], %[View], mask=1111, last, "
+        "B.IOT %[Tile], %[View], last, "
         "->%[Dst]<%Z[ParentSize]>\n"
         "B.SUBVIEW 1, %[SourceOffset], 0, %c[SubviewSize]\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[DestinationOffset], 0, "
@@ -2199,9 +2196,9 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_mixed_assemble(
         : "memory");
   } else if constexpr (ViewIsSrc0) {
     asm volatile(PTO_REGION_BINARY_MIXED_ASSEMBLY_PREFIX
-                 "B.IOT %[View], %[Tile], mask=1111\n"
+                 "B.IOT %[View], %[Tile]\n"
                  "B.SUBVIEW 0, %[SourceOffset], 0, %c[SubviewSize]\n"
-                 "B.IOT %[Dst], mask=1111, last\n"
+                 "B.IOT %[Dst], last\n"
                  "B.ASSEMBLE %c[Init], %c[Last], "
                  "%[DestinationOffset], 0, %c[WriterSize]\n"
                  :
@@ -2210,9 +2207,9 @@ PTO_REGION_ALWAYS_INLINE void pto_region_binary_mixed_assemble(
                  : "memory");
   } else {
     asm volatile(PTO_REGION_BINARY_MIXED_ASSEMBLY_PREFIX
-                 "B.IOT %[Tile], %[View], mask=1111\n"
+                 "B.IOT %[Tile], %[View]\n"
                  "B.SUBVIEW 1, %[SourceOffset], 0, %c[SubviewSize]\n"
-                 "B.IOT %[Dst], mask=1111, last\n"
+                 "B.IOT %[Dst], last\n"
                  "B.ASSEMBLE %c[Init], %c[Last], "
                  "%[DestinationOffset], 0, %c[WriterSize]\n"
                  :

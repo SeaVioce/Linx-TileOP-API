@@ -273,7 +273,7 @@ asm volatile(
       PTO_CUBE_TCVT_DATR_ASM
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -290,7 +290,7 @@ asm volatile(
       PTO_CUBE_TCVT_DATR_ASM
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -307,7 +307,7 @@ asm volatile(
       PTO_CUBE_TCVT_DATR_ASM
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -324,7 +324,7 @@ asm volatile(
       PTO_CUBE_TCVT_DATR_ASM
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -386,7 +386,7 @@ asm volatile(
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -412,7 +412,7 @@ asm volatile(
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -438,7 +438,7 @@ asm volatile(
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -464,7 +464,7 @@ asm volatile(
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
         "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -503,7 +503,7 @@ asm volatile(
     "B.DIM zero, %c[ValidCol], ->lb0\n"
     "B.DIM zero, %c[ValidRow], ->lb1\n"
     "B.DIM zero, %c[PhysicalCol], ->lb2\n"
-    "B.IOT %[Src], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT %[Src], last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=&Tr"(dst.data())
     : [Src] "Tr"(src.data()),
       [DataType] "i"(type_traits<typename Tile::DType>::TypeCode),
@@ -519,7 +519,7 @@ asm volatile(
     "B.DIM zero, %c[ValidCol], ->lb0\n"
     "B.DIM %[ValidRow], 0, ->lb1\n"
     "B.DIM zero, %c[PhysicalCol], ->lb2\n"
-    "B.IOT %[Src], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT %[Src], last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=&Tr"(dst.data())
     : [Src] "Tr"(src.data()),
       [DataType] "i"(type_traits<typename Tile::DType>::TypeCode),
@@ -535,7 +535,7 @@ asm volatile(
     "B.DIM %[ValidCol], 0, ->lb0\n"
     "B.DIM zero, %c[ValidRow], ->lb1\n"
     "B.DIM zero, %c[PhysicalCol], ->lb2\n"
-    "B.IOT %[Src], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT %[Src], last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=&Tr"(dst.data())
     : [Src] "Tr"(src.data()),
       [DataType] "i"(type_traits<typename Tile::DType>::TypeCode),
@@ -551,7 +551,7 @@ asm volatile(
     "B.DIM %[ValidCol], 0, ->lb0\n"
     "B.DIM %[ValidRow], 0, ->lb1\n"
     "B.DIM zero, %c[PhysicalCol], ->lb2\n"
-    "B.IOT %[Src], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT %[Src], last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=&Tr"(dst.data())
     : [Src] "Tr"(src.data()),
       [DataType] "i"(type_traits<typename Tile::DType>::TypeCode),
@@ -585,7 +585,7 @@ PTO_SHARED_INLINE void TMOV(Tile &dst,
       "B.DIM zero, %c[ValidCol], ->lb0\n"
       "B.DIM zero, %c[ValidRow], ->lb1\n"
       "B.DIM zero, %c[PhysicalCol], ->lb2\n"
-      "B.IOT %[Src], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT %[Src], last, ->%[Dst]<%Z[TileSize]>\n"
       "B.SUBVIEW 0, %[RangeBase], 0, %c[SubviewSize]\n"
       : [Dst] "=&Tr"(dst.data())
       : [Src] "Tr"(src.data()),
@@ -619,8 +619,8 @@ asm volatile(
     "B.DIM zero, %c[__pto_VCOL], ->lb0\n"
     "B.DIM zero, %c[__pto_VROW], ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -637,8 +637,8 @@ asm volatile(
     "B.DIM zero, %c[__pto_VCOL], ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -655,8 +655,8 @@ asm volatile(
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[__pto_VROW], ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -673,8 +673,8 @@ asm volatile(
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -697,8 +697,8 @@ asm volatile(
     "B.DIM zero, %c[__pto_VCOL], ->lb0\n"
     "B.DIM zero, %c[__pto_VROW], ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -715,8 +715,8 @@ asm volatile(
     "B.DIM zero, %c[__pto_VCOL], ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -733,8 +733,8 @@ asm volatile(
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[__pto_VROW], ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -751,8 +751,8 @@ asm volatile(
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -774,8 +774,8 @@ void TLOAD2_DN2ZN(tile_shape &dst1, tile_shape &dst0, gm_shape &src) {
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data())
     : [__pto_s0]"r"(src.data()),
@@ -798,7 +798,7 @@ asm volatile(
     "B.DIM zero, %c[__pto_VCOL], ->lb0\n"
     "B.DIM zero, %c[__pto_VROW], ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT %[__pto_s0], %[s1], mask=1111, last\n"
+    "B.IOT %[__pto_s0], %[s1], last\n"
     "B.IOR [%[__pto_d0],%[__pto_GmStride]], []\n"
     :
     : [__pto_d0]"r"(dst.data()), [__pto_s0]"Tr"(src0.data()), [s1]"Tr"(src1.data()),
@@ -814,7 +814,7 @@ asm volatile(
     "B.DIM zero, %c[__pto_VCOL], ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT %[__pto_s0], %[s1], mask=1111, last\n"
+    "B.IOT %[__pto_s0], %[s1], last\n"
     "B.IOR [%[__pto_d0],%[__pto_GmStride]], []\n"
     :
     : [__pto_d0]"r"(dst.data()), [__pto_s0]"Tr"(src0.data()), [s1]"Tr"(src1.data()),
@@ -830,7 +830,7 @@ asm volatile(
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[__pto_VROW], ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT %[__pto_s0], %[s1], mask=1111, last\n"
+    "B.IOT %[__pto_s0], %[s1], last\n"
     "B.IOR [%[__pto_d0],%[__pto_GmStride]], []\n"
     :
     : [__pto_d0]"r"(dst.data()), [__pto_s0]"Tr"(src0.data()), [s1]"Tr"(src1.data()),
@@ -846,7 +846,7 @@ asm volatile(
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT %[__pto_s0], %[s1], mask=1111, last\n"
+    "B.IOT %[__pto_s0], %[s1], last\n"
     "B.IOR [%[__pto_d0],%[__pto_GmStride]], []\n"
     :
     : [__pto_d0]"r"(dst.data()), [__pto_s0]"Tr"(src0.data()), [s1]"Tr"(src1.data()),
@@ -867,10 +867,10 @@ void TLOAD4_ND2NZ(tile_shape &dst3, tile_shape &dst2, tile_shape &dst1, tile_sha
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, 0, ->%[d2]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[d3]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[d2]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[d3]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data()),[d2]"=Tr"(dst2.data()),[d3]"=Tr"(dst3.data())
     : [__pto_s0]"r"(src.data()),
@@ -892,10 +892,10 @@ void TLOAD4_ND2ZN(tile_shape &dst3, tile_shape &dst2, tile_shape &dst1, tile_sha
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, 0, ->%[d2]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[d3]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[d2]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[d3]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data()),[d2]"=Tr"(dst2.data()),[d3]"=Tr"(dst3.data())
     : [__pto_s0]"r"(src.data()),
@@ -917,10 +917,10 @@ void TLOAD4_DN2ZN(tile_shape &dst3, tile_shape &dst2, tile_shape &dst1, tile_sha
     "B.DIM %[__pto_VCOL], 0, ->lb0\n"
     "B.DIM %[__pto_VROW], 0, ->lb1\n"
     "B.DIM zero, %c[__pto_COL], ->lb2\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, 0, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, 0, ->%[d2]<%Z[__pto_TileSize]>\n"
-    "B.IOT mask=1111, last, ->%[d3]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d0]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[__pto_d1]<%Z[__pto_TileSize]>\n"
+    "B.IOT 0, ->%[d2]<%Z[__pto_TileSize]>\n"
+    "B.IOT last, ->%[d3]<%Z[__pto_TileSize]>\n"
     "B.IOR [%[__pto_s0],%[__pto_GmStride]], []\n"
     : [__pto_d0]"=Tr"(dst0.data()),[__pto_d1]"=Tr"(dst1.data()),[d2]"=Tr"(dst2.data()),[d3]"=Tr"(dst3.data())
     : [__pto_s0]"r"(src.data()),
@@ -1020,7 +1020,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1040,7 +1040,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1060,7 +1060,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1080,7 +1080,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1115,7 +1115,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1133,7 +1133,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1151,7 +1151,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1169,7 +1169,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1209,7 +1209,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1230,7 +1230,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1251,7 +1251,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1272,7 +1272,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base]], []\n"
       : [dst] "=Tr"(dst.data())
       : [base] "r"(src.data()), [off] "Tr"(offset.data()),
@@ -1314,8 +1314,8 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1333,8 +1333,8 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1352,8 +1352,8 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1371,8 +1371,8 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base]], []\n"
       :
       : [base] "r"(dst.data()), [src] "Tr"(src.data()),
@@ -1409,7 +1409,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1430,7 +1430,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1451,7 +1451,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1472,7 +1472,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1509,7 +1509,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1528,7 +1528,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1547,7 +1547,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1566,7 +1566,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111, last\n"
+      "B.IOT %[src], %[off], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1608,7 +1608,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1630,7 +1630,7 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1652,7 +1652,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1674,7 +1674,7 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[off], %[mask], mask=1111, last, ->%[dst]<%Z[TileSize]>\n"
+      "B.IOT %[off], %[mask], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       : [dst] "=Tr"(dst.data())
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1718,8 +1718,8 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1738,8 +1738,8 @@ asm volatile(
       "B.DIM zero, %c[ValidCol], ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1758,8 +1758,8 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM zero, %c[ValidRow], ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -1778,8 +1778,8 @@ asm volatile(
       "B.DIM %[ValidCol], 0, ->LB0\n"
       "B.DIM %[ValidRow], 0, ->LB1\n"
       "B.DIM zero, %c[Col], ->LB2\n"
-      "B.IOT %[src], %[off], mask=1111\n"
-      "B.IOT %[mask], mask=1111, last\n"
+      "B.IOT %[src], %[off]\n"
+      "B.IOT %[mask], last\n"
       "B.IOR [%[base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -3147,7 +3147,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
           "B.DIM zero, %c[VCOL], ->lb0\n"
           "B.DIM zero, %c[VROW], ->lb1\n"
           "B.DIM zero, %c[COL], ->lb2\n"
-          "B.IOS mask=1111, ->%S[d0]<%Z[TileSize]>\n"
+          "B.IOS ->%S[d0]<%Z[TileSize]>\n"
           "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
           "B.IOR [%[s0],%[GmStride]], []\n"
           : [d0]"=Sr"(dst.handle_ref())
@@ -3173,7 +3173,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
             "B.DIM zero, %c[VCOL], ->lb0\n" \
             "B.DIM zero, %c[VROW], ->lb1\n" \
             "B.DIM zero, %c[COL], ->lb2\n" \
-            "B.IOS mask=1111, ->%S[d0]<%Z[TileSize]>\n" \
+            "B.IOS ->%S[d0]<%Z[TileSize]>\n" \
             "B.ASSEMBLE %c[Init], %c[Last], r" #N ", %c[Off], %c[WriterSize]\n" \
             "B.IOR [%[s0],%[GmStride]], []\n" \
             : [d0]"=Sr"(dst.handle_ref()) \
@@ -3216,7 +3216,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
         "B.DIM zero, %c[VCOL], ->lb0\n"
         "B.DIM zero, %c[VROW], ->lb1\n"
         "B.DIM zero, %c[COL], ->lb2\n"
-        "B.IOT mask=1111, last, ->%[d0]<%Z[TileSize]>\n"
+        "B.IOT last, ->%[d0]<%Z[TileSize]>\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
         "B.IOR [%[s0],%[GmStride]], []\n"
         : [d0]"=Tr"(dst.data())
@@ -3242,7 +3242,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
           "B.DIM zero, %c[VCOL], ->lb0\n" \
           "B.DIM zero, %c[VROW], ->lb1\n" \
           "B.DIM zero, %c[COL], ->lb2\n" \
-          "B.IOT mask=1111, last, ->%[d0]<%Z[TileSize]>\n" \
+          "B.IOT last, ->%[d0]<%Z[TileSize]>\n" \
           "B.ASSEMBLE %c[Init], %c[Last], r" #N ", %c[Off], %c[WriterSize]\n" \
           "B.IOR [%[s0],%[GmStride]], []\n" \
           : [d0]"=Tr"(dst.data()) \
@@ -3284,7 +3284,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT mask=1111, last, ->%[d0]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[d0]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [d0]"=Tr"(dst.data())
     : [s0]"r"(src.data()),
@@ -3300,7 +3300,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT mask=1111, last, ->%[d0]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[d0]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [d0]"=Tr"(dst.data())
     : [s0]"r"(src.data()),
@@ -3316,7 +3316,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT mask=1111, last, ->%[d0]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[d0]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [d0]"=Tr"(dst.data())
     : [s0]"r"(src.data()),
@@ -3332,7 +3332,7 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT mask=1111, last, ->%[d0]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[d0]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [d0]"=Tr"(dst.data())
     : [s0]"r"(src.data()),
@@ -3363,7 +3363,7 @@ void TLOAD_ASS(tile_shape &dst, const gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT %[d0], mask=1111, last\n"
+    "B.IOT %[d0], last\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     :
     : [d0] "Tr"(dst.data()), [s0] "r"(src.data()),
@@ -3399,7 +3399,7 @@ void TLOAD_ASS(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[COL], ->lb2\n"
-      "B.IOT %[d0], mask=1111, last\n"
+      "B.IOT %[d0], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       "B.IOR [%[s0],%[GmStride]], []\n"
       :
@@ -3421,7 +3421,7 @@ void TLOAD_ASS(
       "B.DIM zero, %c[VCOL], ->lb0\n"                                         \
       "B.DIM zero, %c[VROW], ->lb1\n"                                         \
       "B.DIM zero, %c[COL], ->lb2\n"                                          \
-      "B.IOT %[d0], mask=1111, last\n"                                        \
+      "B.IOT %[d0], last\n"                                        \
       "B.ASSEMBLE %c[Init], %c[Last], r" #N ", %c[Off], %c[WriterSize]\n"     \
       "B.IOR [%[s0],%[GmStride]], []\n"                                       \
       :                                                                       \
@@ -3449,13 +3449,11 @@ void TLOAD_ASS(
 }
 
 // TLOAD: GM -> Shared Tile (PTO v0.58 reissue). The destination is one
-// absolute Core-local Shared register; B.IOS carries the per-PE size and PE
-// mask. B.IOR carries only the GM address operands (RegDst is zero).
-template <is_tile_data_v shp, int PEMask = 15, is_global_data_v gm_shape>
+// absolute Core-local Shared register. B.IOS carries the destination size.
+// B.IOR carries the GM address operands (RegDst is zero).
+template <is_tile_data_v shp, is_global_data_v gm_shape>
 PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
   using shp_dtype = typename shp::TileDType;
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "PEMask must be one of 1,2,4,8,12,14,15");
   static_assert(
       tile_type_traits<shp_dtype>::IsValidSharedActiveSize,
       "TLOAD Shared dst logical Tile size must be 128 B..256 KB (SizeCode=1..12)");
@@ -3469,11 +3467,10 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"i"(shp::ValidCol), [VROW]"i"(shp::ValidRow),
@@ -3486,11 +3483,10 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"i"(shp::ValidCol), [VROW]"r"(valid_row),
@@ -3503,11 +3499,10 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"r"(valid_col), [VROW]"i"(shp::ValidRow),
@@ -3520,11 +3515,10 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(result.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"r"(valid_col), [VROW]"r"(valid_row),
@@ -3535,11 +3529,9 @@ PTO_SHARED_INLINE SharedTile<shp> TLOAD(const gm_shape &src) {
   return result;
 }
 
-template <is_tile_data_v shp, int PEMask = 15, is_global_data_v gm_shape>
+template <is_tile_data_v shp, is_global_data_v gm_shape>
 PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
   using shp_dtype = typename shp::TileDType;
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "PEMask must be one of 1,2,4,8,12,14,15");
   static_assert(
       tile_type_traits<shp_dtype>::IsValidSharedActiveSize,
       "TLOAD Shared dst logical Tile size must be 128 B..256 KB (SizeCode=1..12)");
@@ -3552,11 +3544,10 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"i"(shp::ValidCol), [VROW]"i"(shp::ValidRow),
@@ -3569,11 +3560,10 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"i"(shp::ValidCol), [VROW]"r"(valid_row),
@@ -3586,11 +3576,10 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"r"(valid_col), [VROW]"i"(shp::ValidRow),
@@ -3603,11 +3592,10 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+    "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     : [Shared] "=Sr"(dst.handle_ref())
     : [s0]"r"(src.data()),
-      [PEMask]"i"(PEMask),
       [SrcType]"i"(type_traits<typename gm_shape::DType>::TypeCode),
       [TileSize]"i"(tile_type_traits<shp_dtype>::TilesizeCode),
       [VCOL]"r"(valid_col), [VROW]"r"(valid_row),
@@ -3626,16 +3614,10 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src) {
 //   Canonicalize=0; LB0=ValidK, LB1=ValidN, LB2=TotalK; one B.IOR binds
 //   GMBase, ShapeGPR, StartGPR and has a zero destination selector.
 // ShapeWord/StartWord are architectural packed words, not metadata handles.
-template <WeightLayoutEnum WeightLayout, int PEMask = 1,
-          is_tile_data_v shp, is_global_data_v gm_shape>
+template <WeightLayoutEnum WeightLayout, is_tile_data_v shp, is_global_data_v gm_shape>
 PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src,
                              WeightTLOADParams params) {
   using shp_dtype = typename shp::TileDType;
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "weight TLOAD PEMask must be a nonzero four-bit mask");
-  static_assert((PEMask & (PEMask - 1)) == 0,
-                "weight TLOAD without an Assemble carrier supports one PE; "
-                "use the Shared Assemble form for cooperative publication");
   static_assert(WeightLayout == OHWI2NK || WeightLayout == OIHW2NK,
                 "weight TLOAD layout must be OHWI2NK or OIHW2NK");
   static_assert(shp::isRowMajor && !shp::isBoxedLayout &&
@@ -3664,12 +3646,11 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src,
       "B.DIM %[ValidK], 0, ->lb0\n"
       "B.DIM %[ValidN], 0, ->lb1\n"
       "B.DIM zero, %c[TotalK], ->lb2\n"
-      PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
+      "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
       "B.IOR [%[Base],%[Shape],%[Start]], []\n"
       : [Shared] "=Sr"(dst.handle_ref())
       : [Base] "r"(src.data()), [Shape] "r"(shape_word),
-        [Start] "r"(start_word), [PEMask] "i"(PEMask),
-        [WeightLayout] "i"(static_cast<int>(WeightLayout)),
+        [Start] "r"(start_word), [WeightLayout] "i"(static_cast<int>(WeightLayout)),
         [SrcType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
         [TileSize] "i"(tile_type_traits<shp_dtype>::TilesizeCode),
         [ValidK] "r"(valid_k), [ValidN] "r"(valid_n),
@@ -3677,18 +3658,61 @@ PTO_SHARED_INLINE void TLOAD(SharedTile<shp> &dst, const gm_shape &src,
       : "memory");
 }
 
+// A physical SharedTileSlot names the same architectural S register in all PEs.
+template <unsigned Slot>
+PTO_SHARED_INLINE void SA_OPEN(uint64_t expected) {
+  static_assert(Slot < 64);
+  asm volatile("BSTART.SYS FALL\nSA.OPEN S%c[Slot], %[Expected]\nC.BSTOP\n"
+               : : [Slot] "i"(Slot), [Expected] "r"(expected) : "memory");
+}
+
+template <unsigned Slot>
+PTO_SHARED_INLINE void SA_CLOSE() {
+  static_assert(Slot < 64);
+  asm volatile("BSTART.SYS FALL\nSA.CLOSE S%c[Slot]\nC.BSTOP\n"
+               : : [Slot] "i"(Slot) : "memory");
+}
+
+// Row-major GM rectangle into an opened Shared generation. In the fragment
+// form the source points at the first element of this writer's own rectangle.
+template <typename Slot, unsigned WriterRows = Slot::Rows, is_global_data_v GM>
+  requires(is_shared_tile_slot_v<Slot>)
+PTO_SHARED_INLINE void TLOAD_SLOT(const GM &src, uintptr_t destination_cell = 0) {
+  using Parent = typename Slot::LocalTileType;
+  static_assert(WriterRows > 0 && WriterRows <= Slot::Rows);
+  static_assert(Slot::ValidCol > 0 && Slot::ValidRow > 0);
+  static_assert(std::is_same_v<typename Slot::DType, typename GM::DType>);
+  constexpr auto writerBytes = Parent::LogicalTileBytes / Parent::Rows * WriterRows;
+  constexpr auto writerSize = range::subview_size_code_for_bytes(writerBytes);
+  static_assert(writerSize > 0 && writerSize <= 12);
+  constexpr auto validRows = WriterRows == Slot::Rows ? Slot::ValidRow : WriterRows;
+  asm volatile(
+      "BSTART.TLSU TLOAD, %D[Type]\n"
+      "B.DIM zero, %c[Cols], ->lb0\n"
+      "B.DIM zero, %c[Rows], ->lb1\n"
+      "B.DIM zero, %c[PhysicalCols], ->lb2\n"
+      "B.IOS ->S%c[Slot]<%Z[Size]>\n"
+      ".if %c[Fragment]\n"
+      "B.ASSEMBLE %c[Init], %c[Last], %[Cell], 0, %c[WriterSize]\n"
+      ".endif\n"
+      "B.IOR [%[Base],%[Stride]], []\n"
+      : : [Type] "i"(type_traits<typename GM::DType>::TypeCode),
+          [Cols] "i"(Slot::ValidCol), [Rows] "i"(validRows),
+          [PhysicalCols] "i"(Slot::Cols), [Slot] "i"(Slot::Slot),
+          [Size] "i"(Slot::TilesizeCode), [WriterSize] "i"(writerSize), [Init] "i"(1), [Last] "i"(1),
+          [Fragment] "i"(WriterRows != Slot::Rows), [Cell] "r"(destination_cell),
+          [Base] "r"(src.data()), [Stride] "r"(src.GetStrideBytes(3))
+      : "memory");
+}
+
 // Slot form for Shared-producing weight loads.  The destination is an
 // architectural Shared register selected by the type, so no C++ handle is
 // materialized and no Shared copy/spill can be introduced by the ABI.
-template <WeightLayoutEnum WeightLayout, unsigned Slot, int PEMask = 1,
-          is_tile_data_v shp, is_global_data_v gm_shape>
+template <WeightLayoutEnum WeightLayout, unsigned Slot, is_tile_data_v shp, is_global_data_v gm_shape>
 PTO_SHARED_INLINE void TLOAD_SLOT(const gm_shape &src,
                                   WeightTLOADParams params) {
   static_assert(Slot < 64, "TLOAD_SLOT requires S0..S63");
   using shp_dtype = typename shp::TileDType;
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0 &&
-                    (PEMask & (PEMask - 1)) == 0,
-                "TLOAD_SLOT requires one PE");
   static_assert(WeightLayout == OHWI2NK || WeightLayout == OIHW2NK,
                 "weight TLOAD layout must be OHWI2NK or OIHW2NK");
   static_assert(shp::isRowMajor && !shp::isBoxedLayout && !shp::IsCubeLayout,
@@ -3707,16 +3731,11 @@ PTO_SHARED_INLINE void TLOAD_SLOT(const gm_shape &src,
       "B.DIM %[ValidK], 0, ->lb0\n"
       "B.DIM %[ValidN], 0, ->lb1\n"
       "B.DIM zero, %c[TotalK], ->lb2\n"
-      ".if %c[PEMask] == 1\nB.IOS mask=0001, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".elseif %c[PEMask] == 2\nB.IOS mask=0010, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".elseif %c[PEMask] == 4\nB.IOS mask=0100, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".else\nB.IOS mask=1000, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".endif\n"
+      "B.IOS ->S%c[Slot]<%Z[TileSize]>\n"
       "B.IOR [%[Base],%[Shape],%[Start]], []\n"
       :
       : [Base] "r"(src.data()), [Shape] "r"(shape_word),
-        [Start] "r"(start_word), [PEMask] "i"(PEMask),
-        [Slot] "i"(Slot), [WeightLayout] "i"(static_cast<int>(WeightLayout)),
+        [Start] "r"(start_word), [Slot] "i"(Slot), [WeightLayout] "i"(static_cast<int>(WeightLayout)),
         [SrcType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
         [TileSize] "i"(tile_type_traits<shp_dtype>::TilesizeCode),
         [ValidK] "r"(shp::ValidCol), [ValidN] "r"(shp::ValidRow),
@@ -3739,7 +3758,7 @@ PTO_SHARED_INLINE void TLOAD_ASS(SharedTile<shp> &dst, const gm_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOS %S[d0], mask=1111\n"
+    "B.IOS %S[d0]\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     :
     : [d0] "Sr"(dst.handle_ref()), [s0] "r"(src.data()),
@@ -3784,7 +3803,7 @@ PTO_SHARED_INLINE void TLOAD_ASS(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOS %S[d0], mask=1111\n"
+    "B.IOS %S[d0]\n"
     "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
     "B.IOR [%[s0],%[GmStride]], []\n"
     :
@@ -3826,7 +3845,7 @@ void TLOAD_CUBE_ASS(cube_shape &dst, const gm_shape &src) {
     PTO_CUBE_LOAD_DATR_ASM
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
-    "B.IOT %[Dst], mask=1111, last\n"
+    "B.IOT %[Dst], last\n"
     "B.IOR [%[Base],%[RowStrideBytes]], []\n"
     :
     : [Dst] "Tr"(dst.data()), [Base] "r"(src.data()),
@@ -3868,7 +3887,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
           "B.DIM zero, %c[VCOL], ->lb0\n"
           "B.DIM zero, %c[VROW], ->lb1\n"
           "B.DIM zero, %c[COL], ->lb2\n"
-          "B.IOS %S[s0], mask=1111\n"
+          "B.IOS %S[s0]\n"
           "B.SUBVIEW %c[SrcSelect], %[RegSrc], %c[Off], %c[SubSize]\n"
           "B.IOR [%[d0],%[GmStride]], []\n"
           :
@@ -3891,7 +3910,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
             "B.DIM zero, %c[VCOL], ->lb0\n" \
             "B.DIM zero, %c[VROW], ->lb1\n" \
             "B.DIM zero, %c[COL], ->lb2\n" \
-            "B.IOS %S[s0], mask=1111\n" \
+            "B.IOS %S[s0]\n" \
             "B.SUBVIEW %c[SrcSelect], r" #N ", %c[Off], %c[SubSize]\n" \
             "B.IOR [%[d0],%[GmStride]], []\n" \
             : \
@@ -3930,7 +3949,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
         "B.DIM zero, %c[VCOL], ->lb0\n"
         "B.DIM zero, %c[VROW], ->lb1\n"
         "B.DIM zero, %c[COL], ->lb2\n"
-        "B.IOT %[s0], mask=1111, last\n"
+        "B.IOT %[s0], last\n"
         "B.SUBVIEW %c[SrcSelect], %[RegSrc], %c[Off], %c[SubSize]\n"
         "B.IOR [%[d0],%[GmStride]], []\n"
         :
@@ -3953,7 +3972,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
           "B.DIM zero, %c[VCOL], ->lb0\n" \
           "B.DIM zero, %c[VROW], ->lb1\n" \
           "B.DIM zero, %c[COL], ->lb2\n" \
-          "B.IOT %[s0], mask=1111, last\n" \
+          "B.IOT %[s0], last\n" \
           "B.SUBVIEW %c[SrcSelect], r" #N ", %c[Off], %c[SubSize]\n" \
           "B.IOR [%[d0],%[GmStride]], []\n" \
           : \
@@ -3991,7 +4010,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT %[s0], mask=1111, last\n"
+    "B.IOT %[s0], last\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0]"r"(dst.data()), [s0]"Tr"(src.data()),
@@ -4006,7 +4025,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT %[s0], mask=1111, last\n"
+    "B.IOT %[s0], last\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0]"r"(dst.data()), [s0]"Tr"(src.data()),
@@ -4021,7 +4040,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT %[s0], mask=1111, last\n"
+    "B.IOT %[s0], last\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0]"r"(dst.data()), [s0]"Tr"(src.data()),
@@ -4036,7 +4055,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    "B.IOT %[s0], mask=1111, last\n"
+    "B.IOT %[s0], last\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0]"r"(dst.data()), [s0]"Tr"(src.data()),
@@ -4085,7 +4104,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4102,7 +4121,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4119,7 +4138,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4136,7 +4155,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4154,7 +4173,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4171,7 +4190,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4188,7 +4207,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4205,7 +4224,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4223,7 +4242,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4240,7 +4259,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4257,7 +4276,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4274,7 +4293,7 @@ asm volatile(
     PTO_CUBE_LOAD_DATR_ASM
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[SizeCode]>\n"
+      "B.IOT last, ->%[Dst]<%Z[SizeCode]>\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       : [Dst] "=Tr"(dst.data())
       : [Base] "r"(src.data()),
@@ -4317,7 +4336,7 @@ asm volatile(
       "B.DATR M322ND.normal, Null\n"
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4331,7 +4350,7 @@ asm volatile(
       "B.DATR M322ND.normal, Null\n"
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4345,7 +4364,7 @@ asm volatile(
       "B.DATR M322ND.normal, Null\n"
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4359,7 +4378,7 @@ asm volatile(
       "B.DATR M322ND.normal, Null\n"
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4374,7 +4393,7 @@ asm volatile(
       "B.DATR M162ND.normal, Null\n"
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4388,7 +4407,7 @@ asm volatile(
       "B.DATR M162ND.normal, Null\n"
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4402,7 +4421,7 @@ asm volatile(
       "B.DATR M162ND.normal, Null\n"
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4416,7 +4435,7 @@ asm volatile(
       "B.DATR M162ND.normal, Null\n"
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4431,7 +4450,7 @@ asm volatile(
       "B.DATR N82ND.normal, Null\n"
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4445,7 +4464,7 @@ asm volatile(
       "B.DATR N82ND.normal, Null\n"
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4459,7 +4478,7 @@ asm volatile(
       "B.DATR N82ND.normal, Null\n"
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4473,7 +4492,7 @@ asm volatile(
       "B.DATR N82ND.normal, Null\n"
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
@@ -4512,7 +4531,7 @@ PTO_SHARED_INLINE void pto_local_m32_load(
   [Base] "r"(src.data()), [Stride] "r"(src.GetStrideBytes(3))
   if constexpr (Slot::INIT) {
     asm volatile(PTO_LOCAL_M32_LOAD_PREFIX
-                 "B.IOT mask=1111, last, ->%[Parent]<%Z[Capacity]>\n"
+                 "B.IOT last, ->%[Parent]<%Z[Capacity]>\n"
                  PTO_LOCAL_M32_LOAD_SUFFIX
                  : [Parent] "=Tr"(detail::LocalCubeAssemblyAccess::parent_data(dst))
                  : [Capacity] "i"(Slot::ParentSizeCode), PTO_LOCAL_M32_LOAD_INPUTS
@@ -4521,7 +4540,7 @@ PTO_SHARED_INLINE void pto_local_m32_load(
     // The final source-form B.IOT is a nonallocating ParentRef. No output
     // constraint: LLVM's getAssembleParentRef recognizes this exact form.
     asm volatile(PTO_LOCAL_M32_LOAD_PREFIX
-                 "B.IOT %[Parent], mask=1111, last\n"
+                 "B.IOT %[Parent], last\n"
                  PTO_LOCAL_M32_LOAD_SUFFIX
                  :
                  : [Parent] "Tr"(detail::LocalCubeAssemblyAccess::parent_data(dst)), PTO_LOCAL_M32_LOAD_INPUTS
@@ -4560,7 +4579,7 @@ PTO_SHARED_INLINE void TSTORE(
       "B.DATR M322ND.normal, Null\n"
       "B.DIM zero, %c[Cols], ->lb0\n"
       "B.DIM zero, %c[Rows], ->lb1\n"
-      "B.IOT %[Parent], mask=1111, last\n"
+      "B.IOT %[Parent], last\n"
       "B.IOR [%[Base],%[Stride]], []\n"
       :
       : [Type] "i"(type_traits<typename Parent::DType>::TypeCode),
@@ -4711,7 +4730,7 @@ void TSTORE(typename TileType::DType *block_base, const TileType &src,
       "B.DATR M322ND, DTYPE_NONE, Null, byte0, Eq, RNONE, nosat, 0, 0\n"
       "B.DIM zero, 2, ->lb0\n"
       "B.DIM zero, 32, ->lb1\n"
-      "B.IOT %[Src], mask=1111, last\n"
+      "B.IOT %[Src], last\n"
       "B.IOR [%[Base],%[RowStrideBytes],%[Predicate]], ExecMaskPresent\n"
       :
       : [Base] "r"(memory.data()), [Src] "Tr"(src.data()),
@@ -4722,13 +4741,10 @@ void TSTORE(typename TileType::DType *block_base, const TileType &src,
 }
 
 // TSTORE: Shared Tile -> GM (PTO ISA 0.58.3 TLSU Function 1 Shared form).
-// Exactly one source B.IOS (PE_MASK=1111), no B.IOT, at most one B.IOR
+// Exactly one Shared source B.IOS, no B.IOT, at most one B.IOR
 // (GM base + logical row stride). Symmetric to Shared TLOAD.
-template <is_global_data_v gm_shape, is_shared_tile_v SharedTileT,
-          int PEMask = 15>
+template <is_global_data_v gm_shape, is_shared_tile_v SharedTileT>
 PTO_SHARED_INLINE void TSTORE(gm_shape &dst, const SharedTileT &src) {
-  static_assert(is_valid_pe_mask(PEMask),
-                "Shared TSTORE requires an encodable PE mask");
   using LocalType = typename SharedTileT::LocalTileType;
   static_assert(std::is_same_v<typename LocalType::DType,
                                typename gm_shape::DType>,
@@ -4746,11 +4762,10 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
-    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [PEMask] "i"(PEMask),
-      [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
+    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "i"(SharedTileT::ValidCol), [VROW] "i"(SharedTileT::ValidRow),
       [COL] "i"(LocalType::Cols),
       [GmStride] "r"(dst.GetStrideBytes(3))
@@ -4761,11 +4776,10 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
-    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [PEMask] "i"(PEMask),
-      [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
+    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "i"(SharedTileT::ValidCol), [VROW] "r"(valid_row),
       [COL] "i"(LocalType::Cols),
       [GmStride] "r"(dst.GetStrideBytes(3))
@@ -4776,11 +4790,10 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
-    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [PEMask] "i"(PEMask),
-      [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
+    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "r"(valid_col), [VROW] "i"(SharedTileT::ValidRow),
       [COL] "i"(LocalType::Cols),
       [GmStride] "r"(dst.GetStrideBytes(3))
@@ -4791,11 +4804,10 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
-    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [PEMask] "i"(PEMask),
-      [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
+    : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()), [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "r"(valid_col), [VROW] "r"(valid_row),
       [COL] "i"(LocalType::Cols),
       [GmStride] "r"(dst.GetStrideBytes(3))
@@ -4825,12 +4837,10 @@ inline constexpr bool type_legal_v = [] {
   return TypeCode == __type_uint32;
 }();
 
-template <int Mode, int PEMask, is_global_data_v GM, is_local_tile_v Tile>
+template <int Mode, is_global_data_v GM, is_local_tile_v Tile>
   requires(!is_range_v<Tile>)
 PTO_SHARED_INLINE void emit(GM &dst, const Tile &src) {
   constexpr int TypeCode = type_traits<typename Tile::DType>::TypeCode;
-  static_assert(is_valid_pe_mask(PEMask),
-                "atomic TSTORE PEMask must be 0,1,2,4,8,12,14,or 15");
   static_assert(Tile::BFractal == BLayout::RowMajor ||
                     Tile::BFractal == BLayout::CubeM16 ||
                     Tile::BFractal == BLayout::CubeM32,
@@ -4854,13 +4864,12 @@ PTO_SHARED_INLINE void emit(GM &dst, const Tile &src) {
         ".endif\n"
         "B.DIM %[VCOL], 0, ->lb0\n"
         "B.DIM %[VROW], 0, ->lb1\n"
-        PTO_PE_MASK_ASM("B.IOT %[Src], mask=", ", last\n")
+        "B.IOT %[Src], last\n"
         "B.IOR [%[Base],%[RowStrideBytes]], []\n"
         :
         : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
           [RowStrideBytes] "r"(dst.GetStrideBytes(3)),
           [DataType] "i"(TypeCode), [Layout] "i"(Tile::CubeStoreLayout),
-          [PEMask] "i"(PEMask),
           [Mode] "i"(Mode), [VCOL] "r"(valid_col), [VROW] "r"(valid_row)
         : "memory");
   } else {
@@ -4870,24 +4879,21 @@ PTO_SHARED_INLINE void emit(GM &dst, const Tile &src) {
         "B.DIM %[VCOL], 0, ->lb0\n"
         "B.DIM %[VROW], 0, ->lb1\n"
         "B.DIM zero, %c[COL], ->lb2\n"
-        PTO_PE_MASK_ASM("B.IOT %[Src], mask=", ", last\n")
+        "B.IOT %[Src], last\n"
         "B.IOR [%[Base],%[RowStrideBytes]], []\n"
         :
         : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
           [RowStrideBytes] "r"(dst.GetStrideBytes(3)),
-          [DataType] "i"(TypeCode), [Mode] "i"(Mode), [PEMask] "i"(PEMask),
-          [VCOL] "r"(valid_col), [VROW] "r"(valid_row),
+          [DataType] "i"(TypeCode), [Mode] "i"(Mode), [VCOL] "r"(valid_col), [VROW] "r"(valid_row),
           [COL] "i"(Tile::PhysicalCols)
         : "memory");
   }
 }
 
-template <int Mode, int PEMask, is_global_data_v GM, is_shared_tile_v Shared>
+template <int Mode, is_global_data_v GM, is_shared_tile_v Shared>
 PTO_SHARED_INLINE void emit(GM &dst, const Shared &src) {
   using Local = typename Shared::LocalTileType;
   constexpr int TypeCode = type_traits<typename Local::DType>::TypeCode;
-  static_assert(is_valid_pe_mask(PEMask),
-                "atomic TSTORE PEMask must be 0,1,2,4,8,12,14,or 15");
   static_assert(std::is_same_v<typename GM::DType, typename Local::DType>,
                 "atomic Shared TSTORE requires matching GM and source dtypes");
   static_assert(Local::isRowMajor && !Local::isBoxedLayout,
@@ -4904,25 +4910,22 @@ PTO_SHARED_INLINE void emit(GM &dst, const Shared &src) {
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[COL], ->lb2\n"
-      PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+      "B.IOS %S[Shared]\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Shared] "Sr"(src.handle()),
         [RowStrideBytes] "r"(dst.GetStrideBytes(3)),
-        [DataType] "i"(TypeCode), [Mode] "i"(Mode), [PEMask] "i"(PEMask),
-        [VCOL] "r"(valid_col), [VROW] "r"(valid_row),
+        [DataType] "i"(TypeCode), [Mode] "i"(Mode), [VCOL] "r"(valid_col), [VROW] "r"(valid_row),
         [COL] "i"(Local::PhysicalCols)
       : "memory");
 }
 
-template <int Mode, int PEMask, bool PredInv, is_global_data_v GM,
+template <int Mode, bool PredInv, is_global_data_v GM,
           is_local_tile_v Tile, typename Basis>
   requires(!is_range_v<Tile>)
 PTO_SHARED_INLINE void emit(
     GM &dst, const Tile &src, const predicate::Predicate<Basis> &active) {
   constexpr int TypeCode = type_traits<typename Tile::DType>::TypeCode;
-  static_assert(is_valid_pe_mask(PEMask),
-                "atomic TSTORE PEMask must be 0,1,2,4,8,12,14,or 15");
   static_assert(Tile::BFractal == BLayout::CubeM16 ||
                     Tile::BFractal == BLayout::CubeM32,
                 "masked atomic TSTORE requires a Local CUBE_M16 or CUBE_M32 source");
@@ -4948,15 +4951,14 @@ PTO_SHARED_INLINE void emit(
       ".endif\n"
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
-      PTO_PE_MASK_ASM("B.IOT %[Src], %[Predicate], mask=", ", last\n")
+      "B.IOT %[Src], %[Predicate], last\n"
       "B.IOR [%[Base],%[RowStrideBytes]], []\n"
       :
       : [Base] "r"(dst.data()), [Src] "Tr"(src.data()),
         [Predicate] "Tr"(predicate::detail::atomic_tstore_carrier(active)),
         [RowStrideBytes] "r"(dst.GetStrideBytes(3)),
         [DataType] "i"(TypeCode), [Layout] "i"(Tile::CubeStoreLayout),
-        [Mode] "i"(Mode), [PEMask] "i"(PEMask),
-        [PredInv] "i"(static_cast<int>(PredInv)), [VCOL] "r"(valid_col),
+        [Mode] "i"(Mode), [PredInv] "i"(static_cast<int>(PredInv)), [VCOL] "r"(valid_col),
         [VROW] "r"(valid_row)
       : "memory");
 }
@@ -4964,16 +4966,16 @@ PTO_SHARED_INLINE void emit(
 } // namespace pto_tstore_atomic_detail
 
 #define PTO_DEFINE_TSTORE_ATOMIC_API(Name, Mode)                              \
-  template <int PEMask = 15, is_global_data_v GM, typename Source>              \
+  template <is_global_data_v GM, typename Source>              \
     requires(is_local_tile_v<Source> || is_shared_tile_v<Source>)              \
   PTO_SHARED_INLINE void Name(GM &dst, const Source &src) {                    \
-    pto_tstore_atomic_detail::emit<Mode, PEMask>(dst, src);                    \
+    pto_tstore_atomic_detail::emit<Mode>(dst, src);                    \
   }                                                                            \
-  template <int PEMask = 15, bool PredInv = false, is_global_data_v GM,        \
+  template <bool PredInv = false, is_global_data_v GM,        \
             is_local_tile_v Source, typename Basis>                             \
   PTO_SHARED_INLINE void Name(                                                  \
       GM &dst, const Source &src, const predicate::Predicate<Basis> &active) {  \
-    pto_tstore_atomic_detail::emit<Mode, PEMask, PredInv>(dst, src, active);    \
+    pto_tstore_atomic_detail::emit<Mode, PredInv>(dst, src, active);    \
   }
 
 PTO_DEFINE_TSTORE_ATOMIC_API(TSTORE_ATOMIC_ADD, 0)
@@ -4987,13 +4989,9 @@ PTO_DEFINE_TSTORE_ATOMIC_API(TSTORE_ATOMIC_DEC, 7)
 
 #undef PTO_DEFINE_TSTORE_ATOMIC_API
 
-// TSTORE.SPART: Shared Tile -> GM on an explicit nonzero PE subset
-// (PTO ISA 0.58.3 TLSU Function 14). Exactly one source B.IOS with the caller's
-// PE mask (any nonzero subset), no B.IOT; B.IOR carries base + stride.
-template <int PEMask = 15, is_global_data_v gm_shape, is_shared_tile_v SharedTileT>
+// Store the Shared source from this issuing PE.
+template <is_global_data_v gm_shape, is_shared_tile_v SharedTileT>
 PTO_SHARED_INLINE void TSTORE_PART(gm_shape &dst, const SharedTileT &src) {
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "TSTORE.SPART PEMask must be one of 1,2,4,8,12,14,15");
   using LocalType = typename SharedTileT::LocalTileType;
   static_assert(std::is_same_v<typename LocalType::DType,
                                typename gm_shape::DType>,
@@ -5011,11 +5009,10 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()),
-      [PEMask] "i"(PEMask),
       [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "i"(SharedTileT::ValidCol), [VROW] "i"(SharedTileT::ValidRow),
       [COL] "i"(LocalType::Cols),
@@ -5027,11 +5024,10 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()),
-      [PEMask] "i"(PEMask),
       [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "i"(SharedTileT::ValidCol), [VROW] "r"(valid_row),
       [COL] "i"(LocalType::Cols),
@@ -5043,11 +5039,10 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()),
-      [PEMask] "i"(PEMask),
       [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "r"(valid_col), [VROW] "i"(SharedTileT::ValidRow),
       [COL] "i"(LocalType::Cols),
@@ -5059,11 +5054,10 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[COL], ->lb2\n"
-    PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+    "B.IOS %S[Shared]\n"
     "B.IOR [%[d0],%[GmStride]], []\n"
     :
     : [d0] "r"(dst.data()), [Shared] "Sr"(src.handle()),
-      [PEMask] "i"(PEMask),
       [SrcType] "i"(type_traits<typename LocalType::DType>::TypeCode),
       [VCOL] "r"(valid_col), [VROW] "r"(valid_row),
       [COL] "i"(LocalType::Cols),
@@ -5071,37 +5065,27 @@ asm volatile(
     : "memory");  }
 }
 
-template <int PEMask, is_global_data_v GM, is_shared_tile_v Shared>
-PTO_SHARED_INLINE void TSTORE(GM &dst, const Shared &src) {
-  if constexpr (PEMask != 0)
-    TSTORE<GM, Shared, PEMask>(dst, src);
-}
 
-template <int PEMask = 15, is_global_data_v GM, typename Parent,
+template <is_global_data_v GM, typename Parent,
           std::size_t LengthUnits, unsigned OffsetUnits, bool RuntimeBase>
 PTO_SHARED_INLINE void TSTORE(
     GM &dst,
     const range::SharedNDSubview<Parent, LengthUnits, OffsetUnits, RuntimeBase>
         &src) {
   using View = range::SharedNDSubview<Parent, LengthUnits, OffsetUnits, RuntimeBase>;
-  static_assert(is_valid_pe_mask(PEMask),
-                "Shared TSTORE requires an encodable PE mask");
   static_assert(std::is_same_v<typename Parent::DType, typename GM::DType>,
                 "Shared TSTORE requires matching GM and Shared dtypes");
-  if constexpr (PEMask != 0) {
-    asm volatile(
-        "BSTART.TLSU TSTORE, %D[DataType]\n"
-        PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
-        "B.SUBVIEW 0, %[Base], %c[Offset], %c[Size]\n"
-        "B.IOR [%[GMBase],%[Stride]], []\n"
-        :
-        : [Shared] "Sr"(src.parent().handle()), [PEMask] "i"(PEMask),
-          [DataType] "i"(type_traits<typename Parent::DType>::TypeCode),
-          [Base] "r"(src.GetRangeBase()), [Offset] "i"(OffsetUnits),
-          [Size] "i"(View::SubviewSizeCode), [GMBase] "r"(dst.data()),
-          [Stride] "r"(dst.GetStrideBytes(3))
-        : "memory");
-  }
+  asm volatile(
+      "BSTART.TLSU TSTORE, %D[DataType]\n"
+      "B.IOS %S[Shared]\n"
+      "B.SUBVIEW 0, %[Base], %c[Offset], %c[Size]\n"
+      "B.IOR [%[GMBase],%[Stride]], []\n"
+      :
+      : [Shared] "Sr"(src.parent().handle()), [DataType] "i"(type_traits<typename Parent::DType>::TypeCode),
+        [Base] "r"(src.GetRangeBase()), [Offset] "i"(OffsetUnits),
+        [Size] "i"(View::SubviewSizeCode), [GMBase] "r"(dst.data()),
+        [Stride] "r"(dst.GetStrideBytes(3))
+      : "memory");
 }
 
 // TPREFETCH: request GM lines into cache without a Tile destination (PTO
@@ -5194,8 +5178,8 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5214,8 +5198,8 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5234,8 +5218,8 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5254,8 +5238,8 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5310,8 +5294,8 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5331,8 +5315,8 @@ asm volatile(
     "B.DIM zero, %c[VCOL], ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5352,8 +5336,8 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM zero, %c[VROW], ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5373,8 +5357,8 @@ asm volatile(
     "B.DIM %[VCOL], 0, ->lb0\n"
     "B.DIM %[VROW], 0, ->lb1\n"
     "B.DIM zero, %c[Col], ->lb2\n"
-    "B.IOT %[Idx], %[Exp], mask=1111\n"
-    "B.IOT %[Rep], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+    "B.IOT %[Idx], %[Exp]\n"
+    "B.IOT %[Rep], last, ->%[Dst]<%Z[DstSize]>\n"
     "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
     : [Dst] "=&Tr"(observedOld.data())
     : [Idx] "Tr"(byteDisplacements.data()), [Exp] "Tr"(expected.data()),
@@ -5435,7 +5419,7 @@ asm volatile(
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5452,7 +5436,7 @@ asm volatile(
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5469,7 +5453,7 @@ asm volatile(
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5486,7 +5470,7 @@ asm volatile(
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5568,7 +5552,7 @@ PTO_DEFINE_MGATHER_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5584,7 +5568,7 @@ PTO_DEFINE_MGATHER_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5600,7 +5584,7 @@ PTO_DEFINE_MGATHER_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5616,7 +5600,7 @@ PTO_DEFINE_MGATHER_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5688,7 +5672,7 @@ PTO_DEFINE_MSCATTER_ATOM(MSCATTER_XOR, "MSCATTER.XOR", value,
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5705,7 +5689,7 @@ PTO_DEFINE_MSCATTER_ATOM(MSCATTER_XOR, "MSCATTER.XOR", value,
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5722,7 +5706,7 @@ PTO_DEFINE_MSCATTER_ATOM(MSCATTER_XOR, "MSCATTER.XOR", value,
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5739,7 +5723,7 @@ PTO_DEFINE_MSCATTER_ATOM(MSCATTER_XOR, "MSCATTER.XOR", value,
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"    \
+          "B.IOT %[Idx], %[Val], last, ->%[Dst]<%Z[DstSize]>\n"    \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           : [Dst] "=&Tr"(observedOld.data())                                 \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5822,7 +5806,7 @@ PTO_DEFINE_MGATHER_RANGE_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5838,7 +5822,7 @@ PTO_DEFINE_MGATHER_RANGE_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5854,7 +5838,7 @@ PTO_DEFINE_MGATHER_RANGE_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM zero, %c[VROW], ->lb1\n"                                     \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5870,7 +5854,7 @@ PTO_DEFINE_MGATHER_RANGE_ATOM(MGATHER_XOR, "MGATHER.XOR", value,
           "B.DIM %[VCOL], 0, ->lb0\n"                                         \
           "B.DIM %[VROW], 0, ->lb1\n"                                         \
           "B.DIM zero, %c[Col], ->lb2\n"                                      \
-          "B.IOT %[Idx], %[Val], mask=1111, last\n"                          \
+          "B.IOT %[Idx], %[Val], last\n"                          \
           "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"                                             \
           :                                                                   \
           : [Idx] "Tr"(elementIndices.data()),                               \
@@ -5939,7 +5923,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM zero, %c[VCOL], ->lb0\n"
         "B.DIM zero, %c[VROW], ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [Base] "r"(base),
@@ -5955,7 +5939,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM zero, %c[VCOL], ->lb0\n"
         "B.DIM %[VROW], 0, ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [Base] "r"(base),
@@ -5971,7 +5955,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM %[VCOL], 0, ->lb0\n"
         "B.DIM zero, %c[VROW], ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [Base] "r"(base),
@@ -5987,7 +5971,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM %[VCOL], 0, ->lb0\n"
         "B.DIM %[VROW], 0, ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [Base] "r"(base),
@@ -6016,7 +6000,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM zero, %c[VCOL], ->lb0\n"
         "B.DIM zero, %c[VROW], ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -6033,7 +6017,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM zero, %c[VCOL], ->lb0\n"
         "B.DIM %[VROW], 0, ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -6050,7 +6034,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM %[VCOL], 0, ->lb0\n"
         "B.DIM zero, %c[VROW], ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -6067,7 +6051,7 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
         "B.DIM %[VCOL], 0, ->lb0\n"
         "B.DIM %[VROW], 0, ->lb1\n"
         "B.DIM zero, %c[Col], ->lb2\n"
-        "B.IOT %[Idx], mask=1111, last\n"
+        "B.IOT %[Idx], last\n"
         "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
         :
         : [Idx] "Tr"(elementIndices.data()), [RangeMin] PTO_INDEXED_RANGE_CONSTRAINT(range.min), [RangeMax] "r"(range.max),
@@ -6083,12 +6067,10 @@ void MSCATTER_POPC(uint64_t base, IndexTile &elementIndices, uint32_t validCol,
 #undef PTO_ATOM_LAYOUT_ASM
 
 // Low-level v5 GMOV. All four PEs must reach the same dynamic instance;
-// PEMask only selects requesters and does not reduce the Core4 collective.
-template <int PEMask = 15, is_tile_data_v tile_shape_dst,
+// The issuing PE supplies its Local operand.
+template <is_tile_data_v tile_shape_dst,
           is_tile_data_v tile_shape_src>
 void GMOV(tile_shape_dst &dst, uint64_t peer_tid, const tile_shape_src &src) {
-  static_assert(is_valid_gmov_pe_mask(PEMask),
-                "GMOV PEMask must be a nonzero four-bit mask (1..15)");
   static_assert(std::is_same_v<typename tile_shape_dst::DType,
                                typename tile_shape_src::DType>,
                 "GMOV source and destination dtypes must match");
@@ -6124,12 +6106,10 @@ void GMOV(tile_shape_dst &dst, uint64_t peer_tid, const tile_shape_src &src) {
   asm volatile(
       "BSTART.GMOV %D[DataType]\n"
       PTO_ZERO_PAD_LAYOUT_ASM
-      PTO_PE_MASK_ASM("B.IOT %[src], mask=",
-                      ", last, ->%[dst]<%Z[TileSize]>\n")
+      "B.IOT %[src], last, ->%[dst]<%Z[TileSize]>\n"
       "B.IOR [%[peer]],[]\n"
       : [dst] "=Tr"(dst.data())
       : [src] "Tr"(src.data()), [peer] "r"(peer_tid),
-        [PEMask] "i"(PEMask),
         [DataType] "i"(type_traits<typename tile_shape_src::DType>::TypeCode),
         [ElemLayout] "i"(local_layout_code_v<tile_shape_src>),
         [TileSize] "i"(
@@ -6142,65 +6122,59 @@ void GMOV(tile_shape_dst &dst, uint64_t peer_tid, const tile_shape_src &src) {
 // These wrappers must inline so the opaque Shared value never crosses the
 // ordinary C++ ABI as an integer or memory-resident object.
 // (PTO_SHARED_INLINE is defined at the top of this header once.)
-template <int PEMask = 15, is_tile_data_v tile_shape_src>
+template <is_tile_data_v tile_shape_src>
 PTO_SHARED_INLINE void
 TMOV_L2S_INSERT(SharedTile<tile_shape_src> &dst,
                 const tile_shape_src &src) {
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "PEMask must be one of 1,2,4,8,12,14,15");
   static_assert(
       tile_type_traits<typename tile_shape_src::TileDType>::IsValidSharedActiveSize,
       "TMOV.L2S.INSERT logical Tile size must be 128 B..256 KB (SizeCode=1..12)");
   dst.SetValidShape(src);
   asm volatile(
       "BSTART.TLSU TMOV.L2S.INSERT, %D[DataType]\n"
-      PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
-      PTO_PE_MASK_ASM("B.IOT %[src], mask=", ", last\n")
+      "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
+      "B.IOT %[src], last\n"
       : [Shared] "=Sr"(dst.handle_ref())
       : [src] "Tr"(src.data()),
-        [PEMask] "i"(PEMask),
         [DataType] "i"(type_traits<typename tile_shape_src::DType>::TypeCode),
         [TileSize] "i"(
             tile_type_traits<typename tile_shape_src::TileDType>::TilesizeCode)
       : "memory");
 }
 
-template <int PEMask = 15, is_tile_data_v tile_shape_src>
+template <is_tile_data_v tile_shape_src>
 PTO_SHARED_INLINE SharedTile<tile_shape_src>
 TMOV_L2S_INSERT(const tile_shape_src &src) {
   SharedTile<tile_shape_src> result(src);
-  TMOV_L2S_INSERT<PEMask>(result, src);
+  TMOV_L2S_INSERT(result, src);
   return result;
 }
 
-template <int PEMask = 15, is_tile_data_v tile_shape_src>
+template <is_tile_data_v tile_shape_src>
 PTO_SHARED_INLINE void
 TMOV_L2S_PUBLISH(SharedTile<tile_shape_src> &dst,
                  const tile_shape_src &src) {
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "PEMask must be one of 1,2,4,8,12,14,15");
   static_assert(
       tile_type_traits<typename tile_shape_src::TileDType>::IsValidSharedActiveSize,
       "TMOV.L2S.PUBLISH logical Tile size must be 128 B..256 KB (SizeCode=1..12)");
   dst.SetValidShape(src);
   asm volatile(
       "BSTART.TLSU TMOV.L2S.PUBLISH, %D[DataType]\n"
-      PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[TileSize]>\n")
-      PTO_PE_MASK_ASM("B.IOT %[src], mask=", ", last\n")
+      "B.IOS ->%S[Shared]<%Z[TileSize]>\n"
+      "B.IOT %[src], last\n"
       : [Shared] "=Sr"(dst.handle_ref())
       : [src] "Tr"(src.data()),
-        [PEMask] "i"(PEMask),
         [DataType] "i"(type_traits<typename tile_shape_src::DType>::TypeCode),
         [TileSize] "i"(
             tile_type_traits<typename tile_shape_src::TileDType>::TilesizeCode)
       : "memory");
 }
 
-template <int PEMask = 15, is_tile_data_v tile_shape_src>
+template <is_tile_data_v tile_shape_src>
 PTO_SHARED_INLINE SharedTile<tile_shape_src>
 TMOV_L2S_PUBLISH(const tile_shape_src &src) {
   SharedTile<tile_shape_src> result(src);
-  TMOV_L2S_PUBLISH<PEMask>(result, src);
+  TMOV_L2S_PUBLISH(result, src);
   return result;
 }
 
@@ -6209,14 +6183,11 @@ TMOV_L2S_PUBLISH(const tile_shape_src &src) {
 // B.DATR M162ND/M322ND with DTYPE_NONE preserves the source backing dtype and
 // normalizes logical elements.  Multi-PE destinations use range::Assemble so
 // every writer contributes an explicit 128-byte range before LAST publishes.
-template <int PEMask = 15, is_shared_tile_v SharedND,
+template <is_shared_tile_v SharedND,
           is_local_tile_v Cube>
 PTO_SHARED_INLINE void TMOV_CUBE_TO_SHARED_ND(SharedND &dst,
                                                const Cube &src) {
   using ND = typename SharedND::LocalTileType;
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0 &&
-                    (PEMask & (PEMask - 1)) == 0,
-                "unassembled CUBE-to-Shared-ND TMOV requires one PE");
   static_assert(Cube::BFractal == BLayout::CubeM16 ||
                     Cube::BFractal == BLayout::CubeM32,
                 "CUBE-to-Shared-ND TMOV requires CUBE_M16 or CUBE_M32");
@@ -6240,18 +6211,17 @@ PTO_SHARED_INLINE void TMOV_CUBE_TO_SHARED_ND(SharedND &dst,
       "BSTART.TMOV DTYPE_NONE\n"
       ".if %c[Layout] == 24\nB.DATR M322ND, DTYPE_NONE, Zero\n"
       ".else\nB.DATR M162ND, DTYPE_NONE, Zero\n.endif\n"
-      PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[ParentSize]>\n")
-      PTO_PE_MASK_ASM("B.IOT %[Src], mask=", ", last\n")
+      "B.IOS ->%S[Shared]<%Z[ParentSize]>\n"
+      "B.IOT %[Src], last\n"
       : [Shared] "=Sr"(dst.handle_ref())
-      : [Src] "Tr"(src.data()), [PEMask] "i"(PEMask),
-        [Layout] "i"(Cube::CubeStoreLayout),
+      : [Src] "Tr"(src.data()), [Layout] "i"(Cube::CubeStoreLayout),
         [ParentSize] "i"(ND::TilesizeCode)
       : "memory");
 }
 
 namespace pto::detail {
 
-template <int PEMask, typename Parent, unsigned ParentSizeCode, bool INIT,
+template <typename Parent, unsigned ParentSizeCode, bool INIT,
           bool LAST, unsigned OffsetUnits, unsigned RegSrc,
           unsigned WriterSizeCode, is_local_tile_v Local>
   requires(is_shared_tile_v<Parent>)
@@ -6263,8 +6233,6 @@ PTO_SHARED_INLINE void tmov_assemble_shared_nd(
   constexpr bool Convert = Local::BFractal == BLayout::CubeM16 ||
                            Local::BFractal == BLayout::CubeM32;
   constexpr auto WriterBytes = range::subview_bytes_for_size_code(WriterSizeCode);
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "cooperative TMOV requires a nonzero PE mask");
   static_assert(Convert || (Local::isRowMajor && !Local::isBoxedLayout &&
                              !Local::IsCubeLayout),
                 "cooperative TMOV requires Local RowMajor, CUBE_M16 or CUBE_M32");
@@ -6326,12 +6294,11 @@ PTO_SHARED_INLINE void tmov_assemble_shared_nd(
         "BSTART.TMOV DTYPE_NONE\n"
         ".if %c[Layout] == 24\nB.DATR M322ND, DTYPE_NONE, Zero\n"
         ".elseif %c[Layout] != 0\nB.DATR M162ND, DTYPE_NONE, Zero\n.endif\n"
-        PTO_PE_MASK_ASM("B.IOS mask=", ", ->%S[Shared]<%Z[ParentSize]>\n")
+        "B.IOS ->%S[Shared]<%Z[ParentSize]>\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RangeBase], %c[Offset], %c[WriterSize]\n"
-        PTO_PE_MASK_ASM("B.IOT %[Src], mask=", ", last\n")
+        "B.IOT %[Src], last\n"
         : [Shared] "=Sr"(dst.handle_ref())
-        : [Src] "Tr"(src.data()), [PEMask] "i"(PEMask),
-          [Layout] "i"(Convert ? Local::CubeStoreLayout : 0),
+        : [Src] "Tr"(src.data()), [Layout] "i"(Convert ? Local::CubeStoreLayout : 0),
           [ParentSize] "i"(Parent::TilesizeCode), [Init] "i"(1),
           [Last] "i"(static_cast<int>(LAST)), [RangeBase] "r"(range_base),
           [Offset] "i"(OffsetUnits), [WriterSize] "i"(WriterSizeCode)
@@ -6341,12 +6308,12 @@ PTO_SHARED_INLINE void tmov_assemble_shared_nd(
         "BSTART.TMOV DTYPE_NONE\n"
         ".if %c[Layout] == 24\nB.DATR M322ND, DTYPE_NONE, Zero\n"
         ".elseif %c[Layout] != 0\nB.DATR M162ND, DTYPE_NONE, Zero\n.endif\n"
-        PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+        "B.IOS %S[Shared]\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RangeBase], %c[Offset], %c[WriterSize]\n"
-        PTO_PE_MASK_ASM("B.IOT %[Src], mask=", ", last\n")
+        "B.IOT %[Src], last\n"
         :
         : [Shared] "Sr"(dst.handle()), [Src] "Tr"(src.data()),
-          [PEMask] "i"(PEMask), [Layout] "i"(Convert ? Local::CubeStoreLayout : 0),
+          [Layout] "i"(Convert ? Local::CubeStoreLayout : 0),
           [Init] "i"(0),
           [Last] "i"(static_cast<int>(LAST)), [RangeBase] "r"(range_base),
           [Offset] "i"(OffsetUnits), [WriterSize] "i"(WriterSizeCode)
@@ -6359,7 +6326,7 @@ PTO_SHARED_INLINE void tmov_assemble_shared_nd(
 
 } // namespace pto::detail
 
-template <int PEMask = 15, typename Parent, unsigned ParentSizeCode, bool INIT,
+template <typename Parent, unsigned ParentSizeCode, bool INIT,
           bool LAST, unsigned OffsetUnits, unsigned RegSrc,
           unsigned WriterSizeCode, is_local_tile_v Cube>
   requires(is_shared_tile_v<Parent>)
@@ -6370,21 +6337,13 @@ PTO_SHARED_INLINE void TMOV_CUBE_TO_SHARED_ND(
   static_assert(Cube::BFractal == BLayout::CubeM16 ||
                     Cube::BFractal == BLayout::CubeM32,
                 "CUBE-to-Shared-ND TMOV requires CUBE_M16 or CUBE_M32");
-  pto::detail::tmov_assemble_shared_nd<PEMask>(dst, src);
+  pto::detail::tmov_assemble_shared_nd(dst, src);
 }
 
 // PTO #423 reverse of TMOV_CUBE_TO_SHARED_ND. BSTART and DATR both use
 // DTYPE_NONE so the published Shared descriptor owns the backing type.
 namespace pto::detail {
 
-template <int PEMask>
-PTO_SHARED_INLINE bool shared_tmov_participates() {
-  static_assert(is_valid_pe_mask(PEMask),
-                "Shared TMOV requires an encodable PE mask");
-  if constexpr (PEMask == 0) return false;
-  if constexpr (PEMask == 15) return true;
-  return (PEMask & (8u >> __builtin_linx_get_thread_idx())) != 0;
-}
 
 template <typename Cube, typename Contract>
 PTO_SHARED_INLINE auto shared_nd_to_cube_shape(
@@ -6412,9 +6371,9 @@ PTO_SHARED_INLINE void shared_nd_to_cube_set_shape(Cube &dst, Shape shape) {
   ".else\nB.DATR ND2M16, DTYPE_NONE, Zero\n.endif\n"                       \
   "B.DIM %[ValidCol], 0, ->lb0\n"                                           \
   "B.DIM %[ValidRow], 0, ->lb1\n"                                           \
-  PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+  "B.IOS %S[Shared]\n"
 
-template <int PEMask = 15, is_local_tile_v Cube, is_shared_tile_v SharedND>
+template <is_local_tile_v Cube, is_shared_tile_v SharedND>
   requires(!is_range_v<Cube> &&
            requires(const SharedND &source) { source.handle(); })
 PTO_SHARED_INLINE void TMOV_SHARED_ND_TO_CUBE(Cube &dst,
@@ -6422,25 +6381,19 @@ PTO_SHARED_INLINE void TMOV_SHARED_ND_TO_CUBE(Cube &dst,
   using Contract = pto::detail::SharedNDToCubeContract<
       Cube, SharedND, false, SharedND::LogicalTileBytes>;
   static_assert(sizeof(Contract) > 0);
-  if constexpr (PEMask != 0) {
-    if (!pto::detail::shared_tmov_participates<PEMask>()) return;
-    const auto shape = pto::detail::shared_nd_to_cube_shape<Cube, Contract>(
-        0, src.GetValidRow(), src.GetValidCol());
-    asm volatile(
-        PTO_SHARED_ND_TO_CUBE_HEADER_ASM
-        PTO_PE_MASK_ASM("B.IOT mask=", ", last, ->%[Dst]<%Z[Size]>\n")
-        : [Dst] "=Tr"(dst.data())
-        : [Shared] "Sr"(src.handle()), [PEMask] "i"(PEMask),
-          [Layout] "i"(Cube::CubeLoadLayout), [Size] "i"(Cube::TilesizeCode),
-          [ValidCol] "r"(shape.columns), [ValidRow] "r"(shape.rows)
-        : "memory");
-    pto::detail::shared_nd_to_cube_set_shape(dst, shape);
-  } else {
-    static_assert(is_valid_pe_mask(PEMask));
-  }
+  const auto shape = pto::detail::shared_nd_to_cube_shape<Cube, Contract>(
+      0, src.GetValidRow(), src.GetValidCol());
+  asm volatile(
+      PTO_SHARED_ND_TO_CUBE_HEADER_ASM
+      "B.IOT last, ->%[Dst]<%Z[Size]>\n"
+      : [Dst] "=Tr"(dst.data())
+      : [Shared] "Sr"(src.handle()), [Layout] "i"(Cube::CubeLoadLayout), [Size] "i"(Cube::TilesizeCode),
+        [ValidCol] "r"(shape.columns), [ValidRow] "r"(shape.rows)
+      : "memory");
+  pto::detail::shared_nd_to_cube_set_shape(dst, shape);
 }
 
-template <int PEMask = 15, is_local_tile_v Cube, typename Parent,
+template <is_local_tile_v Cube, typename Parent,
           std::size_t LengthUnits, unsigned OffsetUnits, bool RuntimeBase>
   requires(!is_range_v<Cube>)
 PTO_SHARED_INLINE void TMOV_SHARED_ND_TO_CUBE(
@@ -6450,101 +6403,86 @@ PTO_SHARED_INLINE void TMOV_SHARED_ND_TO_CUBE(
   using Contract = pto::detail::SharedNDToCubeContract<
       Cube, Parent, true, View::CapacityBytes, OffsetUnits, RuntimeBase>;
   static_assert(sizeof(Contract) > 0);
-  if constexpr (PEMask != 0) {
-    if (!pto::detail::shared_tmov_participates<PEMask>()) return;
-    const auto shape = pto::detail::shared_nd_to_cube_shape<Cube, Contract>(
-        src.GetRangeBase(), src.parent().GetValidRow(), src.parent().GetValidCol());
-    // Keep a constant source base as zero, and let the compiler allocate a
-    // real GPR for runtime bases. B.SUBVIEW belongs to the Shared binder.
-    if constexpr (RuntimeBase) {
-      asm volatile(
-          PTO_SHARED_ND_TO_CUBE_HEADER_ASM
-          "B.SUBVIEW 0, %[Base], %c[Offset], %c[FragmentSize]\n"
-          PTO_PE_MASK_ASM("B.IOT mask=", ", last, ->%[Dst]<%Z[Size]>\n")
-          : [Dst] "=Tr"(dst.data())
-          : [Shared] "Sr"(src.parent().handle()), [PEMask] "i"(PEMask),
-            [Layout] "i"(Cube::CubeLoadLayout), [Size] "i"(Cube::TilesizeCode),
-            [ValidCol] "r"(shape.columns), [ValidRow] "r"(shape.rows),
-            [Base] "r"(src.GetRangeBase()), [Offset] "i"(OffsetUnits),
-            [FragmentSize] "i"(View::SubviewSizeCode)
-          : "memory");
-    } else {
-      asm volatile(
-          PTO_SHARED_ND_TO_CUBE_HEADER_ASM
-          "B.SUBVIEW 0, zero, %c[Offset], %c[FragmentSize]\n"
-          PTO_PE_MASK_ASM("B.IOT mask=", ", last, ->%[Dst]<%Z[Size]>\n")
-          : [Dst] "=Tr"(dst.data())
-          : [Shared] "Sr"(src.parent().handle()), [PEMask] "i"(PEMask),
-            [Layout] "i"(Cube::CubeLoadLayout), [Size] "i"(Cube::TilesizeCode),
-            [ValidCol] "r"(shape.columns), [ValidRow] "r"(shape.rows),
-            [Offset] "i"(OffsetUnits), [FragmentSize] "i"(View::SubviewSizeCode)
-          : "memory");
-    }
-    pto::detail::shared_nd_to_cube_set_shape(dst, shape);
+  const auto shape = pto::detail::shared_nd_to_cube_shape<Cube, Contract>(
+      src.GetRangeBase(), src.parent().GetValidRow(), src.parent().GetValidCol());
+  // Keep a constant source base as zero, and let the compiler allocate a
+  // real GPR for runtime bases. B.SUBVIEW belongs to the Shared binder.
+  if constexpr (RuntimeBase) {
+    asm volatile(
+        PTO_SHARED_ND_TO_CUBE_HEADER_ASM
+        "B.SUBVIEW 0, %[Base], %c[Offset], %c[FragmentSize]\n"
+        "B.IOT last, ->%[Dst]<%Z[Size]>\n"
+        : [Dst] "=Tr"(dst.data())
+        : [Shared] "Sr"(src.parent().handle()), [Layout] "i"(Cube::CubeLoadLayout), [Size] "i"(Cube::TilesizeCode),
+          [ValidCol] "r"(shape.columns), [ValidRow] "r"(shape.rows),
+          [Base] "r"(src.GetRangeBase()), [Offset] "i"(OffsetUnits),
+          [FragmentSize] "i"(View::SubviewSizeCode)
+        : "memory");
   } else {
-    static_assert(is_valid_pe_mask(PEMask));
+    asm volatile(
+        PTO_SHARED_ND_TO_CUBE_HEADER_ASM
+        "B.SUBVIEW 0, zero, %c[Offset], %c[FragmentSize]\n"
+        "B.IOT last, ->%[Dst]<%Z[Size]>\n"
+        : [Dst] "=Tr"(dst.data())
+        : [Shared] "Sr"(src.parent().handle()), [Layout] "i"(Cube::CubeLoadLayout), [Size] "i"(Cube::TilesizeCode),
+          [ValidCol] "r"(shape.columns), [ValidRow] "r"(shape.rows),
+          [Offset] "i"(OffsetUnits), [FragmentSize] "i"(View::SubviewSizeCode)
+        : "memory");
   }
+  pto::detail::shared_nd_to_cube_set_shape(dst, shape);
 }
 
 #undef PTO_SHARED_ND_TO_CUBE_HEADER_ASM
 
-template <int PEMask = 15, is_tile_data_v tile_shape_dst, typename LocalTile>
+template <is_tile_data_v tile_shape_dst, typename LocalTile>
 PTO_SHARED_INLINE void
 TMOV_S2L_BROADCAST(tile_shape_dst &dst,
                    const SharedTile<LocalTile> &shared) {
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "PEMask must be one of 1,2,4,8,12,14,15");
   static_assert(
       tile_type_traits<typename tile_shape_dst::TileDType>::IsValidActiveSize,
       "TMOV.S2L.BROADCAST logical Tile size must be 128 B..256 KiB (SizeCode=1..12)");
   asm volatile(
       "BSTART.TLSU TMOV.S2L.BROADCAST, %D[DataType]\n"
-      PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
-      PTO_PE_MASK_ASM("B.IOT mask=", ", last, ->%[dst]<%Z[TileSize]>\n")
+      "B.IOS %S[Shared]\n"
+      "B.IOT last, ->%[dst]<%Z[TileSize]>\n"
       : [dst] "=Tr"(dst.data())
-      : [Shared] "Sr"(shared.handle()), [PEMask] "i"(PEMask),
-        [DataType] "i"(type_traits<typename tile_shape_dst::DType>::TypeCode),
+      : [Shared] "Sr"(shared.handle()), [DataType] "i"(type_traits<typename tile_shape_dst::DType>::TypeCode),
         [TileSize] "i"(
             tile_type_traits<typename tile_shape_dst::TileDType>::TilesizeCode)
       : "memory");
 }
 
-template <int PEMask = 15, is_tile_data_v tile_shape_dst, typename LocalTile>
+template <is_tile_data_v tile_shape_dst, typename LocalTile>
 PTO_SHARED_INLINE void TMOV_S2L_EXTRACT(
     tile_shape_dst &dst, const SharedTile<LocalTile> &shared) {
-  static_assert(is_valid_pe_mask(PEMask) && PEMask != 0,
-                "PEMask must be one of 1,2,4,8,12,14,15");
   static_assert(
       tile_type_traits<typename tile_shape_dst::TileDType>::IsValidActiveSize,
       "TMOV.S2L.EXTRACT logical Tile size must be 128 B..256 KiB (SizeCode=1..12)");
   asm volatile(
       "BSTART.TLSU TMOV.S2L.EXTRACT, %D[DataType]\n"
-      PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
-      PTO_PE_MASK_ASM("B.IOT mask=", ", last, ->%[dst]<%Z[TileSize]>\n")
+      "B.IOS %S[Shared]\n"
+      "B.IOT last, ->%[dst]<%Z[TileSize]>\n"
       : [dst] "=Tr"(dst.data())
-      : [Shared] "Sr"(shared.handle()), [PEMask] "i"(PEMask),
-        [DataType] "i"(type_traits<typename tile_shape_dst::DType>::TypeCode),
+      : [Shared] "Sr"(shared.handle()), [DataType] "i"(type_traits<typename tile_shape_dst::DType>::TypeCode),
         [TileSize] "i"(
             tile_type_traits<typename tile_shape_dst::TileDType>::TilesizeCode)
       : "memory");
 }
 
-template <int PEMask, is_tile_data_v SharedLocal, is_local_tile_v Local>
+template <is_tile_data_v SharedLocal, is_local_tile_v Local>
   requires(!is_range_v<Local> && SharedLocal::isRowMajor &&
            !SharedLocal::isBoxedLayout)
 PTO_SHARED_INLINE void TMOV(SharedTile<SharedLocal> &dst, const Local &src) {
-  static_assert(PEMask == 1 || PEMask == 2 || PEMask == 4 || PEMask == 8,
-                "TMOV to a whole Shared Tile requires one PE");
   if constexpr (Local::IsCubeLayout) {
-    TMOV_CUBE_TO_SHARED_ND<PEMask>(dst, src);
+    TMOV_CUBE_TO_SHARED_ND(dst, src);
   } else {
     static_assert(std::is_same_v<Local, SharedLocal>,
                   "RowMajor TMOV publication requires a matching Tile type");
-    TMOV_L2S_PUBLISH<PEMask>(dst, src);
+    TMOV_L2S_PUBLISH(dst, src);
   }
 }
 
-template <int PEMask = 15, typename Parent, unsigned ParentSizeCode, bool Init,
+template <typename Parent, unsigned ParentSizeCode, bool Init,
           bool Last, unsigned OffsetUnits, unsigned RegSrc,
           unsigned WriterSizeCode, is_local_tile_v Local>
   requires(is_shared_tile_v<Parent> && !is_range_v<Local>)
@@ -6552,12 +6490,12 @@ PTO_SHARED_INLINE void TMOV(
     range::Assemble<Parent, ParentSizeCode, Init, Last, OffsetUnits, RegSrc,
                     WriterSizeCode> &dst,
     const Local &src) {
-  pto::detail::tmov_assemble_shared_nd<PEMask>(dst, src);
+  pto::detail::tmov_assemble_shared_nd(dst, src);
 }
 
 namespace pto::detail {
 
-template <int PEMask, unsigned OffsetUnits = 0, unsigned SubviewSize = 0,
+template <unsigned OffsetUnits = 0, unsigned SubviewSize = 0,
           is_local_tile_v Local, is_shared_tile_v Shared>
 PTO_SHARED_INLINE void tmov_read_shared_nd(Local &dst, const Shared &src,
                                           uintptr_t base_units = 0) {
@@ -6572,8 +6510,6 @@ PTO_SHARED_INLINE void tmov_read_shared_nd(Local &dst, const Shared &src,
                                 : (Local::LogicalTileBytes == Shared::LogicalTileBytes &&
                                    Local::Cols == Shared::Cols),
                 "TMOV Local geometry must match the Shared source");
-  if constexpr (PEMask == 0) return;
-  if (!shared_tmov_participates<PEMask>()) return;
   const int valid_rows = SubviewSize == 0 ? src.GetValidRow() : dst.GetValidRow();
   const int valid_cols = SubviewSize == 0 ? src.GetValidCol() : dst.GetValidCol();
   if constexpr (Local::ValidRow != DYNAMIC)
@@ -6585,14 +6521,13 @@ PTO_SHARED_INLINE void tmov_read_shared_nd(Local &dst, const Shared &src,
       "B.DIM %[Rows], 0, ->lb1\n"
       "B.DIM %[Cols], 0, ->lb0\n"
       "B.DIM zero, %c[PhysicalCols], ->lb2\n"
-      PTO_PE_MASK_ASM("B.IOS %S[Shared], mask=", "\n")
+      "B.IOS %S[Shared]\n"
       ".if %c[SubviewSize] != 0\n"
       "B.SUBVIEW 0, %[Base], %c[Offset], %c[SubviewSize]\n"
       ".endif\n"
-      PTO_PE_MASK_ASM("B.IOT mask=", ", last, ->%[Dst]<%Z[Size]>\n")
+      "B.IOT last, ->%[Dst]<%Z[Size]>\n"
       : [Dst] "=Tr"(dst.data())
-      : [Shared] "Sr"(src.handle()), [PEMask] "i"(PEMask),
-        [DataType] "i"(type_traits<typename Local::DType>::TypeCode),
+      : [Shared] "Sr"(src.handle()), [DataType] "i"(type_traits<typename Local::DType>::TypeCode),
         [Rows] "r"(valid_rows), [Cols] "r"(valid_cols),
         [PhysicalCols] "i"(Local::Cols), [Size] "i"(Local::TilesizeCode),
         [Base] "r"(base_units), [Offset] "i"(OffsetUnits),
@@ -6604,16 +6539,16 @@ PTO_SHARED_INLINE void tmov_read_shared_nd(Local &dst, const Shared &src,
 
 } // namespace pto::detail
 
-template <int PEMask = 15, is_local_tile_v Local, is_shared_tile_v SharedND>
+template <is_local_tile_v Local, is_shared_tile_v SharedND>
   requires(!is_range_v<Local>)
 PTO_SHARED_INLINE void TMOV(Local &dst, const SharedND &src) {
   if constexpr (Local::IsCubeLayout)
-    TMOV_SHARED_ND_TO_CUBE<PEMask>(dst, src);
+    TMOV_SHARED_ND_TO_CUBE(dst, src);
   else
-    pto::detail::tmov_read_shared_nd<PEMask>(dst, src);
+    pto::detail::tmov_read_shared_nd(dst, src);
 }
 
-template <int PEMask = 15, is_local_tile_v Local, typename Parent,
+template <is_local_tile_v Local, typename Parent,
           std::size_t LengthUnits, unsigned OffsetUnits, bool RuntimeBase>
   requires(!is_range_v<Local>)
 PTO_SHARED_INLINE void TMOV(
@@ -6622,9 +6557,9 @@ PTO_SHARED_INLINE void TMOV(
         &src) {
   using View = range::SharedNDSubview<Parent, LengthUnits, OffsetUnits, RuntimeBase>;
   if constexpr (Local::IsCubeLayout)
-    TMOV_SHARED_ND_TO_CUBE<PEMask>(dst, src);
+    TMOV_SHARED_ND_TO_CUBE(dst, src);
   else
-    pto::detail::tmov_read_shared_nd<PEMask, OffsetUnits, View::SubviewSizeCode>(
+    pto::detail::tmov_read_shared_nd<OffsetUnits, View::SubviewSizeCode>(
         dst, src.parent(), src.GetRangeBase());
 }
 
@@ -7240,7 +7175,7 @@ PTO_SHARED_INLINE void matmul(Dst &dst, A &a, B &b, size_t M, size_t N,
   if constexpr (!is_shared_tile_v<A> && !is_shared_tile_v<B>) {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL", PTO_FIXP_ATTR)
-        "B.IOT %[A], %[B], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOT %[A], %[B], last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [A] "Tr"(a.data()), [B] "Tr"(b.data()),
           PTO_FIXP_ATTR_INPUTS,
@@ -7249,8 +7184,8 @@ PTO_SHARED_INLINE void matmul(Dst &dst, A &a, B &b, size_t M, size_t N,
   } else if constexpr (is_shared_tile_v<A> && !is_shared_tile_v<B>) {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL", PTO_FIXP_ATTR)
-        "B.IOS %S[SharedA], mask=1111\n"
-        "B.IOT %[B], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOS %S[SharedA]\n"
+        "B.IOT %[B], last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [SharedA] "Sr"(a.handle()), [B] "Tr"(b.data()),
           PTO_FIXP_ATTR_INPUTS,
@@ -7259,8 +7194,8 @@ PTO_SHARED_INLINE void matmul(Dst &dst, A &a, B &b, size_t M, size_t N,
   } else if constexpr (!is_shared_tile_v<A> && is_shared_tile_v<B>) {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL", PTO_FIXP_ATTR)
-        "B.IOS %S[SharedB], mask=1111\n"
-        "B.IOT %[A], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOS %S[SharedB]\n"
+        "B.IOT %[A], last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [A] "Tr"(a.data()), [SharedB] "Sr"(b.handle()),
           PTO_FIXP_ATTR_INPUTS,
@@ -7269,9 +7204,9 @@ PTO_SHARED_INLINE void matmul(Dst &dst, A &a, B &b, size_t M, size_t N,
   } else {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL", PTO_FIXP_ATTR)
-        "B.IOS %S[SharedA], mask=1111\n"
-        "B.IOS %S[SharedB], mask=1111\n"
-        "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOS %S[SharedA]\n"
+        "B.IOS %S[SharedB]\n"
+        "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [SharedA] "Sr"(a.handle()), [SharedB] "Sr"(b.handle()),
           PTO_FIXP_ATTR_INPUTS,
@@ -7281,42 +7216,35 @@ PTO_SHARED_INLINE void matmul(Dst &dst, A &a, B &b, size_t M, size_t N,
 }
 
 template <is_tile_data_v Dst, unsigned SlotA, typename A, unsigned SlotB,
-          typename B, FixpAttr Attr = FixpAttr{}>
+          typename B, FixpAttr Attr = FixpAttr{}, typename Acc = void>
   requires(is_shared_tile_slot_v<A> && is_shared_tile_slot_v<B>)
-PTO_SHARED_INLINE void matmul_slot_impl(Dst &dst) {
+PTO_SHARED_INLINE void matmul_slot_impl(Dst &dst, Acc *acc = nullptr) {
   static_assert(is_basic_fixp_attr(Attr),
                 "TMATMUL_SLOT supports only basic FPATR attributes");
-  static_assert(type_traits<typename A::DType>::TypeCode == __type_fp32 &&
-                    type_traits<typename B::DType>::TypeCode == __type_fp32,
-                "TMATMUL_SLOT currently supports FP32 Shared slots");
   static_assert(A::Slot == SlotA && B::Slot == SlotB,
                 "TMATMUL_SLOT slot metadata mismatch");
   constexpr size_t M = A::ValidRow;
   constexpr size_t K = A::ValidCol;
   constexpr size_t N = matrix_b_effective_n<B, Attr.TransB>;
   validate_matrix_contract<Attr, Dst, A, B>();
-  validate_cube_ctrl_contract<Attr, false>();
-  constexpr int DataTypeA = type_traits<typename A::DType>::TypeCode;
-  constexpr int DataTypeB = type_traits<typename B::DType>::TypeCode;
-  constexpr int TileSize =
-      tile_type_traits<typename Dst::TileDType>::TilesizeCode;
-  asm volatile(
-      "BSTART.CUBE TMATMUL, FP32\n"
-      "B.DATR FP32, byte0, Zero, RNONE, NOSAT\n"
-      PTO_FIXP_ATTR
-      "B.DIM zero, %c[M], ->lb0\n"
-      "B.DIM zero, %c[N], ->lb1\n"
-      "B.DIM zero, %c[K], ->lb2\n"
-      "B.IOS S%c[SharedA], mask=1111\n"
-      "B.IOS S%c[SharedB], mask=1111\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
-      : [Dst] "=&Tr"(dst.data())
-      : [SharedA] "i"(SlotA), [SharedB] "i"(SlotB),
-        [M] "i"(M), [N] "i"(N), [K] "i"(K),
-        [CCTRL] "i"(static_cast<uint8_t>(Attr.CubeCtrl)),
-        [DataTypeA] "i"(DataTypeA), [DataTypeB] "i"(DataTypeB),
-        [TileSize] "i"(TileSize), PTO_FIXP_ATTR_INPUTS
-      : "memory");
+  validate_cube_ctrl_contract<Attr, !std::is_void_v<Acc>>();
+  if constexpr (std::is_void_v<Acc>) {
+    asm volatile(PTO_MATMUL_HEADER("TMATMUL", PTO_FIXP_ATTR)
+        "B.IOS S%c[SA].reuse\nB.IOS S%c[SB].reuse\n"
+        "B.IOT ->%[Dst]<%Z[TileSize]>, last\n"
+        : [Dst] "=&Tr"(dst.data())
+        : [SA] "i"(SlotA), [SB] "i"(SlotB), PTO_FIXP_ATTR_INPUTS,
+          PTO_MATMUL_COMMON_INPUTS(Dst, A, B, M, N, K) : "memory");
+  } else {
+    validate_matrix_accumulator_contract<Attr, Dst, Acc, A, B>();
+    asm volatile(PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR)
+        "B.IOS S%c[SA].reuse\nB.IOS S%c[SB].reuse\n"
+        "B.IOT %[Acc], ->%[Dst]<%Z[TileSize]>, last\n"
+        : [Dst] "=&Tr"(dst.data())
+        : [Acc] "Tr"(acc->data()), [SA] "i"(SlotA), [SB] "i"(SlotB),
+          PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, A, B, M, N, K)
+        : "memory");
+  }
 }
 
 #define PTO_DEFINE_MATMUL_3SRC_HELPER(Name, Opcode)                            \
@@ -7329,8 +7257,8 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, B &b, Extra &extra,                 
   if constexpr (!is_shared_tile_v<A> && !is_shared_tile_v<B>) {                 \
     asm volatile(                                                                \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                                \
-        "B.IOT %[A], %[B], mask=1111\n"                                         \
-        "B.IOT %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                       \
+        "B.IOT %[A], %[B]\n"                                         \
+        "B.IOT %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"                       \
         : [Dst] "=&Tr"(dst.data())                                             \
         : [A] "Tr"(a.data()), [B] "Tr"(b.data()),                             \
           [Extra] "Tr"(extra.data()),                                          \
@@ -7340,8 +7268,8 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, B &b, Extra &extra,                 
   } else if constexpr (is_shared_tile_v<A> && !is_shared_tile_v<B>) {           \
     asm volatile(                                                                \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                                \
-        "B.IOS %S[SharedA], mask=1111\n"                                               \
-        "B.IOT %[B], %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                       \
+        "B.IOS %S[SharedA]\n"                                               \
+        "B.IOT %[B], %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"                       \
         : [Dst] "=&Tr"(dst.data())                                             \
         : [SharedA] "Sr"(a.handle()), [B] "Tr"(b.data()),                     \
           [Extra] "Tr"(extra.data()),                                          \
@@ -7351,8 +7279,8 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, B &b, Extra &extra,                 
   } else if constexpr (!is_shared_tile_v<A> && is_shared_tile_v<B>) {           \
     asm volatile(                                                                \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                                \
-        "B.IOS %S[SharedB], mask=1111\n"                                               \
-        "B.IOT %[A], %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                       \
+        "B.IOS %S[SharedB]\n"                                               \
+        "B.IOT %[A], %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"                       \
         : [Dst] "=&Tr"(dst.data())                                             \
         : [A] "Tr"(a.data()), [SharedB] "Sr"(b.handle()),                     \
           [Extra] "Tr"(extra.data()),                                          \
@@ -7362,9 +7290,9 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, B &b, Extra &extra,                 
   } else {                                                                       \
     asm volatile(                                                                \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                                \
-        "B.IOS %S[SharedA], mask=1111\n"                                               \
-        "B.IOS %S[SharedB], mask=1111\n"                                               \
-        "B.IOT %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                       \
+        "B.IOS %S[SharedA]\n"                                               \
+        "B.IOS %S[SharedB]\n"                                               \
+        "B.IOT %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"                       \
         : [Dst] "=&Tr"(dst.data())                                             \
         : [SharedA] "Sr"(a.handle()), [SharedB] "Sr"(b.handle()),             \
           [Extra] "Tr"(extra.data()),                                          \
@@ -7386,8 +7314,8 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
   if constexpr (!is_shared_tile_v<A> && !is_shared_tile_v<B>) {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR)
-        "B.IOT %[C], mask=1111\n"
-        "B.IOT %[A], %[B], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOT %[C]\n"
+        "B.IOT %[A], %[B], last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [C] "Tr"(c.data()), [A] "Tr"(a.data()), [B] "Tr"(b.data()),
           PTO_FIXP_ATTR_INPUTS,
@@ -7396,8 +7324,8 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
   } else if constexpr (is_shared_tile_v<A> && !is_shared_tile_v<B>) {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR)
-        "B.IOS %S[SharedA], mask=1111\n"
-        "B.IOT %[C], %[B], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOS %S[SharedA]\n"
+        "B.IOT %[C], %[B], last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [C] "Tr"(c.data()), [SharedA] "Sr"(a.handle()),
           [B] "Tr"(b.data()), PTO_FIXP_ATTR_INPUTS,
@@ -7406,8 +7334,8 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
   } else if constexpr (!is_shared_tile_v<A> && is_shared_tile_v<B>) {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR)
-        "B.IOS %S[SharedB], mask=1111\n"
-        "B.IOT %[C], %[A], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOS %S[SharedB]\n"
+        "B.IOT %[C], %[A], last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [C] "Tr"(c.data()), [A] "Tr"(a.data()),
           [SharedB] "Sr"(b.handle()), PTO_FIXP_ATTR_INPUTS,
@@ -7416,9 +7344,9 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
   } else {
     asm volatile(
         PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR)
-        "B.IOS %S[SharedA], mask=1111\n"
-        "B.IOS %S[SharedB], mask=1111\n"
-        "B.IOT %[C], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+        "B.IOS %S[SharedA]\n"
+        "B.IOS %S[SharedB]\n"
+        "B.IOT %[C], last, ->%[Dst]<%Z[TileSize]>\n"
         : [Dst] "=&Tr"(dst.data())
         : [C] "Tr"(c.data()), [SharedA] "Sr"(a.handle()),
           [SharedB] "Sr"(b.handle()), PTO_FIXP_ATTR_INPUTS,
@@ -7436,24 +7364,24 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 // first and then reference the matching PTO_FIXP_PPSRC_<mask>.
 #define PTO_FIXP_PPSRC_0
 #define PTO_FIXP_PPSRC_1 \
-  "B.IOT %[RowIn], mask=1111\n"
+  "B.IOT %[RowIn]\n"
 #define PTO_FIXP_PPSRC_2 \
-  "B.IOT %[QuantTile], mask=1111\n"
+  "B.IOT %[QuantTile]\n"
 #define PTO_FIXP_PPSRC_3 \
-  "B.IOT %[RowIn], %[QuantTile], mask=1111\n"
+  "B.IOT %[RowIn], %[QuantTile]\n"
 #define PTO_FIXP_PPSRC_4 \
-  "B.IOT %[ReluTile], mask=1111\n"
+  "B.IOT %[ReluTile]\n"
 #define PTO_FIXP_PPSRC_5 \
-  "B.IOT %[RowIn], %[ReluTile], mask=1111\n"
+  "B.IOT %[RowIn], %[ReluTile]\n"
 #define PTO_FIXP_PPSRC_6 \
-  "B.IOT %[QuantTile], %[ReluTile], mask=1111\n"
+  "B.IOT %[QuantTile], %[ReluTile]\n"
 #define PTO_FIXP_PPSRC_7 \
-  "B.IOT %[RowIn], %[QuantTile], mask=1111\n" \
-  "B.IOT %[ReluTile], mask=1111\n"
+  "B.IOT %[RowIn], %[QuantTile]\n" \
+  "B.IOT %[ReluTile]\n"
 
 #define PTO_FIXP_ACC_CSCALE \
   ".if %c[CScaleEn]\n" \
-  "B.IOT %[CScaleOperand], mask=1111\n" \
+  "B.IOT %[CScaleOperand]\n" \
   ".endif\n"
 
 #define PTO_FIXP_ACC_PPSRC_0 PTO_FIXP_ACC_CSCALE PTO_FIXP_PPSRC_0
@@ -7468,8 +7396,8 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 // Pack the optional accumulator scale and PostProcess Local operands into the
 // preceding ACC source stream.  EVEN starts at an instruction boundary; ODD
 // receives the unpaired final operand from the mathematical-source prefix.
-#define PTO_FIXP_BIOT_1(X) "B.IOT " X ", mask=1111\n"
-#define PTO_FIXP_BIOT_2(X, Y) "B.IOT " X ", " Y ", mask=1111\n"
+#define PTO_FIXP_BIOT_1(X) "B.IOT " X "\n"
+#define PTO_FIXP_BIOT_2(X, Y) "B.IOT " X ", " Y "\n"
 
 #define PTO_FIXP_ACC_EVEN_TAIL_0 \
   ".if %c[CScaleEn]\n" PTO_FIXP_BIOT_1("%[CScaleOperand]") ".endif\n"
@@ -7545,131 +7473,131 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
   ".else\n" PTO_FIXP_BIOT_2(X, "%[RowIn]") PTO_FIXP_BIOT_2("%[QuantTile]", "%[ReluTile]") ".endif\n"
 
 #define PTO_FIXP_ACC_L_SRC_0 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_ACC_L_SRC_1 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_ACC_L_SRC_2 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_ACC_L_SRC_3 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_ACC_L_SRC_4 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_ACC_L_SRC_5 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_ACC_L_SRC_6 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_ACC_L_SRC_7 \
-  "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], mask=1111\n" \
+  "B.IOT %[C], %[A]\n" "B.IOT %[B]\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 #define PTO_FIXP_ACC_SB_SRC_0 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_ACC_SB_SRC_1 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_ACC_SB_SRC_2 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_ACC_SB_SRC_3 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_ACC_SB_SRC_4 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_ACC_SB_SRC_5 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_ACC_SB_SRC_6 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_ACC_SB_SRC_7 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 #define PTO_FIXP_ACC_SA_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_ACC_SA_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_ACC_SA_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_ACC_SA_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_ACC_SA_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_ACC_SA_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_ACC_SA_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_ACC_SA_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 #define PTO_FIXP_ACC_SAB_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_ACC_SAB_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_ACC_SAB_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_ACC_SAB_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_ACC_SAB_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_ACC_SAB_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_ACC_SAB_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_ACC_SAB_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[C]\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 // Re-declare ACC source families with the CScale/PostProcess tail folded into
@@ -7683,14 +7611,14 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_ACC_L_SRC_5
 #undef PTO_FIXP_ACC_L_SRC_6
 #undef PTO_FIXP_ACC_L_SRC_7
-#define PTO_FIXP_ACC_L_SRC_0 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_0("%[B]")
-#define PTO_FIXP_ACC_L_SRC_1 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_1("%[B]")
-#define PTO_FIXP_ACC_L_SRC_2 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_2("%[B]")
-#define PTO_FIXP_ACC_L_SRC_3 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_3("%[B]")
-#define PTO_FIXP_ACC_L_SRC_4 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_4("%[B]")
-#define PTO_FIXP_ACC_L_SRC_5 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_5("%[B]")
-#define PTO_FIXP_ACC_L_SRC_6 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_6("%[B]")
-#define PTO_FIXP_ACC_L_SRC_7 "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_7("%[B]")
+#define PTO_FIXP_ACC_L_SRC_0 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_0("%[B]")
+#define PTO_FIXP_ACC_L_SRC_1 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_1("%[B]")
+#define PTO_FIXP_ACC_L_SRC_2 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_2("%[B]")
+#define PTO_FIXP_ACC_L_SRC_3 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_3("%[B]")
+#define PTO_FIXP_ACC_L_SRC_4 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_4("%[B]")
+#define PTO_FIXP_ACC_L_SRC_5 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_5("%[B]")
+#define PTO_FIXP_ACC_L_SRC_6 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_6("%[B]")
+#define PTO_FIXP_ACC_L_SRC_7 "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_ODD_TAIL_7("%[B]")
 #undef PTO_FIXP_ACC_SB_SRC_0
 #undef PTO_FIXP_ACC_SB_SRC_1
 #undef PTO_FIXP_ACC_SB_SRC_2
@@ -7699,14 +7627,14 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_ACC_SB_SRC_5
 #undef PTO_FIXP_ACC_SB_SRC_6
 #undef PTO_FIXP_ACC_SB_SRC_7
-#define PTO_FIXP_ACC_SB_SRC_0 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_0
-#define PTO_FIXP_ACC_SB_SRC_1 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_1
-#define PTO_FIXP_ACC_SB_SRC_2 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_2
-#define PTO_FIXP_ACC_SB_SRC_3 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_3
-#define PTO_FIXP_ACC_SB_SRC_4 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_4
-#define PTO_FIXP_ACC_SB_SRC_5 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_5
-#define PTO_FIXP_ACC_SB_SRC_6 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_6
-#define PTO_FIXP_ACC_SB_SRC_7 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_7
+#define PTO_FIXP_ACC_SB_SRC_0 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_0
+#define PTO_FIXP_ACC_SB_SRC_1 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_1
+#define PTO_FIXP_ACC_SB_SRC_2 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_2
+#define PTO_FIXP_ACC_SB_SRC_3 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_3
+#define PTO_FIXP_ACC_SB_SRC_4 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_4
+#define PTO_FIXP_ACC_SB_SRC_5 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_5
+#define PTO_FIXP_ACC_SB_SRC_6 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_6
+#define PTO_FIXP_ACC_SB_SRC_7 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n" PTO_FIXP_ACC_EVEN_TAIL_7
 #undef PTO_FIXP_ACC_SA_SRC_0
 #undef PTO_FIXP_ACC_SA_SRC_1
 #undef PTO_FIXP_ACC_SA_SRC_2
@@ -7715,14 +7643,14 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_ACC_SA_SRC_5
 #undef PTO_FIXP_ACC_SA_SRC_6
 #undef PTO_FIXP_ACC_SA_SRC_7
-#define PTO_FIXP_ACC_SA_SRC_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_0
-#define PTO_FIXP_ACC_SA_SRC_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_1
-#define PTO_FIXP_ACC_SA_SRC_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_2
-#define PTO_FIXP_ACC_SA_SRC_3 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_3
-#define PTO_FIXP_ACC_SA_SRC_4 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_4
-#define PTO_FIXP_ACC_SA_SRC_5 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_5
-#define PTO_FIXP_ACC_SA_SRC_6 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_6
-#define PTO_FIXP_ACC_SA_SRC_7 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n" PTO_FIXP_ACC_EVEN_TAIL_7
+#define PTO_FIXP_ACC_SA_SRC_0 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_0
+#define PTO_FIXP_ACC_SA_SRC_1 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_1
+#define PTO_FIXP_ACC_SA_SRC_2 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_2
+#define PTO_FIXP_ACC_SA_SRC_3 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_3
+#define PTO_FIXP_ACC_SA_SRC_4 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_4
+#define PTO_FIXP_ACC_SA_SRC_5 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_5
+#define PTO_FIXP_ACC_SA_SRC_6 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_6
+#define PTO_FIXP_ACC_SA_SRC_7 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n" PTO_FIXP_ACC_EVEN_TAIL_7
 #undef PTO_FIXP_ACC_SAB_SRC_0
 #undef PTO_FIXP_ACC_SAB_SRC_1
 #undef PTO_FIXP_ACC_SAB_SRC_2
@@ -7731,551 +7659,551 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_ACC_SAB_SRC_5
 #undef PTO_FIXP_ACC_SAB_SRC_6
 #undef PTO_FIXP_ACC_SAB_SRC_7
-#define PTO_FIXP_ACC_SAB_SRC_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_0("%[C]")
-#define PTO_FIXP_ACC_SAB_SRC_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_1("%[C]")
-#define PTO_FIXP_ACC_SAB_SRC_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_2("%[C]")
-#define PTO_FIXP_ACC_SAB_SRC_3 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_3("%[C]")
-#define PTO_FIXP_ACC_SAB_SRC_4 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_4("%[C]")
-#define PTO_FIXP_ACC_SAB_SRC_5 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_5("%[C]")
-#define PTO_FIXP_ACC_SAB_SRC_6 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_6("%[C]")
-#define PTO_FIXP_ACC_SAB_SRC_7 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" PTO_FIXP_ACC_ODD_TAIL_7("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_0 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_0("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_1 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_1("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_2 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_2("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_3 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_3("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_4 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_4("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_5 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_5("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_6 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_6("%[C]")
+#define PTO_FIXP_ACC_SAB_SRC_7 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" PTO_FIXP_ACC_ODD_TAIL_7("%[C]")
 
 #define PTO_FIXP_BIAS_L_SRC_0 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_BIAS_L_SRC_1 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_BIAS_L_SRC_2 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_BIAS_L_SRC_3 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_BIAS_L_SRC_4 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_BIAS_L_SRC_5 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_BIAS_L_SRC_6 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_BIAS_L_SRC_7 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A], %[B]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_BIAS_SB_SRC_0 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_BIAS_SB_SRC_1 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_BIAS_SB_SRC_2 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_BIAS_SB_SRC_3 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_BIAS_SB_SRC_4 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_BIAS_SB_SRC_5 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_BIAS_SB_SRC_6 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_BIAS_SB_SRC_7 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_BIAS_SA_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_BIAS_SA_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_BIAS_SA_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_BIAS_SA_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_BIAS_SA_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_BIAS_SA_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_BIAS_SA_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_BIAS_SA_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_BIAS_SAB_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_BIAS_SAB_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_BIAS_SAB_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_BIAS_SAB_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_BIAS_SAB_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_BIAS_SAB_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_BIAS_SAB_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_BIAS_SAB_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_MX_L_SRC_0 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_L_SRC_1 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_L_SRC_2 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_L_SRC_3 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_L_SRC_4 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_L_SRC_5 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_L_SRC_6 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_L_SRC_7 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_MX_SB_SRC_0 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_SB_SRC_1 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_SB_SRC_2 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_SB_SRC_3 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_SB_SRC_4 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_SB_SRC_5 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_SB_SRC_6 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_SB_SRC_7 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_MX_SA_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_SA_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_SA_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_SA_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_SA_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_SA_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_SA_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_SA_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_MX_SAB_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_SAB_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_SAB_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_SAB_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_SAB_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_SAB_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_SAB_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_SAB_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_PPSRC_7
 
 // CScale-aware MX ACC source streams keep the CScale source after all matrix and MX scale sources.
 #define PTO_FIXP_MX_ACC_L_SRC_0 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_MX_ACC_L_SRC_1 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_MX_ACC_L_SRC_2 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_MX_ACC_L_SRC_3 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_MX_ACC_L_SRC_4 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_MX_ACC_L_SRC_5 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_MX_ACC_L_SRC_6 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_MX_ACC_L_SRC_7 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 #define PTO_FIXP_MX_ACC_SB_SRC_0 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_MX_ACC_SB_SRC_1 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_MX_ACC_SB_SRC_2 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_MX_ACC_SB_SRC_3 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_MX_ACC_SB_SRC_4 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_MX_ACC_SB_SRC_5 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_MX_ACC_SB_SRC_6 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_MX_ACC_SB_SRC_7 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 #define PTO_FIXP_MX_ACC_SA_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_MX_ACC_SA_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_MX_ACC_SA_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_MX_ACC_SA_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_MX_ACC_SA_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_MX_ACC_SA_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_MX_ACC_SA_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_MX_ACC_SA_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_0
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_1
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_2
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_3
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_4
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_5
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_6
 
 #define PTO_FIXP_MX_ACC_SAB_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" \
   PTO_FIXP_ACC_PPSRC_7
 
 
 #define PTO_FIXP_MX_BIAS_L_SRC_0 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_BIAS_L_SRC_1 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_BIAS_L_SRC_2 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_BIAS_L_SRC_3 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_BIAS_L_SRC_4 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_BIAS_L_SRC_5 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_BIAS_L_SRC_6 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_BIAS_L_SRC_7 \
-  "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" \
-  "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" \
+  "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_0 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_1 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_2 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_3 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_4 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_5 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_6 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_BIAS_SB_SRC_7 \
-  "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[A], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[A]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleA]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_BIAS_SA_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOT %[B], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOT %[B]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_MX_BIAS_SAB_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA], mask=1111\n" ".endif\n" "B.IOS %S[SharedB], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOS %S[SharedA]\n" ".if %c[HasScaleA]\n" "B.IOS %S[ScaleA]\n" ".endif\n" "B.IOS %S[SharedB]\n" ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 // ScaleMask==3 uses the FIXP source families above.  Keep the complete
@@ -8292,7 +8220,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_L_SRC_5
 #undef PTO_FIXP_MX_L_SRC_6
 #undef PTO_FIXP_MX_L_SRC_7
-#define PTO_FIXP_MX_L_PACKED "B.IOT %[A], %[ScaleA], mask=1111\n" "B.IOT %[B], %[ScaleB], mask=1111\n"
+#define PTO_FIXP_MX_L_PACKED "B.IOT %[A], %[ScaleA]\n" "B.IOT %[B], %[ScaleB]\n"
 #define PTO_FIXP_MX_L_SRC_0 PTO_FIXP_MX_L_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_MX_L_SRC_1 PTO_FIXP_MX_L_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_MX_L_SRC_2 PTO_FIXP_MX_L_PACKED PTO_FIXP_PPSRC_2
@@ -8310,7 +8238,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_SB_SRC_5
 #undef PTO_FIXP_MX_SB_SRC_6
 #undef PTO_FIXP_MX_SB_SRC_7
-#define PTO_FIXP_MX_SB_PACKED "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n" "B.IOT %[A], %[ScaleA], mask=1111\n"
+#define PTO_FIXP_MX_SB_PACKED "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n" "B.IOT %[A], %[ScaleA]\n"
 #define PTO_FIXP_MX_SB_SRC_0 PTO_FIXP_MX_SB_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_MX_SB_SRC_1 PTO_FIXP_MX_SB_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_MX_SB_SRC_2 PTO_FIXP_MX_SB_PACKED PTO_FIXP_PPSRC_2
@@ -8328,7 +8256,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_SA_SRC_5
 #undef PTO_FIXP_MX_SA_SRC_6
 #undef PTO_FIXP_MX_SA_SRC_7
-#define PTO_FIXP_MX_SA_PACKED "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOT %[B], %[ScaleB], mask=1111\n"
+#define PTO_FIXP_MX_SA_PACKED "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOT %[B], %[ScaleB]\n"
 #define PTO_FIXP_MX_SA_SRC_0 PTO_FIXP_MX_SA_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_MX_SA_SRC_1 PTO_FIXP_MX_SA_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_MX_SA_SRC_2 PTO_FIXP_MX_SA_PACKED PTO_FIXP_PPSRC_2
@@ -8346,7 +8274,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_ACC_L_SRC_5
 #undef PTO_FIXP_MX_ACC_L_SRC_6
 #undef PTO_FIXP_MX_ACC_L_SRC_7
-#define PTO_FIXP_MX_ACC_L_PACKED "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[ScaleA], %[B], mask=1111\n"
+#define PTO_FIXP_MX_ACC_L_PACKED "B.IOT %[C], %[A]\n" "B.IOT %[ScaleA], %[B]\n"
 #define PTO_FIXP_MX_ACC_L_SRC_0 PTO_FIXP_MX_ACC_L_PACKED PTO_FIXP_ACC_EVEN_X_TAIL_0("%[ScaleB]")
 #define PTO_FIXP_MX_ACC_L_SRC_1 PTO_FIXP_MX_ACC_L_PACKED PTO_FIXP_ACC_EVEN_X_TAIL_1("%[ScaleB]")
 #define PTO_FIXP_MX_ACC_L_SRC_2 PTO_FIXP_MX_ACC_L_PACKED PTO_FIXP_ACC_EVEN_X_TAIL_2("%[ScaleB]")
@@ -8364,7 +8292,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_ACC_SB_SRC_5
 #undef PTO_FIXP_MX_ACC_SB_SRC_6
 #undef PTO_FIXP_MX_ACC_SB_SRC_7
-#define PTO_FIXP_MX_ACC_SB_PACKED "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n"
+#define PTO_FIXP_MX_ACC_SB_PACKED "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n" "B.IOT %[C], %[A]\n"
 #define PTO_FIXP_MX_ACC_SB_SRC_0 PTO_FIXP_MX_ACC_SB_PACKED PTO_FIXP_ACC_ODD_TAIL_0("%[ScaleA]")
 #define PTO_FIXP_MX_ACC_SB_SRC_1 PTO_FIXP_MX_ACC_SB_PACKED PTO_FIXP_ACC_ODD_TAIL_1("%[ScaleA]")
 #define PTO_FIXP_MX_ACC_SB_SRC_2 PTO_FIXP_MX_ACC_SB_PACKED PTO_FIXP_ACC_ODD_TAIL_2("%[ScaleA]")
@@ -8382,7 +8310,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_ACC_SA_SRC_5
 #undef PTO_FIXP_MX_ACC_SA_SRC_6
 #undef PTO_FIXP_MX_ACC_SA_SRC_7
-#define PTO_FIXP_MX_ACC_SA_PACKED "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n"
+#define PTO_FIXP_MX_ACC_SA_PACKED "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOT %[C], %[B]\n"
 #define PTO_FIXP_MX_ACC_SA_SRC_0 PTO_FIXP_MX_ACC_SA_PACKED PTO_FIXP_ACC_ODD_TAIL_0("%[ScaleB]")
 #define PTO_FIXP_MX_ACC_SA_SRC_1 PTO_FIXP_MX_ACC_SA_PACKED PTO_FIXP_ACC_ODD_TAIL_1("%[ScaleB]")
 #define PTO_FIXP_MX_ACC_SA_SRC_2 PTO_FIXP_MX_ACC_SA_PACKED PTO_FIXP_ACC_ODD_TAIL_2("%[ScaleB]")
@@ -8400,7 +8328,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_ACC_SAB_SRC_5
 #undef PTO_FIXP_MX_ACC_SAB_SRC_6
 #undef PTO_FIXP_MX_ACC_SAB_SRC_7
-#define PTO_FIXP_MX_ACC_SAB_PACKED "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n"
+#define PTO_FIXP_MX_ACC_SAB_PACKED "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n"
 #define PTO_FIXP_MX_ACC_SAB_SRC_0 PTO_FIXP_MX_ACC_SAB_PACKED PTO_FIXP_ACC_ODD_TAIL_0("%[C]")
 #define PTO_FIXP_MX_ACC_SAB_SRC_1 PTO_FIXP_MX_ACC_SAB_PACKED PTO_FIXP_ACC_ODD_TAIL_1("%[C]")
 #define PTO_FIXP_MX_ACC_SAB_SRC_2 PTO_FIXP_MX_ACC_SAB_PACKED PTO_FIXP_ACC_ODD_TAIL_2("%[C]")
@@ -8418,7 +8346,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_BIAS_L_SRC_5
 #undef PTO_FIXP_MX_BIAS_L_SRC_6
 #undef PTO_FIXP_MX_BIAS_L_SRC_7
-#define PTO_FIXP_MX_BIAS_L_PACKED PTO_FIXP_MX_L_PACKED "B.IOT %[Bias], mask=1111\n"
+#define PTO_FIXP_MX_BIAS_L_PACKED PTO_FIXP_MX_L_PACKED "B.IOT %[Bias]\n"
 #define PTO_FIXP_MX_BIAS_L_SRC_0 PTO_FIXP_MX_BIAS_L_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_MX_BIAS_L_SRC_1 PTO_FIXP_MX_BIAS_L_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_MX_BIAS_L_SRC_2 PTO_FIXP_MX_BIAS_L_PACKED PTO_FIXP_PPSRC_2
@@ -8436,7 +8364,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_BIAS_SB_SRC_5
 #undef PTO_FIXP_MX_BIAS_SB_SRC_6
 #undef PTO_FIXP_MX_BIAS_SB_SRC_7
-#define PTO_FIXP_MX_BIAS_SB_PACKED PTO_FIXP_MX_SB_PACKED "B.IOT %[Bias], mask=1111\n"
+#define PTO_FIXP_MX_BIAS_SB_PACKED PTO_FIXP_MX_SB_PACKED "B.IOT %[Bias]\n"
 #define PTO_FIXP_MX_BIAS_SB_SRC_0 PTO_FIXP_MX_BIAS_SB_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_MX_BIAS_SB_SRC_1 PTO_FIXP_MX_BIAS_SB_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_MX_BIAS_SB_SRC_2 PTO_FIXP_MX_BIAS_SB_PACKED PTO_FIXP_PPSRC_2
@@ -8454,7 +8382,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_MX_BIAS_SA_SRC_5
 #undef PTO_FIXP_MX_BIAS_SA_SRC_6
 #undef PTO_FIXP_MX_BIAS_SA_SRC_7
-#define PTO_FIXP_MX_BIAS_SA_PACKED PTO_FIXP_MX_SA_PACKED "B.IOT %[Bias], mask=1111\n"
+#define PTO_FIXP_MX_BIAS_SA_PACKED PTO_FIXP_MX_SA_PACKED "B.IOT %[Bias]\n"
 #define PTO_FIXP_MX_BIAS_SA_SRC_0 PTO_FIXP_MX_BIAS_SA_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_MX_BIAS_SA_SRC_1 PTO_FIXP_MX_BIAS_SA_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_MX_BIAS_SA_SRC_2 PTO_FIXP_MX_BIAS_SA_PACKED PTO_FIXP_PPSRC_2
@@ -8468,195 +8396,195 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 // handoff Sec 1.5 (any B.IOS is illegal). A=1xK vector (M=1), B=KxN
 // matrix, C=1xN output. Scales follow their matrix/vector shape.
 #define PTO_FIXP_GV_GV_L_SRC_0 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_GV_GV_L_SRC_1 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_GV_GV_L_SRC_2 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_GV_GV_L_SRC_3 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_GV_GV_L_SRC_4 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_GV_GV_L_SRC_5 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_GV_GV_L_SRC_6 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_GV_GV_L_SRC_7 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_GV_GVB_L_SRC_0 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_GV_GVB_L_SRC_1 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_GV_GVB_L_SRC_2 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_GV_GVB_L_SRC_3 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_GV_GVB_L_SRC_4 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_GV_GVB_L_SRC_5 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_GV_GVB_L_SRC_6 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_GV_GVB_L_SRC_7 \
-  "B.IOT %[Vec], %[Mtx], mask=1111\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec], %[Mtx]\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_GV_GVA_L_SRC_0 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_GV_GVA_L_SRC_1 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_GV_GVA_L_SRC_2 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_GV_GVA_L_SRC_3 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_GV_GVA_L_SRC_4 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_GV_GVA_L_SRC_5 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_GV_GVA_L_SRC_6 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_GV_GVA_L_SRC_7 \
-  "B.IOT %[C], mask=1111\n" "B.IOT %[Vec], %[Mtx], mask=1111\n" \
+  "B.IOT %[C]\n" "B.IOT %[Vec], %[Mtx]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_GV_GVMX_L_SRC_0 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_GV_GVMX_L_SRC_1 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_GV_GVMX_L_SRC_2 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_GV_GVMX_L_SRC_3 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_GV_GVMX_L_SRC_4 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_GV_GVMX_L_SRC_5 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_GV_GVMX_L_SRC_6 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_GV_GVMX_L_SRC_7 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_0 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_1 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_2 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_3 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_4 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_5 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_6 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_GV_GVMXB_L_SRC_7 \
-  "B.IOT %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" "B.IOT %[Bias], mask=1111\n" \
+  "B.IOT %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" "B.IOT %[Bias]\n" \
   PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_0 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_0
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_1 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_1
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_2 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_2
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_3 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_3
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_4 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_4
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_5 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_5
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_6 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_6
 
 #define PTO_FIXP_GV_GVMXA_L_SRC_7 \
-  "B.IOT %[C], %[Vec], mask=1111\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec], mask=1111\n" ".endif\n" "B.IOT %[Mtx], mask=1111\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx], mask=1111\n" ".endif\n" \
+  "B.IOT %[C], %[Vec]\n" ".if %c[HasScaleA]\n" "B.IOT %[ScaleVec]\n" ".endif\n" "B.IOT %[Mtx]\n" ".if %c[HasScaleB]\n" "B.IOT %[ScaleMtx]\n" ".endif\n" \
   PTO_FIXP_PPSRC_7
 
 // TGEMVMX is Local-only.  Pack its ScaleMask==3 math stream for every
@@ -8669,7 +8597,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_GV_GVMX_L_SRC_5
 #undef PTO_FIXP_GV_GVMX_L_SRC_6
 #undef PTO_FIXP_GV_GVMX_L_SRC_7
-#define PTO_FIXP_GV_GVMX_L_PACKED "B.IOT %[Vec], %[ScaleVec], mask=1111\n" "B.IOT %[Mtx], %[ScaleMtx], mask=1111\n"
+#define PTO_FIXP_GV_GVMX_L_PACKED "B.IOT %[Vec], %[ScaleVec]\n" "B.IOT %[Mtx], %[ScaleMtx]\n"
 #define PTO_FIXP_GV_GVMX_L_SRC_0 PTO_FIXP_GV_GVMX_L_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_GV_GVMX_L_SRC_1 PTO_FIXP_GV_GVMX_L_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_GV_GVMX_L_SRC_2 PTO_FIXP_GV_GVMX_L_PACKED PTO_FIXP_PPSRC_2
@@ -8687,7 +8615,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_GV_GVMXB_L_SRC_5
 #undef PTO_FIXP_GV_GVMXB_L_SRC_6
 #undef PTO_FIXP_GV_GVMXB_L_SRC_7
-#define PTO_FIXP_GV_GVMXB_L_PACKED PTO_FIXP_GV_GVMX_L_PACKED "B.IOT %[Bias], mask=1111\n"
+#define PTO_FIXP_GV_GVMXB_L_PACKED PTO_FIXP_GV_GVMX_L_PACKED "B.IOT %[Bias]\n"
 #define PTO_FIXP_GV_GVMXB_L_SRC_0 PTO_FIXP_GV_GVMXB_L_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_GV_GVMXB_L_SRC_1 PTO_FIXP_GV_GVMXB_L_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_GV_GVMXB_L_SRC_2 PTO_FIXP_GV_GVMXB_L_PACKED PTO_FIXP_PPSRC_2
@@ -8705,7 +8633,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #undef PTO_FIXP_GV_GVMXA_L_SRC_5
 #undef PTO_FIXP_GV_GVMXA_L_SRC_6
 #undef PTO_FIXP_GV_GVMXA_L_SRC_7
-#define PTO_FIXP_GV_GVMXA_L_PACKED "B.IOT %[C], %[Vec], mask=1111\n" "B.IOT %[ScaleVec], %[Mtx], mask=1111\n" "B.IOT %[ScaleMtx], mask=1111\n"
+#define PTO_FIXP_GV_GVMXA_L_PACKED "B.IOT %[C], %[Vec]\n" "B.IOT %[ScaleVec], %[Mtx]\n" "B.IOT %[ScaleMtx]\n"
 #define PTO_FIXP_GV_GVMXA_L_SRC_0 PTO_FIXP_GV_GVMXA_L_PACKED PTO_FIXP_PPSRC_0
 #define PTO_FIXP_GV_GVMXA_L_SRC_1 PTO_FIXP_GV_GVMXA_L_PACKED PTO_FIXP_PPSRC_1
 #define PTO_FIXP_GV_GVMXA_L_SRC_2 PTO_FIXP_GV_GVMXA_L_PACKED PTO_FIXP_PPSRC_2
@@ -8716,83 +8644,83 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_GV_GVMXA_L_SRC_7 PTO_FIXP_GV_GVMXA_L_PACKED PTO_FIXP_PPSRC_7
 
 #define PTO_FIXP_SRC_0 \
-  "B.IOT %[A], %[B], mask=1111\n"
+  "B.IOT %[A], %[B]\n"
 #define PTO_FIXP_SRC_1 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[RowIn], mask=1111\n"
+  "B.IOT %[A], %[B]\n" "B.IOT %[RowIn]\n"
 #define PTO_FIXP_SRC_2 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[QuantTile], mask=1111\n"
+  "B.IOT %[A], %[B]\n" "B.IOT %[QuantTile]\n"
 #define PTO_FIXP_SRC_3 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[RowIn], %[QuantTile], mask=1111\n"
+  "B.IOT %[A], %[B]\n" "B.IOT %[RowIn], %[QuantTile]\n"
 #define PTO_FIXP_SRC_4 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[ReluTile], mask=1111\n"
+  "B.IOT %[A], %[B]\n" "B.IOT %[ReluTile]\n"
 #define PTO_FIXP_SRC_5 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[RowIn], %[ReluTile], mask=1111\n"
+  "B.IOT %[A], %[B]\n" "B.IOT %[RowIn], %[ReluTile]\n"
 #define PTO_FIXP_SRC_6 \
-  "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[QuantTile], %[ReluTile], mask=1111\n"
+  "B.IOT %[A], %[B]\n" "B.IOT %[QuantTile], %[ReluTile]\n"
 #define PTO_FIXP_SRC_7 \
-  "B.IOT %[A], %[B], mask=1111\n" \
-  "B.IOT %[RowIn], %[QuantTile], mask=1111\n" \
-  "B.IOT %[ReluTile], mask=1111\n"
+  "B.IOT %[A], %[B]\n" \
+  "B.IOT %[RowIn], %[QuantTile]\n" \
+  "B.IOT %[ReluTile]\n"
 
 #define PTO_FIXP_SHARED_B_SRC_0 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A]\n"
 #define PTO_FIXP_SHARED_B_SRC_1 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[RowIn], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[RowIn]\n"
 #define PTO_FIXP_SHARED_B_SRC_2 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[QuantTile], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[QuantTile]\n"
 #define PTO_FIXP_SHARED_B_SRC_3 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], mask=1111\n" \
-  "B.IOT %[RowIn], %[QuantTile], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A]\n" \
+  "B.IOT %[RowIn], %[QuantTile]\n"
 #define PTO_FIXP_SHARED_B_SRC_4 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A], %[ReluTile]\n"
 #define PTO_FIXP_SHARED_B_SRC_5 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], mask=1111\n" \
-  "B.IOT %[RowIn], %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A]\n" \
+  "B.IOT %[RowIn], %[ReluTile]\n"
 #define PTO_FIXP_SHARED_B_SRC_6 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], mask=1111\n" \
-  "B.IOT %[QuantTile], %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A]\n" \
+  "B.IOT %[QuantTile], %[ReluTile]\n"
 #define PTO_FIXP_SHARED_B_SRC_7 \
-  "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], mask=1111\n" \
-  "B.IOT %[RowIn], %[QuantTile], mask=1111\n" "B.IOT %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedB]\n" "B.IOT %[A]\n" \
+  "B.IOT %[RowIn], %[QuantTile]\n" "B.IOT %[ReluTile]\n"
 
 #define PTO_FIXP_SHARED_A_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B]\n"
 #define PTO_FIXP_SHARED_A_SRC_1 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[RowIn], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[RowIn]\n"
 #define PTO_FIXP_SHARED_A_SRC_2 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[QuantTile], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[QuantTile]\n"
 #define PTO_FIXP_SHARED_A_SRC_3 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[RowIn], mask=1111\n" \
-  "B.IOT %[QuantTile], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[RowIn]\n" \
+  "B.IOT %[QuantTile]\n"
 #define PTO_FIXP_SHARED_A_SRC_4 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[ReluTile]\n"
 #define PTO_FIXP_SHARED_A_SRC_5 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[RowIn], mask=1111\n" \
-  "B.IOT %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[RowIn]\n" \
+  "B.IOT %[ReluTile]\n"
 #define PTO_FIXP_SHARED_A_SRC_6 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[QuantTile], mask=1111\n" \
-  "B.IOT %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[QuantTile]\n" \
+  "B.IOT %[ReluTile]\n"
 #define PTO_FIXP_SHARED_A_SRC_7 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[RowIn], mask=1111\n" \
-  "B.IOT %[QuantTile], %[ReluTile], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOT %[B], %[RowIn]\n" \
+  "B.IOT %[QuantTile], %[ReluTile]\n"
 
 #define PTO_FIXP_SHARED_AB_SRC_0 \
-  "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n"
+  "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n"
 #define PTO_FIXP_SHARED_AB_SRC_1 \
-  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn], mask=1111\n"
+  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn]\n"
 #define PTO_FIXP_SHARED_AB_SRC_2 \
-  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[QuantTile], mask=1111\n"
+  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[QuantTile]\n"
 #define PTO_FIXP_SHARED_AB_SRC_3 \
-  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn], %[QuantTile], mask=1111\n"
+  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn], %[QuantTile]\n"
 #define PTO_FIXP_SHARED_AB_SRC_4 \
-  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[ReluTile], mask=1111\n"
+  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[ReluTile]\n"
 #define PTO_FIXP_SHARED_AB_SRC_5 \
-  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn], %[ReluTile], mask=1111\n"
+  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn], %[ReluTile]\n"
 #define PTO_FIXP_SHARED_AB_SRC_6 \
-  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[QuantTile], %[ReluTile], mask=1111\n"
+  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[QuantTile], %[ReluTile]\n"
 #define PTO_FIXP_SHARED_AB_SRC_7 \
-  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn], %[QuantTile], mask=1111\n" \
-  "B.IOT %[ReluTile], mask=1111\n"
+  PTO_FIXP_SHARED_AB_SRC_0 "B.IOT %[RowIn], %[QuantTile]\n" \
+  "B.IOT %[ReluTile]\n"
 
 #define PTO_FIXP_IOR_0 ""
 #define PTO_FIXP_IOR_1 "B.IOR [%[QuantGpr]],[]\n"
@@ -8800,19 +8728,19 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_IOR_3 "B.IOR [%[QuantGpr],%[LReluGpr]],[]\n"
 
 #define PTO_FIXP_OUT_0 \
-  "B.IOT mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+  "B.IOT last, ->%[Dst]<%Z[DstSize]>\n"
 // Multi-output bundles publish each non-final destination with its canonical
 // angle SizeCode; only the final destination carries `last`.
 #define PTO_FIXP_OUT_1 \
-  "B.IOT mask=1111, ->%[Dst]<%Z[DstSize]>\n" \
-  "B.IOT mask=1111, last, ->%[RowOut]<%Z[RowSize]>\n"
+  "B.IOT ->%[Dst]<%Z[DstSize]>\n" \
+  "B.IOT last, ->%[RowOut]<%Z[RowSize]>\n"
 #define PTO_FIXP_OUT_2 \
-  "B.IOT mask=1111, ->%[Dst]<%Z[DstSize]>\n" \
-  "B.IOT mask=1111, last, ->%[GroupOut]<%Z[GroupSize]>\n"
+  "B.IOT ->%[Dst]<%Z[DstSize]>\n" \
+  "B.IOT last, ->%[GroupOut]<%Z[GroupSize]>\n"
 #define PTO_FIXP_OUT_3 \
-  "B.IOT mask=1111, ->%[Dst]<%Z[DstSize]>\n" \
-  "B.IOT mask=1111, ->%[RowOut]<%Z[RowSize]>\n" \
-  "B.IOT mask=1111, last, ->%[GroupOut]<%Z[GroupSize]>\n"
+  "B.IOT ->%[Dst]<%Z[DstSize]>\n" \
+  "B.IOT ->%[RowOut]<%Z[RowSize]>\n" \
+  "B.IOT last, ->%[GroupOut]<%Z[GroupSize]>\n"
 
 // Every destination uses an early-clobber "=&Tr" constraint. This gives the
 // read-old/write-new contract required by handoff Sec 6.2/5:
@@ -8947,11 +8875,11 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 // no trailing Local source, so it keeps the sourceless dest).
 #define PTO_FIXP_ACC_FOLD_LOCAL(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR) \
-      "B.IOT %[C], %[A], mask=1111\n" \
+      "B.IOT %[C], %[A]\n" \
       ".if %c[CScaleEn]\n" \
-      "B.IOT %[B], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[B], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n" \
-      "B.IOT %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[B], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".endif\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [C] "Tr"(c.data()), [A] "Tr"(a.data()), [B] "Tr"(b.data()), [CScaleOperand] "Tr"(cscale.data()), \
@@ -8959,11 +8887,11 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
       : "memory")
 #define PTO_FIXP_ACC_FOLD_SHARED_B(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR) \
-      "B.IOS %S[SharedB], mask=1111\n" \
+      "B.IOS %S[SharedB]\n" \
       ".if %c[CScaleEn]\n" \
-      "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[C], %[A]\n" "B.IOT %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n" \
-      "B.IOT %[C], %[A], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[C], %[A], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".endif\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [C] "Tr"(c.data()), [A] "Tr"(a.data()), [SharedB] "Sr"(b.handle()), [CScaleOperand] "Tr"(cscale.data()), \
@@ -8971,11 +8899,11 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
       : "memory")
 #define PTO_FIXP_ACC_FOLD_SHARED_A(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR) \
-      "B.IOS %S[SharedA], mask=1111\n" \
+      "B.IOS %S[SharedA]\n" \
       ".if %c[CScaleEn]\n" \
-      "B.IOT %[C], %[B], mask=1111\n" "B.IOT %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[C], %[B]\n" "B.IOT %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n" \
-      "B.IOT %[C], %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[C], %[B], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".endif\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [C] "Tr"(c.data()), [SharedA] "Sr"(a.handle()), [B] "Tr"(b.data()), [CScaleOperand] "Tr"(cscale.data()), \
@@ -8983,11 +8911,11 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
       : "memory")
 #define PTO_FIXP_ACC_FOLD_SHARED_AB(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.ACC", PTO_FIXP_ATTR) \
-      "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" \
+      "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" \
       ".if %c[CScaleEn]\n" \
-      "B.IOT %[C], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[C], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n" \
-      "B.IOT %[C], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[C], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".endif\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [C] "Tr"(c.data()), [SharedA] "Sr"(a.handle()), [SharedB] "Sr"(b.handle()), [CScaleOperand] "Tr"(cscale.data()), \
@@ -8996,28 +8924,28 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 
 #define PTO_FIXP_BIAS_FOLD_LOCAL(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.BIAS", PTO_FIXP_ATTR) \
-      "B.IOT %[A], %[B], mask=1111\n" "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[A], %[B]\n" "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [A] "Tr"(a.data()), [B] "Tr"(b.data()), [Bias] "Tr"(bias.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, A, B, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
       : "memory")
 #define PTO_FIXP_BIAS_FOLD_SHARED_B(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.BIAS", PTO_FIXP_ATTR) \
-      "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOS %S[SharedB]\n" "B.IOT %[A], %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [A] "Tr"(a.data()), [SharedB] "Sr"(b.handle()), [Bias] "Tr"(bias.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, A, B, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
       : "memory")
 #define PTO_FIXP_BIAS_FOLD_SHARED_A(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.BIAS", PTO_FIXP_ATTR) \
-      "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOS %S[SharedA]\n" "B.IOT %[B], %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [SharedA] "Sr"(a.handle()), [B] "Tr"(b.data()), [Bias] "Tr"(bias.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, A, B, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
       : "memory")
 #define PTO_FIXP_BIAS_FOLD_SHARED_AB(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMUL.BIAS", PTO_FIXP_ATTR) \
-      "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [SharedA] "Sr"(a.handle()), [SharedB] "Sr"(b.handle()), [Bias] "Tr"(bias.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, A, B, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -9067,8 +8995,8 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_FOLD_LOCAL(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX", PTO_FIXP_ATTR)                          \
-      "B.IOT %[A], %[ScaleA], mask=1111\n"                                   \
-      "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"      \
+      "B.IOT %[A], %[ScaleA]\n"                                   \
+      "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n"      \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
       : [A] "Tr"(a.data()), [ScaleA] "Tr"(ascale.data()), [B] "Tr"(b.data()), [ScaleB] "Tr"(bscale.data()), PTO_MX_SCALE_INPUTS,\
@@ -9078,9 +9006,9 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_FOLD_SHARED_B(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX", PTO_FIXP_ATTR)                          \
-      "B.IOS %S[SharedB], mask=1111\n"                                       \
-      "B.IOS %S[ScaleB], mask=1111\n"                                        \
-      "B.IOT %[A], %[ScaleA], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"      \
+      "B.IOS %S[SharedB]\n"                                       \
+      "B.IOS %S[ScaleB]\n"                                        \
+      "B.IOT %[A], %[ScaleA], last, ->%[Dst]<%Z[DstSize]>\n"      \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
       : [A] "Tr"(a.data()), [ScaleA] "Tr"(ascale.data()), [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(bscale.handle()), PTO_MX_SCALE_INPUTS,\
@@ -9090,9 +9018,9 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_FOLD_SHARED_A(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX", PTO_FIXP_ATTR)                          \
-      "B.IOS %S[SharedA], mask=1111\n"                                       \
-      "B.IOS %S[ScaleA], mask=1111\n"                                        \
-      "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"      \
+      "B.IOS %S[SharedA]\n"                                       \
+      "B.IOS %S[ScaleA]\n"                                        \
+      "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n"      \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
       : [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(ascale.handle()), [B] "Tr"(b.data()), [ScaleB] "Tr"(bscale.data()), PTO_MX_SCALE_INPUTS,\
@@ -9159,12 +9087,12 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_ACC_FOLD_LOCAL(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.ACC", PTO_FIXP_ATTR)                          \
-      "B.IOT %[C], %[A], mask=1111\n"                                        \
-      "B.IOT %[ScaleA], %[B], mask=1111\n"                                   \
+      "B.IOT %[C], %[A]\n"                                        \
+      "B.IOT %[ScaleA], %[B]\n"                                   \
       ".if %c[CScaleEn]\n"                                                   \
-      "B.IOT %[ScaleB], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[ScaleB], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n"                                                             \
-      "B.IOT %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"           \
+      "B.IOT %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n"           \
       ".endif\n"                                                            \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
@@ -9175,13 +9103,13 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_ACC_FOLD_SHARED_B(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.ACC", PTO_FIXP_ATTR)                          \
-      "B.IOS %S[SharedB], mask=1111\n"                                       \
-      "B.IOS %S[ScaleB], mask=1111\n"                                        \
-      "B.IOT %[C], %[A], mask=1111\n"                                        \
+      "B.IOS %S[SharedB]\n"                                       \
+      "B.IOS %S[ScaleB]\n"                                        \
+      "B.IOT %[C], %[A]\n"                                        \
       ".if %c[CScaleEn]\n"                                                   \
-      "B.IOT %[ScaleA], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[ScaleA], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n"                                                             \
-      "B.IOT %[ScaleA], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"           \
+      "B.IOT %[ScaleA], last, ->%[Dst]<%Z[DstSize]>\n"           \
       ".endif\n"                                                            \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
@@ -9192,13 +9120,13 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_ACC_FOLD_SHARED_A(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.ACC", PTO_FIXP_ATTR)                          \
-      "B.IOS %S[SharedA], mask=1111\n"                                       \
-      "B.IOS %S[ScaleA], mask=1111\n"                                        \
-      "B.IOT %[C], %[B], mask=1111\n"                                        \
+      "B.IOS %S[SharedA]\n"                                       \
+      "B.IOS %S[ScaleA]\n"                                        \
+      "B.IOT %[C], %[B]\n"                                        \
       ".if %c[CScaleEn]\n"                                                   \
-      "B.IOT %[ScaleB], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[ScaleB], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n"                                                             \
-      "B.IOT %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"           \
+      "B.IOT %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n"           \
       ".endif\n"                                                            \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
@@ -9209,14 +9137,14 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_ACC_FOLD_SHARED_AB(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.ACC", PTO_FIXP_ATTR)                          \
-      "B.IOS %S[SharedA], mask=1111\n"                                       \
-      "B.IOS %S[ScaleA], mask=1111\n"                                        \
-      "B.IOS %S[SharedB], mask=1111\n"                                       \
-      "B.IOS %S[ScaleB], mask=1111\n"                                        \
+      "B.IOS %S[SharedA]\n"                                       \
+      "B.IOS %S[ScaleA]\n"                                        \
+      "B.IOS %S[SharedB]\n"                                       \
+      "B.IOS %S[ScaleB]\n"                                        \
       ".if %c[CScaleEn]\n"                                                   \
-      "B.IOT %[C], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
+      "B.IOT %[C], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
       ".else\n"                                                             \
-      "B.IOT %[C], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"               \
+      "B.IOT %[C], last, ->%[Dst]<%Z[DstSize]>\n"               \
       ".endif\n"                                                            \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
@@ -9273,9 +9201,9 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_BIAS_FOLD_LOCAL(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.BIAS", PTO_FIXP_ATTR)                     \
-      "B.IOT %[A], %[ScaleA], mask=1111\n"                                   \
-      "B.IOT %[B], %[ScaleB], mask=1111\n"                                   \
-      "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"             \
+      "B.IOT %[A], %[ScaleA]\n"                                   \
+      "B.IOT %[B], %[ScaleB]\n"                                   \
+      "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n"             \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
       : [A] "Tr"(a.data()), [ScaleA] "Tr"(ascale.data()), [B] "Tr"(b.data()), [ScaleB] "Tr"(bscale.data()), PTO_MX_SCALE_INPUTS, [Bias] "Tr"(bias.data()),\
@@ -9285,10 +9213,10 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_BIAS_FOLD_SHARED_B(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.BIAS", PTO_FIXP_ATTR)                     \
-      "B.IOS %S[SharedB], mask=1111\n"                                       \
-      "B.IOS %S[ScaleB], mask=1111\n"                                        \
-      "B.IOT %[A], %[ScaleA], mask=1111\n"                                   \
-      "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"             \
+      "B.IOS %S[SharedB]\n"                                       \
+      "B.IOS %S[ScaleB]\n"                                        \
+      "B.IOT %[A], %[ScaleA]\n"                                   \
+      "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n"             \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
       : [A] "Tr"(a.data()), [ScaleA] "Tr"(ascale.data()), [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(bscale.handle()), PTO_MX_SCALE_INPUTS, [Bias] "Tr"(bias.data()),\
@@ -9298,10 +9226,10 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_BIAS_FOLD_SHARED_A(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.BIAS", PTO_FIXP_ATTR)                     \
-      "B.IOS %S[SharedA], mask=1111\n"                                       \
-      "B.IOS %S[ScaleA], mask=1111\n"                                        \
-      "B.IOT %[B], %[ScaleB], mask=1111\n"                                   \
-      "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"             \
+      "B.IOS %S[SharedA]\n"                                       \
+      "B.IOS %S[ScaleA]\n"                                        \
+      "B.IOT %[B], %[ScaleB]\n"                                   \
+      "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n"             \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
       : [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(ascale.handle()), [B] "Tr"(b.data()), [ScaleB] "Tr"(bscale.data()), PTO_MX_SCALE_INPUTS, [Bias] "Tr"(bias.data()),\
@@ -9311,11 +9239,11 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_FIXP_MX_BIAS_FOLD_SHARED_AB(IOR) \
   asm volatile(                                                              \
       PTO_MATMUL_HEADER("TMATMULMX.BIAS", PTO_FIXP_ATTR)                     \
-      "B.IOS %S[SharedA], mask=1111\n"                                       \
-      "B.IOS %S[ScaleA], mask=1111\n"                                        \
-      "B.IOS %S[SharedB], mask=1111\n"                                       \
-      "B.IOS %S[ScaleB], mask=1111\n"                                        \
-      "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"             \
+      "B.IOS %S[SharedA]\n"                                       \
+      "B.IOS %S[ScaleA]\n"                                        \
+      "B.IOS %S[SharedB]\n"                                       \
+      "B.IOS %S[ScaleB]\n"                                        \
+      "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n"             \
       PTO_FIXP_IOR_##IOR                                                     \
       : PTO_FIXP_OUT_DECL_0                                                  \
       : [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(ascale.handle()), [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(bscale.handle()), PTO_MX_SCALE_INPUTS, [Bias] "Tr"(bias.data()),\
@@ -9325,30 +9253,30 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 // Optional MX scale paths must omit absent operands from the LLVM IR inline-
 // asm constraint list.  These fragments describe exactly the architectural
 // source stream for ScaleMask 0/1/2; ScaleMask 3 uses the established emitters.
-#define PTO_MX_L_SRC_0 "B.IOT %[A], %[B], mask=1111\n"
-#define PTO_MX_L_SRC_1 "B.IOT %[A], %[ScaleA], mask=1111\n" "B.IOT %[B], mask=1111\n"
-#define PTO_MX_L_SRC_2 "B.IOT %[A], mask=1111\n" "B.IOT %[B], %[ScaleB], mask=1111\n"
+#define PTO_MX_L_SRC_0 "B.IOT %[A], %[B]\n"
+#define PTO_MX_L_SRC_1 "B.IOT %[A], %[ScaleA]\n" "B.IOT %[B]\n"
+#define PTO_MX_L_SRC_2 "B.IOT %[A]\n" "B.IOT %[B], %[ScaleB]\n"
 #define PTO_MX_L_INPUTS_0 [A] "Tr"(a.data()), [B] "Tr"(b.data())
 #define PTO_MX_L_INPUTS_1 [A] "Tr"(a.data()), [ScaleA] "Tr"(ascale.data()), [B] "Tr"(b.data())
 #define PTO_MX_L_INPUTS_2 [A] "Tr"(a.data()), [B] "Tr"(b.data()), [ScaleB] "Tr"(bscale.data())
 
-#define PTO_MX_SB_SRC_0 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], mask=1111\n"
-#define PTO_MX_SB_SRC_1 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[ScaleA], mask=1111\n"
-#define PTO_MX_SB_SRC_2 "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n" "B.IOT %[A], mask=1111\n"
+#define PTO_MX_SB_SRC_0 "B.IOS %S[SharedB]\n" "B.IOT %[A]\n"
+#define PTO_MX_SB_SRC_1 "B.IOS %S[SharedB]\n" "B.IOT %[A], %[ScaleA]\n"
+#define PTO_MX_SB_SRC_2 "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n" "B.IOT %[A]\n"
 #define PTO_MX_SB_INPUTS_0 [A] "Tr"(a.data()), [SharedB] "Sr"(b.handle())
 #define PTO_MX_SB_INPUTS_1 [A] "Tr"(a.data()), [ScaleA] "Tr"(ascale.data()), [SharedB] "Sr"(b.handle())
 #define PTO_MX_SB_INPUTS_2 [A] "Tr"(a.data()), [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(bscale.handle())
 
-#define PTO_MX_SA_SRC_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], mask=1111\n"
-#define PTO_MX_SA_SRC_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOT %[B], mask=1111\n"
-#define PTO_MX_SA_SRC_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[ScaleB], mask=1111\n"
+#define PTO_MX_SA_SRC_0 "B.IOS %S[SharedA]\n" "B.IOT %[B]\n"
+#define PTO_MX_SA_SRC_1 "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOT %[B]\n"
+#define PTO_MX_SA_SRC_2 "B.IOS %S[SharedA]\n" "B.IOT %[B], %[ScaleB]\n"
 #define PTO_MX_SA_INPUTS_0 [SharedA] "Sr"(a.handle()), [B] "Tr"(b.data())
 #define PTO_MX_SA_INPUTS_1 [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(ascale.handle()), [B] "Tr"(b.data())
 #define PTO_MX_SA_INPUTS_2 [SharedA] "Sr"(a.handle()), [B] "Tr"(b.data()), [ScaleB] "Tr"(bscale.data())
 
-#define PTO_MX_SAB_SRC_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_SAB_SRC_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_SAB_SRC_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n"
+#define PTO_MX_SAB_SRC_0 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n"
+#define PTO_MX_SAB_SRC_1 "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOS %S[SharedB]\n"
+#define PTO_MX_SAB_SRC_2 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n"
 #define PTO_MX_SAB_INPUTS_0 [SharedA] "Sr"(a.handle()), [SharedB] "Sr"(b.handle())
 #define PTO_MX_SAB_INPUTS_1 [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(ascale.handle()), [SharedB] "Sr"(b.handle())
 #define PTO_MX_SAB_INPUTS_2 [SharedA] "Sr"(a.handle()), [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(bscale.handle())
@@ -9372,36 +9300,36 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 
 #define PTO_MX_ACC_CSCALE \
   ".if %c[CScaleEn]\n" \
-  "B.IOT %[CScaleOperand], mask=1111\n" \
+  "B.IOT %[CScaleOperand]\n" \
   ".endif\n"
 
 // Optional-scale ACC source streams. Shared operands are emitted first; the
 // remaining Local stream starts with C and is packed continuously through the
 // optional CScale/PostProcess tail.
-#define PTO_MX_ACC_L_PREFIX_0 "B.IOT %[C], %[A], mask=1111\n"
-#define PTO_MX_ACC_L_PREFIX_1 "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[ScaleA], %[B], mask=1111\n"
-#define PTO_MX_ACC_L_PREFIX_2 "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[B], %[ScaleB], mask=1111\n"
+#define PTO_MX_ACC_L_PREFIX_0 "B.IOT %[C], %[A]\n"
+#define PTO_MX_ACC_L_PREFIX_1 "B.IOT %[C], %[A]\n" "B.IOT %[ScaleA], %[B]\n"
+#define PTO_MX_ACC_L_PREFIX_2 "B.IOT %[C], %[A]\n" "B.IOT %[B], %[ScaleB]\n"
 #define PTO_MX_ACC_L_TAIL_0(SRC) PTO_FIXP_ACC_ODD_TAIL_##SRC("%[B]")
 #define PTO_MX_ACC_L_TAIL_1(SRC) PTO_FIXP_ACC_EVEN_TAIL_##SRC
 #define PTO_MX_ACC_L_TAIL_2(SRC) PTO_FIXP_ACC_EVEN_TAIL_##SRC
 
-#define PTO_MX_ACC_SB_PREFIX_0 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n"
-#define PTO_MX_ACC_SB_PREFIX_1 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n"
-#define PTO_MX_ACC_SB_PREFIX_2 "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n" "B.IOT %[C], %[A], mask=1111\n"
+#define PTO_MX_ACC_SB_PREFIX_0 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n"
+#define PTO_MX_ACC_SB_PREFIX_1 "B.IOS %S[SharedB]\n" "B.IOT %[C], %[A]\n"
+#define PTO_MX_ACC_SB_PREFIX_2 "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n" "B.IOT %[C], %[A]\n"
 #define PTO_MX_ACC_SB_TAIL_0(SRC) PTO_FIXP_ACC_EVEN_TAIL_##SRC
 #define PTO_MX_ACC_SB_TAIL_1(SRC) PTO_FIXP_ACC_ODD_TAIL_##SRC("%[ScaleA]")
 #define PTO_MX_ACC_SB_TAIL_2(SRC) PTO_FIXP_ACC_EVEN_TAIL_##SRC
 
-#define PTO_MX_ACC_SA_PREFIX_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n"
-#define PTO_MX_ACC_SA_PREFIX_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n"
-#define PTO_MX_ACC_SA_PREFIX_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[C], %[B], mask=1111\n"
+#define PTO_MX_ACC_SA_PREFIX_0 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n"
+#define PTO_MX_ACC_SA_PREFIX_1 "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOT %[C], %[B]\n"
+#define PTO_MX_ACC_SA_PREFIX_2 "B.IOS %S[SharedA]\n" "B.IOT %[C], %[B]\n"
 #define PTO_MX_ACC_SA_TAIL_0(SRC) PTO_FIXP_ACC_EVEN_TAIL_##SRC
 #define PTO_MX_ACC_SA_TAIL_1(SRC) PTO_FIXP_ACC_EVEN_TAIL_##SRC
 #define PTO_MX_ACC_SA_TAIL_2(SRC) PTO_FIXP_ACC_ODD_TAIL_##SRC("%[ScaleB]")
 
-#define PTO_MX_ACC_SAB_PREFIX_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_ACC_SAB_PREFIX_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_ACC_SAB_PREFIX_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n"
+#define PTO_MX_ACC_SAB_PREFIX_0 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n"
+#define PTO_MX_ACC_SAB_PREFIX_1 "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOS %S[SharedB]\n"
+#define PTO_MX_ACC_SAB_PREFIX_2 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n"
 #define PTO_MX_ACC_SAB_TAIL_0(SRC) PTO_FIXP_ACC_ODD_TAIL_##SRC("%[C]")
 #define PTO_MX_ACC_SAB_TAIL_1(SRC) PTO_FIXP_ACC_ODD_TAIL_##SRC("%[C]")
 #define PTO_MX_ACC_SAB_TAIL_2(SRC) PTO_FIXP_ACC_ODD_TAIL_##SRC("%[C]")
@@ -9429,10 +9357,10 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_MX_OPT_ACC_SB(M,S,O,I) PTO_MX_ACC_OPTIONAL_EMIT(M,S,O,I,SB)
 #define PTO_MX_OPT_ACC_SA(M,S,O,I) PTO_MX_ACC_OPTIONAL_EMIT(M,S,O,I,SA)
 #define PTO_MX_OPT_ACC_SAB(M,S,O,I) PTO_MX_ACC_OPTIONAL_EMIT(M,S,O,I,SAB)
-#define PTO_MX_OPT_BIAS_L(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",L,"","B.IOT %[Bias], mask=1111\n",BIAS,M,S,O,I)
-#define PTO_MX_OPT_BIAS_SB(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",SB,"","B.IOT %[Bias], mask=1111\n",BIAS,M,S,O,I)
-#define PTO_MX_OPT_BIAS_SA(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",SA,"","B.IOT %[Bias], mask=1111\n",BIAS,M,S,O,I)
-#define PTO_MX_OPT_BIAS_SAB(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",SAB,"","B.IOT %[Bias], mask=1111\n",BIAS,M,S,O,I)
+#define PTO_MX_OPT_BIAS_L(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",L,"","B.IOT %[Bias]\n",BIAS,M,S,O,I)
+#define PTO_MX_OPT_BIAS_SB(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",SB,"","B.IOT %[Bias]\n",BIAS,M,S,O,I)
+#define PTO_MX_OPT_BIAS_SA(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",SA,"","B.IOT %[Bias]\n",BIAS,M,S,O,I)
+#define PTO_MX_OPT_BIAS_SAB(M,S,O,I) PTO_MX_OPTIONAL_EMIT("TMATMULMX.BIAS",SAB,"","B.IOT %[Bias]\n",BIAS,M,S,O,I)
 #define PTO_MX_OPT_PLAIN_L_0(S,O,I) PTO_MX_OPT_PLAIN_L(0,S,O,I)
 #define PTO_MX_OPT_PLAIN_L_1(S,O,I) PTO_MX_OPT_PLAIN_L(1,S,O,I)
 #define PTO_MX_OPT_PLAIN_L_2(S,O,I) PTO_MX_OPT_PLAIN_L(2,S,O,I)
@@ -9482,18 +9410,18 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 // destination (+ last) folded onto their final Local B.IOT, removing that
 // extra binder. SAB has no Local source, so its "fold" keeps the sourceless
 // dest (no change) -- kept here only so the dispatch is uniform across storage.
-#define PTO_MXF_L_SRC_0 "B.IOT %[A], %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_L_SRC_1 "B.IOT %[A], %[ScaleA], mask=1111\n" "B.IOT %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_L_SRC_2 "B.IOT %[A], mask=1111\n" "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SB_SRC_0 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SB_SRC_1 "B.IOS %S[SharedB], mask=1111\n" "B.IOT %[A], %[ScaleA], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SB_SRC_2 "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n" "B.IOT %[A], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SA_SRC_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SA_SRC_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOT %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SA_SRC_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SAB_SRC_0 PTO_MX_SAB_SRC_0 "B.IOT mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SAB_SRC_1 PTO_MX_SAB_SRC_1 "B.IOT mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_MXF_SAB_SRC_2 PTO_MX_SAB_SRC_2 "B.IOT mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_L_SRC_0 "B.IOT %[A], %[B], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_L_SRC_1 "B.IOT %[A], %[ScaleA]\n" "B.IOT %[B], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_L_SRC_2 "B.IOT %[A]\n" "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SB_SRC_0 "B.IOS %S[SharedB]\n" "B.IOT %[A], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SB_SRC_1 "B.IOS %S[SharedB]\n" "B.IOT %[A], %[ScaleA], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SB_SRC_2 "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n" "B.IOT %[A], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SA_SRC_0 "B.IOS %S[SharedA]\n" "B.IOT %[B], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SA_SRC_1 "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOT %[B], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SA_SRC_2 "B.IOS %S[SharedA]\n" "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SAB_SRC_0 PTO_MX_SAB_SRC_0 "B.IOT last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SAB_SRC_1 PTO_MX_SAB_SRC_1 "B.IOT last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_MXF_SAB_SRC_2 PTO_MX_SAB_SRC_2 "B.IOT last, ->%[Dst]<%Z[DstSize]>\n"
 
 // Base TMATMULMX, dest folded onto the last Local B.IOT.
 #define PTO_MX_FOLD_PLAIN(STORAGE, MASK, IOR) \
@@ -9512,7 +9440,7 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_MX_FOLD_BIAS(STORAGE, MASK, IOR) \
   asm volatile(PTO_MATMUL_HEADER("TMATMULMX.BIAS", PTO_FIXP_ATTR) \
       PTO_MX_##STORAGE##_SRC_##MASK \
-      "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [Bias] "Tr"(bias.data()), PTO_MX_##STORAGE##_INPUTS_##MASK, \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, \
@@ -9528,47 +9456,47 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 #define PTO_MX_ACCF_IOS_L_0
 #define PTO_MX_ACCF_IOS_L_1
 #define PTO_MX_ACCF_IOS_L_2
-#define PTO_MX_ACCF_IOS_SB_0 "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SB_1 "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SB_2 "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SA_0 "B.IOS %S[SharedA], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SA_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SA_2 "B.IOS %S[SharedA], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SAB_0 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SAB_1 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[ScaleA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n"
-#define PTO_MX_ACCF_IOS_SAB_2 "B.IOS %S[SharedA], mask=1111\n" "B.IOS %S[SharedB], mask=1111\n" "B.IOS %S[ScaleB], mask=1111\n"
+#define PTO_MX_ACCF_IOS_SB_0 "B.IOS %S[SharedB]\n"
+#define PTO_MX_ACCF_IOS_SB_1 "B.IOS %S[SharedB]\n"
+#define PTO_MX_ACCF_IOS_SB_2 "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n"
+#define PTO_MX_ACCF_IOS_SA_0 "B.IOS %S[SharedA]\n"
+#define PTO_MX_ACCF_IOS_SA_1 "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n"
+#define PTO_MX_ACCF_IOS_SA_2 "B.IOS %S[SharedA]\n"
+#define PTO_MX_ACCF_IOS_SAB_0 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n"
+#define PTO_MX_ACCF_IOS_SAB_1 "B.IOS %S[SharedA]\n" "B.IOS %S[ScaleA]\n" "B.IOS %S[SharedB]\n"
+#define PTO_MX_ACCF_IOS_SAB_2 "B.IOS %S[SharedA]\n" "B.IOS %S[SharedB]\n" "B.IOS %S[ScaleB]\n"
 
 #define PTO_MX_ACCF_LOCAL_L_0 \
-  "B.IOT %[C], %[A], mask=1111\n" \
-  ".if %c[CScaleEn]\n" "B.IOT %[B], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  "B.IOT %[C], %[A]\n" \
+  ".if %c[CScaleEn]\n" "B.IOT %[B], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[B], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_L_1 \
-  "B.IOT %[C], %[A], mask=1111\n" \
-  ".if %c[CScaleEn]\n" "B.IOT %[ScaleA], %[B], mask=1111\n" "B.IOT %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[ScaleA], %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  "B.IOT %[C], %[A]\n" \
+  ".if %c[CScaleEn]\n" "B.IOT %[ScaleA], %[B]\n" "B.IOT %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[ScaleA], %[B], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_L_2 \
-  "B.IOT %[C], %[A], mask=1111\n" \
-  ".if %c[CScaleEn]\n" "B.IOT %[B], %[ScaleB], mask=1111\n" "B.IOT %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  "B.IOT %[C], %[A]\n" \
+  ".if %c[CScaleEn]\n" "B.IOT %[B], %[ScaleB]\n" "B.IOT %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_SB_0 \
-  ".if %c[CScaleEn]\n" "B.IOT %[C], %[A], mask=1111\n" "B.IOT %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[C], %[A], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  ".if %c[CScaleEn]\n" "B.IOT %[C], %[A]\n" "B.IOT %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[C], %[A], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_SB_1 \
-  "B.IOT %[C], %[A], mask=1111\n" \
-  ".if %c[CScaleEn]\n" "B.IOT %[ScaleA], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[ScaleA], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  "B.IOT %[C], %[A]\n" \
+  ".if %c[CScaleEn]\n" "B.IOT %[ScaleA], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[ScaleA], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_SB_2 PTO_MX_ACCF_LOCAL_SB_0
 #define PTO_MX_ACCF_LOCAL_SA_0 \
-  ".if %c[CScaleEn]\n" "B.IOT %[C], %[B], mask=1111\n" "B.IOT %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[C], %[B], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  ".if %c[CScaleEn]\n" "B.IOT %[C], %[B]\n" "B.IOT %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[C], %[B], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_SA_1 PTO_MX_ACCF_LOCAL_SA_0
 #define PTO_MX_ACCF_LOCAL_SA_2 \
-  "B.IOT %[C], %[B], mask=1111\n" \
-  ".if %c[CScaleEn]\n" "B.IOT %[ScaleB], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[ScaleB], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  "B.IOT %[C], %[B]\n" \
+  ".if %c[CScaleEn]\n" "B.IOT %[ScaleB], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[ScaleB], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_SAB_0 \
-  ".if %c[CScaleEn]\n" "B.IOT %[C], %[CScaleOperand], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" \
-  ".else\n" "B.IOT %[C], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
+  ".if %c[CScaleEn]\n" "B.IOT %[C], %[CScaleOperand], last, ->%[Dst]<%Z[DstSize]>\n" \
+  ".else\n" "B.IOT %[C], last, ->%[Dst]<%Z[DstSize]>\n" ".endif\n"
 #define PTO_MX_ACCF_LOCAL_SAB_1 PTO_MX_ACCF_LOCAL_SAB_0
 #define PTO_MX_ACCF_LOCAL_SAB_2 PTO_MX_ACCF_LOCAL_SAB_0
 
@@ -9600,9 +9528,9 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
   else if constexpr (ScaleMask == 1) { PTO_MX_DISPATCH_FOLD_I(EMIT, STORAGE, 1); } \
   else { PTO_MX_DISPATCH_FOLD_I(EMIT, STORAGE, 2); }
 
-#define PTO_GV_MX_SRC_0 "B.IOT %[Vec], %[Mtx], mask=1111\n"
-#define PTO_GV_MX_SRC_1 "B.IOT %[Vec], %[ScaleVec], mask=1111\n" "B.IOT %[Mtx], mask=1111\n"
-#define PTO_GV_MX_SRC_2 "B.IOT %[Vec], mask=1111\n" "B.IOT %[Mtx], %[ScaleMtx], mask=1111\n"
+#define PTO_GV_MX_SRC_0 "B.IOT %[Vec], %[Mtx]\n"
+#define PTO_GV_MX_SRC_1 "B.IOT %[Vec], %[ScaleVec]\n" "B.IOT %[Mtx]\n"
+#define PTO_GV_MX_SRC_2 "B.IOT %[Vec]\n" "B.IOT %[Mtx], %[ScaleMtx]\n"
 #define PTO_GV_MX_INPUTS_0 [Vec] "Tr"(vec.data()), [Mtx] "Tr"(mtx.data())
 #define PTO_GV_MX_INPUTS_1 [Vec] "Tr"(vec.data()), [ScaleVec] "Tr"(svec.data()), [Mtx] "Tr"(mtx.data())
 #define PTO_GV_MX_INPUTS_2 [Vec] "Tr"(vec.data()), [Mtx] "Tr"(mtx.data()), [ScaleMtx] "Tr"(smtx.data())
@@ -9610,9 +9538,9 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
 // TGEMVMX ScaleMask 0/1/2 dest-fold (SrcMask==0, OutMask==0). The optional
 // source macros already pack each Local scale with its primary; these fold D
 // onto the final Local B.IOT and drop the sourceless dest binder.
-#define PTO_GVF_MX_SRC_0 "B.IOT %[Vec], %[Mtx], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_GVF_MX_SRC_1 "B.IOT %[Vec], %[ScaleVec], mask=1111\n" "B.IOT %[Mtx], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
-#define PTO_GVF_MX_SRC_2 "B.IOT %[Vec], mask=1111\n" "B.IOT %[Mtx], %[ScaleMtx], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_GVF_MX_SRC_0 "B.IOT %[Vec], %[Mtx], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_GVF_MX_SRC_1 "B.IOT %[Vec], %[ScaleVec]\n" "B.IOT %[Mtx], last, ->%[Dst]<%Z[DstSize]>\n"
+#define PTO_GVF_MX_SRC_2 "B.IOT %[Vec]\n" "B.IOT %[Mtx], %[ScaleMtx], last, ->%[Dst]<%Z[DstSize]>\n"
 
 #define PTO_GV_FOLD_PLAIN(MASK, IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMVMX", PTO_FIXP_ATTR) \
@@ -9623,14 +9551,14 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
       : "memory")
 #define PTO_GV_FOLD_ACC(MASK, IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMVMX.ACC", PTO_FIXP_ATTR) \
-      "B.IOT %[C], mask=1111\n" PTO_GVF_MX_SRC_##MASK PTO_FIXP_IOR_##IOR \
+      "B.IOT %[C]\n" PTO_GVF_MX_SRC_##MASK PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [C] "Tr"(c.data()), PTO_GV_MX_INPUTS_##MASK, \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
       : "memory")
 #define PTO_GV_FOLD_BIAS(MASK, IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMVMX.BIAS", PTO_FIXP_ATTR) \
-      PTO_GV_MX_SRC_##MASK "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      PTO_GV_MX_SRC_##MASK "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [Bias] "Tr"(bias.data()), PTO_GV_MX_INPUTS_##MASK, \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -9659,8 +9587,8 @@ PTO_SHARED_INLINE void matmul_acc(Dst &dst, C &c, A &a, B &b, size_t M,
         [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
       : "memory")
 #define PTO_GV_OPT_PLAIN(M,S,O,I) PTO_GV_MX_OPTIONAL_EMIT("TGEMVMX","","",NONE,M,S,O,I)
-#define PTO_GV_OPT_ACC(M,S,O,I) PTO_GV_MX_OPTIONAL_EMIT("TGEMVMX.ACC","B.IOT %[C], mask=1111\n","",ACC,M,S,O,I)
-#define PTO_GV_OPT_BIAS(M,S,O,I) PTO_GV_MX_OPTIONAL_EMIT("TGEMVMX.BIAS","","B.IOT %[Bias], mask=1111\n",BIAS,M,S,O,I)
+#define PTO_GV_OPT_ACC(M,S,O,I) PTO_GV_MX_OPTIONAL_EMIT("TGEMVMX.ACC","B.IOT %[C]\n","",ACC,M,S,O,I)
+#define PTO_GV_OPT_BIAS(M,S,O,I) PTO_GV_MX_OPTIONAL_EMIT("TGEMVMX.BIAS","","B.IOT %[Bias]\n",BIAS,M,S,O,I)
 #define PTO_GV_OPT_PLAIN_0(S,O,I) PTO_GV_OPT_PLAIN(0,S,O,I)
 #define PTO_GV_OPT_PLAIN_1(S,O,I) PTO_GV_OPT_PLAIN(1,S,O,I)
 #define PTO_GV_OPT_PLAIN_2(S,O,I) PTO_GV_OPT_PLAIN(2,S,O,I)
@@ -10062,7 +9990,7 @@ PTO_SHARED_INLINE void emit_matmul_mx_bias_fixp(
 //   GVA:   C,Vec,Mtx                       GVMXA:  C,Vec,ScaleVec,Mtx,ScaleMtx
 #define PTO_FIXP_GV_GV_FOLD(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMV", PTO_FIXP_ATTR) \
-      "B.IOT %[Vec], %[Mtx], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[Vec], %[Mtx], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [Mtx] "Tr"(mtx.data()), [Vec] "Tr"(vec.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -10070,8 +9998,8 @@ PTO_SHARED_INLINE void emit_matmul_mx_bias_fixp(
 
 #define PTO_FIXP_GV_GVB_FOLD(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMV.BIAS", PTO_FIXP_ATTR) \
-      "B.IOT %[Vec], %[Mtx], mask=1111\n" \
-      "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[Vec], %[Mtx]\n" \
+      "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [Mtx] "Tr"(mtx.data()), [Vec] "Tr"(vec.data()), [Bias] "Tr"(bias.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -10079,8 +10007,8 @@ PTO_SHARED_INLINE void emit_matmul_mx_bias_fixp(
 
 #define PTO_FIXP_GV_GVA_FOLD(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMV.ACC", PTO_FIXP_ATTR) \
-      "B.IOT %[C], mask=1111\n" \
-      "B.IOT %[Vec], %[Mtx], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[C]\n" \
+      "B.IOT %[Vec], %[Mtx], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [C] "Tr"(c.data()), [Mtx] "Tr"(mtx.data()), [Vec] "Tr"(vec.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -10088,8 +10016,8 @@ PTO_SHARED_INLINE void emit_matmul_mx_bias_fixp(
 
 #define PTO_FIXP_GV_GVMX_FOLD(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMVMX", PTO_FIXP_ATTR) \
-      "B.IOT %[Vec], %[ScaleVec], mask=1111\n" \
-      "B.IOT %[Mtx], %[ScaleMtx], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[Vec], %[ScaleVec]\n" \
+      "B.IOT %[Mtx], %[ScaleMtx], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [Mtx] "Tr"(mtx.data()), [ScaleMtx] "Tr"(smtx.data()), [Vec] "Tr"(vec.data()), [ScaleVec] "Tr"(svec.data()), PTO_MX_SCALE_INPUTS, \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -10097,9 +10025,9 @@ PTO_SHARED_INLINE void emit_matmul_mx_bias_fixp(
 
 #define PTO_FIXP_GV_GVMXB_FOLD(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMVMX.BIAS", PTO_FIXP_ATTR) \
-      "B.IOT %[Vec], %[ScaleVec], mask=1111\n" \
-      "B.IOT %[Mtx], %[ScaleMtx], mask=1111\n" \
-      "B.IOT %[Bias], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[Vec], %[ScaleVec]\n" \
+      "B.IOT %[Mtx], %[ScaleMtx]\n" \
+      "B.IOT %[Bias], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [Mtx] "Tr"(mtx.data()), [ScaleMtx] "Tr"(smtx.data()), [Vec] "Tr"(vec.data()), [ScaleVec] "Tr"(svec.data()), PTO_MX_SCALE_INPUTS, [Bias] "Tr"(bias.data()), \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -10107,9 +10035,9 @@ PTO_SHARED_INLINE void emit_matmul_mx_bias_fixp(
 
 #define PTO_FIXP_GV_GVMXA_FOLD(IOR) \
   asm volatile(PTO_MATMUL_HEADER("TGEMVMX.ACC", PTO_FIXP_ATTR) \
-      "B.IOT %[C], %[Vec], mask=1111\n" \
-      "B.IOT %[ScaleVec], %[Mtx], mask=1111\n" \
-      "B.IOT %[ScaleMtx], mask=1111, last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
+      "B.IOT %[C], %[Vec]\n" \
+      "B.IOT %[ScaleVec], %[Mtx]\n" \
+      "B.IOT %[ScaleMtx], last, ->%[Dst]<%Z[DstSize]>\n" PTO_FIXP_IOR_##IOR \
       : PTO_FIXP_OUT_DECL_0 \
       : [C] "Tr"(c.data()), [Mtx] "Tr"(mtx.data()), [ScaleMtx] "Tr"(smtx.data()), [Vec] "Tr"(vec.data()), [ScaleVec] "Tr"(svec.data()), PTO_MX_SCALE_INPUTS, \
         [QuantGpr] "r"(quant_gpr), [LReluGpr] "r"(lrelu_gpr), PTO_FIXP_ATTR_INPUTS, PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx, M, N, K), [DstSize] "i"(tile_type_traits<typename Dst::TileDType>::TilesizeCode), [RowSize] "i"(tile_type_traits<typename RowOut::TileDType>::TilesizeCode), [GroupSize] "i"(tile_type_traits<typename GroupOut::TileDType>::TilesizeCode) \
@@ -10333,8 +10261,8 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   if constexpr (!is_shared_tile_v<A> && !is_shared_tile_v<B>) {                \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOT %[A], %[ScaleA], mask=1111\n"                                  \
-        "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"     \
+        "B.IOT %[A], %[ScaleA]\n"                                  \
+        "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[TileSize]>\n"     \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [A] "Tr"(a.data()), [ScaleA] "Tr"(scale_a.data()),                 \
           [B] "Tr"(b.data()), [ScaleB] "Tr"(scale_b.data()),                 \
@@ -10344,9 +10272,9 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   } else if constexpr (is_shared_tile_v<A> && !is_shared_tile_v<B>) {          \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOS %S[SharedA], mask=1111\n"                                              \
-        "B.IOS %S[ScaleA], mask=1111\n"                                        \
-        "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"     \
+        "B.IOS %S[SharedA]\n"                                              \
+        "B.IOS %S[ScaleA]\n"                                        \
+        "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[TileSize]>\n"     \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(scale_a.handle()),       \
           [B] "Tr"(b.data()), [ScaleB] "Tr"(scale_b.data()),                 \
@@ -10356,9 +10284,9 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   } else if constexpr (!is_shared_tile_v<A> && is_shared_tile_v<B>) {          \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOS %S[SharedB], mask=1111\n"                                              \
-        ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB], mask=1111\n" ".endif\n"                             \
-        "B.IOT %[A], %[ScaleA], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"     \
+        "B.IOS %S[SharedB]\n"                                              \
+        ".if %c[HasScaleB]\n" "B.IOS %S[ScaleB]\n" ".endif\n"                             \
+        "B.IOT %[A], %[ScaleA], last, ->%[Dst]<%Z[TileSize]>\n"     \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [A] "Tr"(a.data()), [ScaleA] "Tr"(scale_a.data()),                 \
           [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(scale_b.handle()),       \
@@ -10368,11 +10296,11 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   } else {                                                                      \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOS %S[SharedA], mask=1111\n"                                              \
-        "B.IOS %S[ScaleA], mask=1111\n"                                        \
-        "B.IOS %S[SharedB], mask=1111\n"                                              \
-        "B.IOS %S[ScaleB], mask=1111\n"                                        \
-        "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                      \
+        "B.IOS %S[SharedA]\n"                                              \
+        "B.IOS %S[ScaleA]\n"                                        \
+        "B.IOS %S[SharedB]\n"                                              \
+        "B.IOS %S[ScaleB]\n"                                        \
+        "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"                      \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(scale_a.handle()),       \
           [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(scale_b.handle()),       \
@@ -10392,7 +10320,7 @@ PTO_SHARED_INLINE void matmul_mx_no_scale_local(
   validate_matrix_scale_contract<Attr, false, false, A, A, B, B>();
   asm volatile(
       PTO_MATMUL_HEADER("TMATMULMX", PTO_FIXP_ATTR)
-      "B.IOT %[A], %[B], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT %[A], %[B], last, ->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=&Tr"(dst.data())
       : [A] "Tr"(a.data()), [B] "Tr"(b.data()), PTO_FIXP_ATTR_INPUTS,
         PTO_MATMUL_COMMON_INPUTS(Dst, A, B, M, N, K)
@@ -10408,8 +10336,8 @@ PTO_SHARED_INLINE void matmul_mx_scale_a_local(
   validate_matrix_scale_contract<Attr, true, false, ScaleA, A, B, B>();
   asm volatile(
       PTO_MATMUL_HEADER("TMATMULMX", PTO_FIXP_ATTR)
-      "B.IOT %[A], %[ScaleA], mask=1111\n"
-      "B.IOT %[B], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT %[A], %[ScaleA]\n"
+      "B.IOT %[B], last, ->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=&Tr"(dst.data())
       : [A] "Tr"(a.data()), [ScaleA] "Tr"(scale_a.data()),
         [B] "Tr"(b.data()), PTO_FIXP_ATTR_INPUTS,
@@ -10426,8 +10354,8 @@ PTO_SHARED_INLINE void matmul_mx_scale_b_local(
   validate_matrix_scale_contract<Attr, false, true, A, A, ScaleB, B>();
   asm volatile(
       PTO_MATMUL_HEADER("TMATMULMX", PTO_FIXP_ATTR)
-      "B.IOT %[A], mask=1111\n"
-      "B.IOT %[B], %[ScaleB], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT %[A]\n"
+      "B.IOT %[B], %[ScaleB], last, ->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=&Tr"(dst.data())
       : [A] "Tr"(a.data()), [B] "Tr"(b.data()),
         [ScaleB] "Tr"(scale_b.data()), PTO_FIXP_ATTR_INPUTS,
@@ -10450,9 +10378,9 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   if constexpr (!is_shared_tile_v<A> && !is_shared_tile_v<B>) {                \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOT %[A], %[ScaleA], mask=1111\n"                                \
-        "B.IOT %[B], %[ScaleB], mask=1111\n"                                \
-        "B.IOT %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                                                   \
+        "B.IOT %[A], %[ScaleA]\n"                                \
+        "B.IOT %[B], %[ScaleB]\n"                                \
+        "B.IOT %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"                                                   \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [A] "Tr"(a.data()), [ScaleA] "Tr"(scale_a.data()),                 \
           [B] "Tr"(b.data()), [ScaleB] "Tr"(scale_b.data()),                 \
@@ -10463,10 +10391,10 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   } else if constexpr (is_shared_tile_v<A> && !is_shared_tile_v<B>) {          \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOS %S[SharedA], mask=1111\n"                                              \
-        "B.IOS %S[ScaleA], mask=1111\n"                                        \
-        "B.IOT %[B], %[ScaleB], mask=1111\n"                                   \
-        "B.IOT %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"             \
+        "B.IOS %S[SharedA]\n"                                              \
+        "B.IOS %S[ScaleA]\n"                                        \
+        "B.IOT %[B], %[ScaleB]\n"                                   \
+        "B.IOT %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"             \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(scale_a.handle()),       \
           [B] "Tr"(b.data()), [ScaleB] "Tr"(scale_b.data()),                 \
@@ -10477,10 +10405,10 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   } else if constexpr (!is_shared_tile_v<A> && is_shared_tile_v<B>) {          \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOS %S[SharedB], mask=1111\n"                                              \
-        "B.IOS %S[ScaleB], mask=1111\n"                                        \
-        "B.IOT %[A], %[ScaleA], mask=1111\n"                                  \
-        "B.IOT %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                                          \
+        "B.IOS %S[SharedB]\n"                                              \
+        "B.IOS %S[ScaleB]\n"                                        \
+        "B.IOT %[A], %[ScaleA]\n"                                  \
+        "B.IOT %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"                                          \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [A] "Tr"(a.data()), [ScaleA] "Tr"(scale_a.data()),                 \
           [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(scale_b.handle()),       \
@@ -10491,11 +10419,11 @@ PTO_SHARED_INLINE void Name(Dst &dst, A &a, ScaleA &scale_a, B &b,             \
   } else {                                                                      \
     asm volatile(                                                               \
         PTO_MATMUL_HEADER(Opcode, PTO_FIXP_ATTR)                               \
-        "B.IOS %S[SharedA], mask=1111\n"                                              \
-        "B.IOS %S[ScaleA], mask=1111\n"                                        \
-        "B.IOS %S[SharedB], mask=1111\n"                                              \
-        "B.IOS %S[ScaleB], mask=1111\n"                                        \
-        "B.IOT %[Extra], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"                                                   \
+        "B.IOS %S[SharedA]\n"                                              \
+        "B.IOS %S[ScaleA]\n"                                        \
+        "B.IOS %S[SharedB]\n"                                              \
+        "B.IOS %S[ScaleB]\n"                                        \
+        "B.IOT %[Extra], last, ->%[Dst]<%Z[TileSize]>\n"                                                   \
         : [Dst] "=&Tr"(dst.data())                                            \
         : [SharedA] "Sr"(a.handle()), [ScaleA] "Sr"(scale_a.handle()),         \
           [SharedB] "Sr"(b.handle()), [ScaleB] "Sr"(scale_b.handle()),       \
@@ -10539,6 +10467,12 @@ template <is_tile_data_v Dst, unsigned SlotA, typename A, unsigned SlotB,
   requires(is_shared_tile_slot_v<A> && is_shared_tile_slot_v<B>)
 PTO_SHARED_INLINE void TMATMUL_SLOT(Dst &dst) {
   pto_matmul_detail::matmul_slot_impl<Dst, SlotA, A, SlotB, B, Attr>(dst);
+}
+
+template <typename A, typename B, FixpAttr Attr, is_tile_data_v Dst, is_tile_data_v Acc>
+  requires(is_shared_tile_slot_v<A> && is_shared_tile_slot_v<B>)
+PTO_SHARED_INLINE void TMATMUL_ACC_SLOT(Dst &dst, Acc &acc) {
+  pto_matmul_detail::matmul_slot_impl<Dst, A::Slot, A, B::Slot, B, Attr>(dst, &acc);
 }
 
 namespace pto_matmul_groupm_detail {
@@ -12912,7 +12846,7 @@ PTO_SHARED_INLINE void emit_binary_assemble_init(D &dst, A &src0, B &src1) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[Src0], %[Src1], mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT %[Src0], %[Src1], last, ->%[Dst]<%Z[TileSize]>\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       : [Dst] "=Tr"(dst.data())
       : [Type] "i"(type_traits<typename A::DType>::TypeCode),
@@ -12964,7 +12898,7 @@ PTO_SHARED_INLINE void emit_binary_user(
       "B.DIM %[ucol], 0, ->lb0\n"
       "B.DIM %[urow], 0, ->lb1\n"
       "B.DIM %[pcol], 0, ->lb2\n"
-      "B.IOT %[Src0].reuse, %[Src1].reuse, mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT %[Src0].reuse, %[Src1].reuse, last, ->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=Tr"(dst.data())
       : [ucol] "r"(Col), [urow] "r"(Row), [pcol] "r"(PhysicalCol),
         [Type] "i"(type_traits<typename Tile::DType>::TypeCode),
@@ -12993,7 +12927,7 @@ PTO_SHARED_INLINE void emit_fill_user(
       "B.DIM %[vcol], 0, ->lb0\n"
       "B.DIM %[vrow], 0, ->lb1\n"
       "B.DIM %[pcol], 0, ->lb2\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       : [Dst] "=Tr"(dst.data())
       : [vcol] "r"(Col), [vrow] "r"(Row), [pcol] "r"(PhysicalCol),
@@ -13036,7 +12970,7 @@ void TADD(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13054,7 +12988,7 @@ void TADD(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13072,7 +13006,7 @@ void TADD(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13090,7 +13024,7 @@ void TADD(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13164,7 +13098,7 @@ void TSUB(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13182,7 +13116,7 @@ void TSUB(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13200,7 +13134,7 @@ void TSUB(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13218,7 +13152,7 @@ void TSUB(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13265,7 +13199,7 @@ void TMUL(Dst &dst, Src0 &src0, Src1 &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13284,7 +13218,7 @@ void TMUL(Dst &dst, Src0 &src0, Src1 &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[valid_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13303,7 +13237,7 @@ void TMUL(Dst &dst, Src0 &src0, Src1 &src1,
     "B.DIM %[valid_col], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13323,7 +13257,7 @@ void TMUL(Dst &dst, Src0 &src0, Src1 &src1,
     "B.DIM %[valid_col], 0, ->lb0\n"
     "B.DIM %[valid_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13354,7 +13288,7 @@ void TDIV(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13372,7 +13306,7 @@ void TDIV(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13390,7 +13324,7 @@ void TDIV(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13408,7 +13342,7 @@ void TDIV(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13432,7 +13366,7 @@ void TREM(tile_shape &dst, tile_shape &src0, tile_shape &src1) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13450,7 +13384,7 @@ void TREM(tile_shape &dst, tile_shape &src0, tile_shape &src1) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13468,7 +13402,7 @@ void TREM(tile_shape &dst, tile_shape &src0, tile_shape &src1) {
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13486,7 +13420,7 @@ void TREM(tile_shape &dst, tile_shape &src0, tile_shape &src1) {
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13525,7 +13459,7 @@ void TAND(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13543,7 +13477,7 @@ void TAND(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13561,7 +13495,7 @@ void TAND(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13579,7 +13513,7 @@ void TAND(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13610,7 +13544,7 @@ void TOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13628,7 +13562,7 @@ void TOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13646,7 +13580,7 @@ void TOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13664,7 +13598,7 @@ void TOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13695,7 +13629,7 @@ void TXOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13713,7 +13647,7 @@ void TXOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13731,7 +13665,7 @@ void TXOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13749,7 +13683,7 @@ void TXOR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13780,7 +13714,7 @@ void TSHL(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13798,7 +13732,7 @@ void TSHL(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13816,7 +13750,7 @@ void TSHL(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13834,7 +13768,7 @@ void TSHL(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13865,7 +13799,7 @@ void TSHR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13883,7 +13817,7 @@ void TSHR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13901,7 +13835,7 @@ void TSHR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13919,7 +13853,7 @@ void TSHR(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13950,7 +13884,7 @@ void TMAX(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13968,7 +13902,7 @@ void TMAX(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -13986,7 +13920,7 @@ void TMAX(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14004,7 +13938,7 @@ void TMAX(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14035,7 +13969,7 @@ void TMIN(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14053,7 +13987,7 @@ void TMIN(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14071,7 +14005,7 @@ void TMIN(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14089,7 +14023,7 @@ void TMIN(tile_shape &dst, tile_shape &src0, tile_shape &src1,
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14139,7 +14073,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14158,7 +14092,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14177,7 +14111,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14196,7 +14130,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14216,7 +14150,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14235,7 +14169,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14254,7 +14188,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14273,7 +14207,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14293,7 +14227,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14312,7 +14246,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14331,7 +14265,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14350,7 +14284,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14370,7 +14304,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14389,7 +14323,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14408,7 +14342,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14427,7 +14361,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14447,7 +14381,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14466,7 +14400,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14485,7 +14419,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14504,7 +14438,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14524,7 +14458,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14543,7 +14477,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14562,7 +14496,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14581,7 +14515,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S0], %[S1], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S0], %[S1], last, ->%[D]<%Z[TSize]>\n"
       ""
       : [D] "=Tr"(dst.data())
       : [TCode] "i"(type_traits<typename tile_shape_in0::DType>::TypeCode),
@@ -14668,7 +14602,7 @@ void TABS(tile_shape_out &dst, const tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -14685,7 +14619,7 @@ void TABS(tile_shape_out &dst, const tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -14702,7 +14636,7 @@ void TABS(tile_shape_out &dst, const tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -14719,7 +14653,7 @@ void TABS(tile_shape_out &dst, const tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -14742,7 +14676,7 @@ void TNOT(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14759,7 +14693,7 @@ void TNOT(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14776,7 +14710,7 @@ void TNOT(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14793,7 +14727,7 @@ void TNOT(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14816,7 +14750,7 @@ void TNEG(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14833,7 +14767,7 @@ void TNEG(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14850,7 +14784,7 @@ void TNEG(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14867,7 +14801,7 @@ void TNEG(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14890,7 +14824,7 @@ void TEXP(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14907,7 +14841,7 @@ void TEXP(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14924,7 +14858,7 @@ void TEXP(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14941,7 +14875,7 @@ void TEXP(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -14981,7 +14915,7 @@ void TEXPDIF(D &dst, A &src0, B &src1) {
       "B.DIM zero, %c[ValidCol], ->lb0\n"
       "B.DIM zero, %c[ValidRow], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[Src0], %[Src1], mask=1111, last, ->%[Dst]<%Z[Size]>\n"
+      "B.IOT %[Src0], %[Src1], last, ->%[Dst]<%Z[Size]>\n"
       ""
       : [Dst] "=Tr"(dst.data())
       : [SrcType] "i"(type_traits<typename A::DType>::TypeCode),
@@ -15004,7 +14938,7 @@ void TLOG(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15021,7 +14955,7 @@ void TLOG(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15038,7 +14972,7 @@ void TLOG(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15055,7 +14989,7 @@ void TLOG(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15080,7 +15014,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15097,7 +15031,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15114,7 +15048,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15131,7 +15065,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15153,7 +15087,7 @@ void TSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15170,7 +15104,7 @@ void TSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15187,7 +15121,7 @@ void TSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15204,7 +15138,7 @@ void TSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15227,7 +15161,7 @@ void TRSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15244,7 +15178,7 @@ void TRSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15261,7 +15195,7 @@ void TRSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15278,7 +15212,7 @@ void TRSQRT(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15301,7 +15235,7 @@ void TRELU(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15318,7 +15252,7 @@ void TRELU(tile_shape &dst, tile_shape &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15335,7 +15269,7 @@ void TRELU(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15352,7 +15286,7 @@ void TRELU(tile_shape &dst, tile_shape &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -15455,7 +15389,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15474,7 +15408,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15493,7 +15427,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15512,7 +15446,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15542,7 +15476,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15561,7 +15495,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15580,7 +15514,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15599,7 +15533,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15627,7 +15561,7 @@ void TSUBS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15650,7 +15584,7 @@ void TSUBS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15673,7 +15607,7 @@ void TSUBS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15696,7 +15630,7 @@ void TSUBS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15727,7 +15661,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15746,7 +15680,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15765,7 +15699,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15784,7 +15718,7 @@ asm volatile(
     "B.DIM %[dyn_col], 0, ->lb0\n"
     "B.DIM %[dyn_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15812,7 +15746,7 @@ void TDIVS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15835,7 +15769,7 @@ void TDIVS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15858,7 +15792,7 @@ void TDIVS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15881,7 +15815,7 @@ void TDIVS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15910,7 +15844,7 @@ void TREMS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15933,7 +15867,7 @@ void TREMS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15956,7 +15890,7 @@ void TREMS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -15979,7 +15913,7 @@ void TREMS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16016,7 +15950,7 @@ void TANDS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16039,7 +15973,7 @@ void TANDS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16062,7 +15996,7 @@ void TANDS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16085,7 +16019,7 @@ void TANDS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16114,7 +16048,7 @@ void TORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16137,7 +16071,7 @@ void TORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16160,7 +16094,7 @@ void TORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16183,7 +16117,7 @@ void TORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16212,7 +16146,7 @@ void TXORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16235,7 +16169,7 @@ void TXORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16258,7 +16192,7 @@ void TXORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16281,7 +16215,7 @@ void TXORS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16310,7 +16244,7 @@ void TSHLS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16333,7 +16267,7 @@ void TSHLS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16356,7 +16290,7 @@ void TSHLS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16379,7 +16313,7 @@ void TSHLS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16408,7 +16342,7 @@ void TSHRS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16431,7 +16365,7 @@ void TSHRS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16454,7 +16388,7 @@ void TSHRS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16477,7 +16411,7 @@ void TSHRS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16506,7 +16440,7 @@ void TMAXS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16529,7 +16463,7 @@ void TMAXS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16552,7 +16486,7 @@ void TMAXS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16575,7 +16509,7 @@ void TMAXS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16604,7 +16538,7 @@ void TMINS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16627,7 +16561,7 @@ void TMINS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16650,7 +16584,7 @@ void TMINS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16673,7 +16607,7 @@ void TMINS(tile_shape &dst, tile_shape &src, typename tile_shape::DType s) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.IOR [%7],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -16704,7 +16638,7 @@ void pto_prefix_unary(tile_shape &dst, View &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.SUBVIEW 0, %7, 0, 1\n"
     ""
     : "=Tr"(dst.data())
@@ -16735,7 +16669,7 @@ void pto_prefix_scalar(tile_shape &dst, View &src,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     "B.SUBVIEW 0, %7, 0, 1\n"
     "B.IOR [%8],[]\n"
     ""
@@ -16817,7 +16751,7 @@ void TCVT(tile_shape_out &dst, View &src) {
       PTO_CUBE_TCVT_DATR_ASM
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
-      "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
+      "B.IOT %3, last, ->%0<%Z4>\n"
       "B.SUBVIEW 0, %7, 0, 1\n"
       : "=Tr"(dst.data())
       : "i"(type_traits<typename View::DType>::TypeCode),
@@ -16855,7 +16789,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -16875,7 +16809,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -16895,7 +16829,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -16915,7 +16849,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -16936,7 +16870,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -16956,7 +16890,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -16976,7 +16910,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -16996,7 +16930,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17017,7 +16951,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17037,7 +16971,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17057,7 +16991,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17077,7 +17011,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17098,7 +17032,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17118,7 +17052,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17138,7 +17072,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17158,7 +17092,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17179,7 +17113,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17199,7 +17133,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17219,7 +17153,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17239,7 +17173,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17260,7 +17194,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17280,7 +17214,7 @@ asm volatile(
       "B.DIM zero, %c[VCOL], ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17300,7 +17234,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM zero, %c[VROW], ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17320,7 +17254,7 @@ asm volatile(
       "B.DIM %[VCOL], 0, ->lb0\n"
       "B.DIM %[VROW], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[S], mask=1111, last, ->%[D]<%Z[TSize]>\n"
+      "B.IOT %[S], last, ->%[D]<%Z[TSize]>\n"
       "B.IOR [%[Scalar]],[]\n"
       ""
       : [D] "=Tr"(dst.data())
@@ -17388,7 +17322,7 @@ uint64_t TCMPS(tile_shape_in &src, typename tile_shape_in::DType s) {
         "B.DIM zero, %c[VCOL], ->lb0\n"                                     \
         "B.DIM zero, %c[VROW], ->lb1\n"                                     \
         "B.DIM zero, %c[Cols], ->lb2\n"                                     \
-        "B.IOT %[Src], mask=1111, last\n"                                    \
+        "B.IOT %[Src], last\n"                                    \
         "B.IOR [%[Scalar]], %[Dst]\n"                                        \
         : [Dst] "=r"(result)                                                 \
         : [Type] "i"(TypeCode), [VCOL] "i"(tile_shape_in::ValidCol),        \
@@ -17460,7 +17394,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     "B.IOR [%8],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17478,7 +17412,7 @@ asm volatile(
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     "B.IOR [%8],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17496,7 +17430,7 @@ asm volatile(
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     "B.IOR [%8],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17514,7 +17448,7 @@ asm volatile(
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     "B.IOR [%8],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17549,7 +17483,7 @@ void TEXPANDS(tile_shape &dst, typename tile_shape::DType s,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     "B.IOR [%6],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17571,7 +17505,7 @@ void TEXPANDS(tile_shape &dst, typename tile_shape::DType s,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     "B.IOR [%6],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17593,7 +17527,7 @@ void TEXPANDS(tile_shape &dst, typename tile_shape::DType s,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     "B.IOR [%6],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17615,7 +17549,7 @@ void TEXPANDS(tile_shape &dst, typename tile_shape::DType s,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     "B.IOR [%6],[]\n"
     ""
     : "=Tr"(dst.data())
@@ -17642,8 +17576,8 @@ void TFMA(tile_shape &dst, tile_shape &src0, tile_shape &src1, tile_shape &src2)
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -17662,8 +17596,8 @@ void TFMA(tile_shape &dst, tile_shape &src0, tile_shape &src1, tile_shape &src2)
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -17682,8 +17616,8 @@ void TFMA(tile_shape &dst, tile_shape &src0, tile_shape &src1, tile_shape &src2)
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -17702,8 +17636,8 @@ void TFMA(tile_shape &dst, tile_shape &src0, tile_shape &src1, tile_shape &src2)
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -17736,8 +17670,8 @@ void TFMA(tile_shape &dst, mul0 &src0, mul1 &src1, View &src2) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     "B.SUBVIEW 0, %9, 0, 1\n"
     ""
     : "=Tr"(dst.data())
@@ -17758,8 +17692,8 @@ void TFMA(tile_shape &dst, mul0 &src0, mul1 &src1, View &src2) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     "B.SUBVIEW 0, %9, 0, 1\n"
     ""
     : "=Tr"(dst.data())
@@ -17780,8 +17714,8 @@ void TFMA(tile_shape &dst, mul0 &src0, mul1 &src1, View &src2) {
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     "B.SUBVIEW 0, %9, 0, 1\n"
     ""
     : "=Tr"(dst.data())
@@ -17802,8 +17736,8 @@ void TFMA(tile_shape &dst, mul0 &src0, mul1 &src1, View &src2) {
     "B.DIM %[src0____dimcol], 0, ->lb0\n"
     "B.DIM %[src0____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111\n"
-    "B.IOT %7, mask=1111, last, ->%0<%Z8>\n"
+    "B.IOT %5, %6\n"
+    "B.IOT %7, last, ->%0<%Z8>\n"
     "B.SUBVIEW 0, %9, 0, 1\n"
     ""
     : "=Tr"(dst.data())
@@ -17844,8 +17778,7 @@ void TINSERT(tile_shape_out &dst, tile_shape_in &src, int32_t indexRow, int32_t 
 // B.IOR pair carries GMBase followed by the three packed parameter GPRs.
 // All three Local overloads must stay in the caller: an ordinary function
 // return can spill the result on PEs whose zero-row shard allocated no Tile
-// (issue #323). All four PEs still execute the producer with mask=1111;
-// only nonzero-shard PEs may consume dst. This removes the wrapper boundary,
+// (issue #323). Only nonzero-shard PEs may consume dst. This removes the wrapper boundary,
 // not arbitrary user noinline boundaries, cross-call or pressure spills.
 template <is_tile_data_v tile_shape_out, is_global_data_v gm_shape>
   requires(tile_shape_out::Loc == Location::Left &&
@@ -17878,7 +17811,7 @@ asm volatile(
     "B.DIM zero, %c[TotalCol], ->lb2\n"
     "B.IOR [%[GMBase], zero, zero], []\n"
     "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-    "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=Tr"(dst.data())
     : [GMBase] "r"(src.data()),
       [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -17899,7 +17832,7 @@ asm volatile(
     "B.DIM zero, %c[TotalCol], ->lb2\n"
     "B.IOR [%[GMBase], zero, zero], []\n"
     "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-    "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=Tr"(dst.data())
     : [GMBase] "r"(src.data()),
       [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -17920,7 +17853,7 @@ asm volatile(
     "B.DIM zero, %c[TotalCol], ->lb2\n"
     "B.IOR [%[GMBase], zero, zero], []\n"
     "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-    "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=Tr"(dst.data())
     : [GMBase] "r"(src.data()),
       [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -17941,7 +17874,7 @@ asm volatile(
     "B.DIM zero, %c[TotalCol], ->lb2\n"
     "B.IOR [%[GMBase], zero, zero], []\n"
     "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-    "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=Tr"(dst.data())
     : [GMBase] "r"(src.data()),
       [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -18003,7 +17936,7 @@ void TIMG2COL(tile_shape_out &dst, gm_shape &src,
       "B.DIM zero, %c[TotalCol], ->lb2\n"
       "B.IOR [%[GMBase], zero, zero], []\n"
       "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=Tr"(dst.data())
       : [GMBase] "r"(src.data()),
         [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -18032,9 +17965,7 @@ constexpr uint64_t timg2col_shared_layout_code(LayoutCvtEnum Order) {
 // channel * H * W + spatial), which the ASL only routes through the Shared
 // ND output: layout DN2ND selects the channel-major index, NORM keeps the
 // ND index while still publishing through Shared. The destination is an
-// ordinary RowMajor Shared parent; a mask=1111 B.IOS additionally requires
-// the B.ASSEMBLE generation protocol (one PE per INIT/MIDDLE/LAST phase),
-// exposed through the same range::assemble carriers the Shared TLOAD uses.
+// ordinary RowMajor Shared parent in the active SA generation.
 template <LayoutCvtEnum SourceOrder = NORM, is_tile_data_v shp,
           is_global_data_v gm_shape>
   requires(shp::isRowMajor && !shp::isBoxedLayout)
@@ -18071,7 +18002,7 @@ PTO_SHARED_INLINE void TIMG2COL(SharedTile<shp> &dst, gm_shape &src,
       "B.DIM zero, %c[TotalCol], ->lb2\n"
       "B.IOR [%[GMBase], zero, zero], []\n"
       "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-      "B.IOS mask=1111, ->%[Shared]<%Z[TileSize]>\n"
+      "B.IOS ->%[Shared]<%Z[TileSize]>\n"
       : [Shared] "=Sr"(dst.handle_ref())
       : [GMBase] "r"(src.data()),
         [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -18084,15 +18015,12 @@ PTO_SHARED_INLINE void TIMG2COL(SharedTile<shp> &dst, gm_shape &src,
       : "memory");
 }
 
-// Single-issuer Shared variant: a one-PE mask (or any mask with a single
-// bit) publishes the complete parent through one B.IOS without the
-// B.ASSEMBLE generation protocol (BundleSharedGenerationCapacity singleton
-// contract). The writer PE materializes the whole valid rectangle.
+// One issuer contributes a complete valid rectangle.
 template <LayoutCvtEnum SourceOrder = NORM, is_tile_data_v shp,
           is_global_data_v gm_shape>
   requires(shp::isRowMajor && !shp::isBoxedLayout)
 PTO_SHARED_INLINE void TIMG2COL_SPART(SharedTile<shp> &dst, gm_shape &src,
-                                      TIMG2COLParams params, unsigned PEMask) {
+                                      TIMG2COLParams params) {
   static_assert(SourceOrder == NORM || SourceOrder == DN2ND,
                 "TIMG2COL Shared output source order must be NORM (NHWC "
                 "indexing) or DN2ND (NCHW indexing)");
@@ -18110,10 +18038,6 @@ PTO_SHARED_INLINE void TIMG2COL_SPART(SharedTile<shp> &dst, gm_shape &src,
       tile_type_traits<typename shp::TileDType>::
           IsValidSharedActiveSize,
       "TIMG2COL Shared destination size must be 128 B..256 KB");
-  if (!range::is_timg2col_single_pe_mask(PEMask)) {
-    __builtin_printf("TIMG2COL_SPART: mask must have exactly one PE bit\n");
-    __builtin_trap();
-  }
   uint64_t param0 = params.param0;
   asm("" : "+r"(param0));
   uint64_t param1 = params.param1;
@@ -18128,11 +18052,7 @@ PTO_SHARED_INLINE void TIMG2COL_SPART(SharedTile<shp> &dst, gm_shape &src,
       "B.DIM zero, %c[TotalCol], ->lb2\n"
       "B.IOR [%[GMBase], zero, zero], []\n"
       "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-      ".if %c[IsMask1]\nB.IOS mask=0001, ->%[Shared]<%Z[TileSize]>\n"
-      ".elseif %c[IsMask2]\nB.IOS mask=0010, ->%[Shared]<%Z[TileSize]>\n"
-      ".elseif %c[IsMask4]\nB.IOS mask=0100, ->%[Shared]<%Z[TileSize]>\n"
-      ".else\nB.IOS mask=1000, ->%[Shared]<%Z[TileSize]>\n"
-      ".endif\n"
+      "B.IOS ->%[Shared]<%Z[TileSize]>\n"
       : [Shared] "=Sr"(dst.handle_ref())
       : [GMBase] "r"(src.data()),
         [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -18141,24 +18061,11 @@ PTO_SHARED_INLINE void TIMG2COL_SPART(SharedTile<shp> &dst, gm_shape &src,
         [ValidRow] "i"(shp::ValidRow),
         [TotalCol] "i"(shp::Cols),
         [Param0] "r"(param0), [Param1] "r"(param1), [Param2] "r"(param2),
-        [TileSize] "i"(tile_type_traits<typename shp::TileDType>::TilesizeCode),
-        [IsMask1] "i"(PEMask == 1), [IsMask2] "i"(PEMask == 2),
-        [IsMask4] "i"(PEMask == 4)
+        [TileSize] "i"(tile_type_traits<typename shp::TileDType>::TilesizeCode)
       : "memory");
 }
 
-template <LayoutCvtEnum SourceOrder, unsigned PEMask, is_tile_data_v Local,
-          is_global_data_v GM>
-  requires(Local::isRowMajor && !Local::isBoxedLayout)
-PTO_SHARED_INLINE void TIMG2COL(SharedTile<Local> &dst, GM &src,
-                               TIMG2COLParams params) {
-  static_assert(range::is_timg2col_single_pe_mask(PEMask),
-                "TIMG2COL single-PE output requires one of 1,2,4,8");
-  TIMG2COL_SPART<SourceOrder>(dst, src, params, PEMask);
-}
-
-template <LayoutCvtEnum SourceOrder = NORM, unsigned Slot, int PEMask,
-          is_tile_data_v shp, is_global_data_v gm_shape>
+template <LayoutCvtEnum SourceOrder = NORM, unsigned Slot, is_tile_data_v shp, is_global_data_v gm_shape>
   requires(shp::isRowMajor && !shp::isBoxedLayout)
 void TIMG2COL_SPART_SLOT(gm_shape &src, TIMG2COLParams params) {
   static_assert(Slot < 64, "TIMG2COL_SPART_SLOT requires S0..S63");
@@ -18169,8 +18076,7 @@ void TIMG2COL_SPART_SLOT(gm_shape &src, TIMG2COLParams params) {
   static_assert(range::is_timg2col_type_code(
                     type_traits<typename gm_shape::DType>::TypeCode),
                 "TIMG2COL DataType is not supported by the ASL contract");
-  if (!is_timg2col_params_base_legal(params) ||
-      !range::is_timg2col_single_pe_mask(PEMask)) {
+  if (!is_timg2col_params_base_legal(params)) {
     __builtin_trap();
   }
   static_assert(tile_type_traits<typename shp::TileDType>::
@@ -18190,11 +18096,7 @@ void TIMG2COL_SPART_SLOT(gm_shape &src, TIMG2COLParams params) {
       "B.DIM zero, %c[TotalCol], ->lb2\n"
       "B.IOR [%[GMBase], zero, zero], []\n"
       "B.IOR [%[Param0], %[Param1], %[Param2]], []\n"
-      ".if %c[IsMask1]\nB.IOS mask=0001, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".elseif %c[IsMask2]\nB.IOS mask=0010, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".elseif %c[IsMask4]\nB.IOS mask=0100, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".else\nB.IOS mask=1000, ->S%c[Slot]<%Z[TileSize]>\n"
-      ".endif\n"
+      "B.IOS ->S%c[Slot]<%Z[TileSize]>\n"
       :
       : [GMBase] "r"(src.data()),
         [DataType] "i"(type_traits<typename gm_shape::DType>::TypeCode),
@@ -18202,9 +18104,7 @@ void TIMG2COL_SPART_SLOT(gm_shape &src, TIMG2COLParams params) {
         [ValidCol] "i"(shp::ValidCol), [ValidRow] "i"(shp::ValidRow),
         [TotalCol] "i"(shp::Cols), [Param0] "r"(param0),
         [Param1] "r"(param1), [Param2] "r"(param2), [Slot] "i"(Slot),
-        [TileSize] "i"(tile_type_traits<typename shp::TileDType>::TilesizeCode),
-        [IsMask1] "i"(PEMask == 1), [IsMask2] "i"(PEMask == 2),
-        [IsMask4] "i"(PEMask == 4)
+        [TileSize] "i"(tile_type_traits<typename shp::TileDType>::TilesizeCode)
       : "memory");
 }
 
@@ -18251,7 +18151,7 @@ asm volatile(
     "B.DIM zero, %c[ValidCol], ->lb0\n"
     "B.DIM zero, %c[PhysicalCol], ->lb2\n"
     "B.IOR [%[Start],%[Direction]],[]\n"
-    "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=Tr"(dst.data())
     : [DataType] "i"(type_traits<typename tile_shape::DType>::TypeCode),
       [ValidCol] "i"(tile_shape::ValidCol),
@@ -18266,7 +18166,7 @@ asm volatile(
     "B.DIM %[ValidCol], 0, ->lb0\n"
     "B.DIM zero, %c[PhysicalCol], ->lb2\n"
     "B.IOR [%[Start],%[Direction]],[]\n"
-    "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+    "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
     : [Dst] "=Tr"(dst.data())
     : [DataType] "i"(type_traits<typename tile_shape::DType>::TypeCode),
       [ValidCol] "r"(dst.GetValidCol()),
@@ -18322,7 +18222,7 @@ PTO_SHARED_INLINE void TCI_2D(tile_shape &dst, T s) {
       "B.DIM zero, %c[ValidRow], ->lb1\n"
       "B.DIM zero, %c[PhysicalCol], ->lb2\n"
       "B.IOR [%[Start],%[Steps]],[]\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[TileSize]>\n"
+      "B.IOT last, ->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=Tr"(dst.data())
       : [DataType] "i"(type_traits<T>::TypeCode),
         [Layout] "i"(tile_shape::BFractal == BLayout::CubeM32 ? 29 : 31),
@@ -18353,7 +18253,7 @@ void TTRI(tile_shape &dst) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -18367,7 +18267,7 @@ void TTRI(tile_shape &dst) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -18381,7 +18281,7 @@ void TTRI(tile_shape &dst) {
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -18395,7 +18295,7 @@ void TTRI(tile_shape &dst) {
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT mask=1111, last, ->%0<%Z5>\n"
+    "B.IOT last, ->%0<%Z5>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape::DType>::TypeCode),
@@ -18499,6 +18399,45 @@ void TTRANS(tile_shape_out &dst, tile_shape_in &src) {
                 "the TMATMUL Shared transpose controls. ");
 }
 
+// The Shared operand selects the collective form. Offsets are in 128-byte CELLs.
+template <typename Slot, is_local_tile_v Local>
+  requires(is_shared_tile_slot_v<Slot>)
+PTO_SHARED_INLINE void TGATHER(Slot &, const Local &src, uintptr_t startCell) {
+  static_assert(std::is_same_v<typename Slot::DType, typename Local::DType>);
+  static_assert(Local::LogicalTileBytes <= Slot::LogicalTileBytes);
+  asm volatile("BSTART.TEPL 111, %D[Type]\n"
+               "B.DIM %[Cols], 0, ->lb0\nB.DIM %[Rows], 0, ->lb1\n"
+               "B.DIM zero, %c[Pitch], ->lb2\n"
+               "B.IOT %[Src], last\n"
+               "B.IOS ->S%c[Slot]<%Z[Size]>\n"
+               "B.ASSEMBLE %c[Init], %c[Last], %[Cell], 0, %c[Writer]\n"
+               : : [Type] "i"(type_traits<typename Local::DType>::TypeCode),
+                   [Src] "Tr"(src.data()), [Slot] "i"(Slot::Slot),
+                   [Size] "i"(Slot::TilesizeCode), [Writer] "i"(Local::TilesizeCode), [Init] "i"(1), [Last] "i"(1),
+                   [Cell] "r"(startCell), [Cols] "r"(src.GetValidCol()),
+                   [Rows] "r"(src.GetValidRow()), [Pitch] "i"(Local::Cols)
+               : "memory");
+}
+
+template <is_local_tile_v Local, typename Slot>
+  requires(is_shared_tile_slot_v<Slot>)
+PTO_SHARED_INLINE void TSCATTER(Local &dst, const Slot &, uintptr_t startCell) {
+  static_assert(std::is_same_v<typename Slot::DType, typename Local::DType>);
+  static_assert(Local::LogicalTileBytes <= Slot::LogicalTileBytes);
+  asm volatile("BSTART.TEPL 112, %D[Type]\n"
+               "B.DIM %[Cols], 0, ->lb0\nB.DIM %[Rows], 0, ->lb1\n"
+               "B.DIM zero, %c[Pitch], ->lb2\n"
+               "B.IOS S%c[Slot].reuse\n"
+               "B.SUBVIEW 0, %[Cell], 0, %c[Size]\n"
+               "B.IOT ->%[Dst]<%Z[Size]>, last\n"
+               : [Dst] "=Tr"(dst.data())
+               : [Slot] "i"(Slot::Slot), [Cell] "r"(startCell),
+                 [Type] "i"(type_traits<typename Local::DType>::TypeCode),
+                 [Size] "i"(Local::TilesizeCode), [Pitch] "i"(Local::Cols),
+                 [Cols] "r"(dst.GetValidCol()), [Rows] "r"(dst.GetValidRow())
+               : "memory");
+}
+
 // TGATHER: index/mask tile gather
 template <is_tile_data_v tile_shape_out, is_tile_data_v tile_shape_in, is_tile_data_v tile_shape_off>
 void TGATHER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
@@ -18508,7 +18447,7 @@ void TGATHER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18524,7 +18463,7 @@ void TGATHER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[off____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18540,7 +18479,7 @@ void TGATHER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM %[off____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18556,7 +18495,7 @@ void TGATHER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM %[off____dimcol], 0, ->lb0\n"
     "B.DIM %[off____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18578,7 +18517,7 @@ void TSCATTER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18594,7 +18533,7 @@ void TSCATTER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[off____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18610,7 +18549,7 @@ void TSCATTER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM %[off____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18626,7 +18565,7 @@ void TSCATTER(tile_shape_out &dst, tile_shape_in &src, tile_shape_off &off) {
     "B.DIM %[off____dimcol], 0, ->lb0\n"
     "B.DIM %[off____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %7, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, %7, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18717,7 +18656,7 @@ void TROWSUM(tile_shape_out &dst, tile_shape_in &src) {
     DIM_COL                                                                 \
     DIM_ROW                                                                 \
     "B.DIM zero, %c4, ->lb2\n"                                                \
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"                                   \
+    "B.IOT %5, last, ->%0<%Z6>\n"                                   \
     "B.ASSEMBLE 1, %c8, %[RegSrc], %c7, %c[WriterSize]\n"
 #define PTO_TROWSUM_ASM_INIT_INPUTS                                         \
     : "=Tr"(dst.data())                                                     \
@@ -18760,7 +18699,7 @@ void TROWSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18778,7 +18717,7 @@ void TROWSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[valid_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18796,7 +18735,7 @@ void TROWSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[valid_col], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18815,7 +18754,7 @@ void TROWSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[valid_col], 0, ->lb0\n"
     "B.DIM %[valid_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18847,7 +18786,7 @@ void TROWMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18864,7 +18803,7 @@ void TROWMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18881,7 +18820,7 @@ void TROWMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18898,7 +18837,7 @@ void TROWMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18930,7 +18869,7 @@ void TROWMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18947,7 +18886,7 @@ void TROWMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18964,7 +18903,7 @@ void TROWMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -18981,7 +18920,7 @@ void TROWMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19013,7 +18952,7 @@ void TROWPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19030,7 +18969,7 @@ void TROWPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19047,7 +18986,7 @@ void TROWPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19064,7 +19003,7 @@ void TROWPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19098,7 +19037,7 @@ void TROWEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19116,7 +19055,7 @@ void TROWEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19134,7 +19073,7 @@ void TROWEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19152,7 +19091,7 @@ void TROWEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19187,7 +19126,7 @@ void TROWARGMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19204,7 +19143,7 @@ void TROWARGMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19221,7 +19160,7 @@ void TROWARGMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19238,7 +19177,7 @@ void TROWARGMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19272,7 +19211,7 @@ void TROWARGMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19289,7 +19228,7 @@ void TROWARGMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19306,7 +19245,7 @@ void TROWARGMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19323,7 +19262,7 @@ void TROWARGMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19364,7 +19303,7 @@ void TCOLSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19381,7 +19320,7 @@ void TCOLSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19398,7 +19337,7 @@ void TCOLSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19415,7 +19354,7 @@ void TCOLSUM(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19452,7 +19391,7 @@ void TCOLMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19469,7 +19408,7 @@ void TCOLMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19486,7 +19425,7 @@ void TCOLMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19503,7 +19442,7 @@ void TCOLMAX(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19540,7 +19479,7 @@ void TCOLMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19557,7 +19496,7 @@ void TCOLMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19574,7 +19513,7 @@ void TCOLMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19591,7 +19530,7 @@ void TCOLMIN(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19628,7 +19567,7 @@ void TCOLPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19645,7 +19584,7 @@ void TCOLPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19662,7 +19601,7 @@ void TCOLPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19679,7 +19618,7 @@ void TCOLPROD(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[src____dimcol], 0, ->lb0\n"
     "B.DIM %[src____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19710,7 +19649,7 @@ void TCOLEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19727,7 +19666,7 @@ void TCOLEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19744,7 +19683,7 @@ void TCOLEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19761,7 +19700,7 @@ void TCOLEXPAND(tile_shape_out &dst, tile_shape_in &src) {
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+    "B.IOT %5, last, ->%0<%Z6>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_in::DType>::TypeCode),
@@ -19845,7 +19784,7 @@ PTO_SHARED_INLINE void reduce(Dst &dst, Src &src) {
       "B.DIM zero, %c2, ->lb0\n"
       "B.DIM zero, %c3, ->lb1\n"
       "B.DIM zero, %c4, ->lb2\n"
-      "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+      "B.IOT %5, last, ->%0<%Z6>\n"
       ""
       : "=Tr"(dst.data())
       : "i"(type_traits<typename Src::DType>::TypeCode),
@@ -19864,7 +19803,7 @@ PTO_SHARED_INLINE void reduce(Dst &dst, Src &src) {
       "B.DIM zero, %c2, ->lb0\n"
       "B.DIM %[src____dimrow], 0, ->lb1\n"
       "B.DIM zero, %c4, ->lb2\n"
-      "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+      "B.IOT %5, last, ->%0<%Z6>\n"
       ""
       : "=Tr"(dst.data())
       : "i"(type_traits<typename Src::DType>::TypeCode),
@@ -19883,7 +19822,7 @@ PTO_SHARED_INLINE void reduce(Dst &dst, Src &src) {
       "B.DIM %[src____dimcol], 0, ->lb0\n"
       "B.DIM zero, %c3, ->lb1\n"
       "B.DIM zero, %c4, ->lb2\n"
-      "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+      "B.IOT %5, last, ->%0<%Z6>\n"
       ""
       : "=Tr"(dst.data())
       : "i"(type_traits<typename Src::DType>::TypeCode),
@@ -19902,7 +19841,7 @@ PTO_SHARED_INLINE void reduce(Dst &dst, Src &src) {
       "B.DIM %[src____dimcol], 0, ->lb0\n"
       "B.DIM %[src____dimrow], 0, ->lb1\n"
       "B.DIM zero, %c4, ->lb2\n"
-      "B.IOT %5, mask=1111, last, ->%0<%Z6>\n"
+      "B.IOT %5, last, ->%0<%Z6>\n"
       ""
       : "=Tr"(dst.data())
       : "i"(type_traits<typename Src::DType>::TypeCode),
@@ -19958,7 +19897,7 @@ PTO_SHARED_INLINE void emit_binary(
       "B.DIM %[ValidCol], 0, ->lb0\n"
       "B.DIM %[ValidRow], 0, ->lb1\n"
       "B.DIM %[PhysicalCol], 0, ->lb2\n"
-      "B.IOT %[Src0].reuse, %[Src1].reuse, mask=1111, last, "
+      "B.IOT %[Src0].reuse, %[Src1].reuse, last, "
       "->%[Dst]<%Z[TileSize]>\n"
       : [Dst] "=Tr"(dst.data())
       : [Type] "i"(type_traits<typename Out::DType>::TypeCode),
@@ -20015,7 +19954,7 @@ void TROWEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20042,7 +19981,7 @@ void TROWEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20069,7 +20008,7 @@ void TROWEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20096,7 +20035,7 @@ void TROWEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20153,7 +20092,7 @@ void TROWEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20180,7 +20119,7 @@ void TROWEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20207,7 +20146,7 @@ void TROWEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20234,7 +20173,7 @@ void TROWEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20291,7 +20230,7 @@ void TROWEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20319,7 +20258,7 @@ void TROWEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[valid_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20347,7 +20286,7 @@ void TROWEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[valid_col], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20376,7 +20315,7 @@ void TROWEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[valid_col], 0, ->lb0\n"
     "B.DIM %[valid_row], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20433,7 +20372,7 @@ void TROWEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20460,7 +20399,7 @@ void TROWEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20487,7 +20426,7 @@ void TROWEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20514,7 +20453,7 @@ void TROWEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20571,7 +20510,7 @@ void TROWEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20598,7 +20537,7 @@ void TROWEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20625,7 +20564,7 @@ void TROWEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20652,7 +20591,7 @@ void TROWEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20709,7 +20648,7 @@ void TROWEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20736,7 +20675,7 @@ void TROWEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20763,7 +20702,7 @@ void TROWEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20790,7 +20729,7 @@ void TROWEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20847,7 +20786,7 @@ void TROWEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20874,7 +20813,7 @@ void TROWEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20901,7 +20840,7 @@ void TROWEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20928,7 +20867,7 @@ void TROWEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0,
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -20970,7 +20909,7 @@ void pto_prefix_row_expand(tile_shape_out &dst, matrix &src0, View &src1) {
     "B.DIM zero, %c[DstValidCol], ->lb0\n"
     "B.DIM zero, %c[DstValidRow], ->lb1\n"
     "B.DIM zero, %c[DstCols], ->lb2\n"
-    "B.IOT %2, %3, mask=1111, last, ->%0<%Z4>\n"
+    "B.IOT %2, %3, last, ->%0<%Z4>\n"
     "B.SUBVIEW 1, %5, 0, 1\n"
     ""
     : "=Tr"(dst.data())
@@ -21040,7 +20979,7 @@ void TCOLEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21066,7 +21005,7 @@ void TCOLEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21092,7 +21031,7 @@ void TCOLEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21118,7 +21057,7 @@ void TCOLEXPANDADD(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21163,7 +21102,7 @@ void TCOLEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21189,7 +21128,7 @@ void TCOLEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21215,7 +21154,7 @@ void TCOLEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21241,7 +21180,7 @@ void TCOLEXPANDSUB(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21286,7 +21225,7 @@ void TCOLEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21312,7 +21251,7 @@ void TCOLEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21338,7 +21277,7 @@ void TCOLEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21364,7 +21303,7 @@ void TCOLEXPANDMUL(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21409,7 +21348,7 @@ void TCOLEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21435,7 +21374,7 @@ void TCOLEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21461,7 +21400,7 @@ void TCOLEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21487,7 +21426,7 @@ void TCOLEXPANDDIV(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21532,7 +21471,7 @@ void TCOLEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21558,7 +21497,7 @@ void TCOLEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21584,7 +21523,7 @@ void TCOLEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21610,7 +21549,7 @@ void TCOLEXPANDMAX(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21655,7 +21594,7 @@ void TCOLEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21681,7 +21620,7 @@ void TCOLEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21707,7 +21646,7 @@ void TCOLEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21733,7 +21672,7 @@ void TCOLEXPANDMIN(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 &sr
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21778,7 +21717,7 @@ void TCOLEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21804,7 +21743,7 @@ void TCOLEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 
     "B.DIM zero, %c2, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21830,7 +21769,7 @@ void TCOLEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM zero, %c3, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21856,7 +21795,7 @@ void TCOLEXPANDEXPDIF(tile_shape_out &dst, tile_shape_in0 &src0, tile_shape_in1 
     "B.DIM %[dst____dimcol], 0, ->lb0\n"
     "B.DIM %[dst____dimrow], 0, ->lb1\n"
     "B.DIM zero, %c4, ->lb2\n"
-    "B.IOT %5, %6, mask=1111, last, ->%0<%Z7>\n"
+    "B.IOT %5, %6, last, ->%0<%Z7>\n"
     ""
     : "=Tr"(dst.data())
     : "i"(type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -21909,8 +21848,8 @@ void TPERMUTE(D &dst, A &src0, B &src1, I &indices) {
       "B.DIM zero, %c[Cols], ->lb0\n"
       "B.DIM zero, %c[Rows], ->lb1\n"
       "B.DIM zero, %c[FullCols], ->lb2\n"
-      "B.IOT %[Src0], %[Src1], mask=1111\n"
-      "B.IOT %[Indices], mask=1111, last, ->%[Dst]<%Z[Size]>\n"
+      "B.IOT %[Src0], %[Src1]\n"
+      "B.IOT %[Indices], last, ->%[Dst]<%Z[Size]>\n"
       : [Dst] "=Tr"(dst.data())
       : [Src0] "Tr"(src0.data()), [Src1] "Tr"(src1.data()),
         [Indices] "Tr"(indices.data()),
@@ -21942,7 +21881,7 @@ void TSHUF(D &dst, S &src, C &controls, uint64_t control) {
       "B.DIM zero, %c[Cols], ->lb0\n"
       "B.DIM zero, %c[Rows], ->lb1\n"
       "B.DIM zero, %c[FullCols], ->lb2\n"
-      "B.IOT %[Src], %[Controls], mask=1111, last, ->%[Dst]<%Z[Size]>\n"
+      "B.IOT %[Src], %[Controls], last, ->%[Dst]<%Z[Size]>\n"
       "B.IOR [%[Control]],[]\n"
       : [Dst] "=Tr"(dst.data())
       : [Src] "Tr"(src.data()), [Controls] "Tr"(controls.data()),
@@ -22156,14 +22095,14 @@ void tpack_emit(D &dst, A &src0, B &src1, uint64_t control) {
         "B.DIM zero, %c[Cols], ->lb0\n"
         "B.DIM zero, %c[Rows], ->lb1\n"
         "B.DIM zero, %c[FullCols], ->lb2\n"
-        "B.IOT %[Src0], %[Src1], mask=1111\n"
+        "B.IOT %[Src0], %[Src1]\n"
         ".if %c[HasSrc0View]\n"
         "B.SUBVIEW 0, %[Src0Base], %c[Src0Off], %c[Src0Size]\n"
         ".endif\n"
         ".if %c[HasSrc1View]\n"
         "B.SUBVIEW 1, %[Src1Base], %c[Src1Off], %c[Src1Size]\n"
         ".endif\n"
-        "B.IOT %[ParentRef], mask=1111, last\n"
+        "B.IOT %[ParentRef], last\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
         "B.IOR [%[Control]],[]\n"
         :
@@ -22191,7 +22130,7 @@ void tpack_emit(D &dst, A &src0, B &src1, uint64_t control) {
         "B.DIM zero, %c[Cols], ->lb0\n"
         "B.DIM zero, %c[Rows], ->lb1\n"
         "B.DIM zero, %c[FullCols], ->lb2\n"
-        "B.IOT %[Src0], %[Src1], mask=1111, last, ->%[Dst]<%Z[Size]>\n"
+        "B.IOT %[Src0], %[Src1], last, ->%[Dst]<%Z[Size]>\n"
         ".if %c[HasSrc0View]\n"
         "B.SUBVIEW 0, %[Src0Base], %c[Src0Off], %c[Src0Size]\n"
         ".endif\n"
@@ -22225,7 +22164,7 @@ void tpack_emit(D &dst, A &src0, B &src1, uint64_t control) {
         "B.DIM zero, %c[Cols], ->lb0\n"
         "B.DIM zero, %c[Rows], ->lb1\n"
         "B.DIM zero, %c[FullCols], ->lb2\n"
-        "B.IOT %[Src0], %[Src1], mask=1111, last, ->%[Dst]<%Z[Size]>\n"
+        "B.IOT %[Src0], %[Src1], last, ->%[Dst]<%Z[Size]>\n"
         ".if %c[HasSrc0View]\n"
         "B.SUBVIEW 0, %[Src0Base], %c[Src0Off], %c[Src0Size]\n"
         ".endif\n"
@@ -22284,7 +22223,7 @@ void TUNPACK(D &dst, S &src, uint64_t control) {
       "B.DIM zero, %c[Cols], ->lb0\n"
       "B.DIM zero, %c[Rows], ->lb1\n"
       "B.DIM zero, %c[FullCols], ->lb2\n"
-      "B.IOT %[Src], mask=1111, last, ->%[Dst]<%Z[Size]>\n"
+      "B.IOT %[Src], last, ->%[Dst]<%Z[Size]>\n"
       "B.IOR [%[Control]],[]\n"
       : [Dst] "=Tr"(dst.data())
       : [Src] "Tr"(src.data()), [Control] "r"(controlValue),
@@ -22311,7 +22250,7 @@ void TGPR2T(D &dst, uint64_t gpr0, uint64_t gpr1, uint64_t gpr2,
       "B.DIM zero, %c[Rows], ->lb1\n"
       "B.IOR [%[Gpr0],%[Gpr1],%[Gpr2]],[]\n"
       "B.IOR [%[Gpr3]],[]\n"
-      "B.IOT mask=1111, last, ->%[Dst]<%Z[Size]>\n"
+      "B.IOT last, ->%[Dst]<%Z[Size]>\n"
       : [Dst] "=Tr"(dst.data())
       : [Gpr0] "r"(gpr0), [Gpr1] "r"(gpr1), [Gpr2] "r"(gpr2),
         [Gpr3] "r"(gpr3), [Type] "i"(__type_uint8),
@@ -22419,14 +22358,14 @@ PTO_SHARED_INLINE void binary(D &dst, A &src0, B &src1) {
         "B.DIM %[Col], 0, ->lb0\n"
         "B.DIM %[Row], 0, ->lb1\n"
         "B.DIM zero, %c[Cols], ->lb2\n"
-        "B.IOT %[Src0], %[Src1], mask=1111\n"
+        "B.IOT %[Src0], %[Src1]\n"
         ".if %c[HasSrc0View]\n"
         "B.SUBVIEW 0, %[Src0Base], %c[Src0Off], %c[Src0Size]\n"
         ".endif\n"
         ".if %c[HasSrc1View]\n"
         "B.SUBVIEW 1, %[Src1Base], %c[Src1Off], %c[Src1Size]\n"
         ".endif\n"
-        "B.IOT %[Dst], mask=1111, last\n"
+        "B.IOT %[Dst], last\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
         :
         : [Type] "i"(type_traits<typename A::DType>::TypeCode),
@@ -22451,8 +22390,8 @@ PTO_SHARED_INLINE void binary(D &dst, A &src0, B &src1) {
         "B.DIM %[Col], 0, ->lb0\n"
         "B.DIM %[Row], 0, ->lb1\n"
         "B.DIM zero, %c[Cols], ->lb2\n"
-        "B.IOT %[Src0], %[Src1], mask=1111\n"
-        "B.IOT %[Dst], mask=1111, last\n"
+        "B.IOT %[Src0], %[Src1]\n"
+        "B.IOT %[Dst], last\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
         :
         : [Type] "i"(type_traits<typename A::DType>::TypeCode),
@@ -22494,7 +22433,7 @@ PTO_SHARED_INLINE void unary(D &dst, S &src) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[Src], %[Dst], mask=1111, last\n"
+      "B.IOT %[Src], %[Dst], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
       : [Type] "i"(type_traits<typename S::DType>::TypeCode),
@@ -22537,7 +22476,7 @@ PTO_SHARED_INLINE void scalar(D &dst, S &src, typename S::DType value) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[Src], %[Dst], mask=1111, last\n"
+      "B.IOT %[Src], %[Dst], last\n"
       "B.IOR [%[Scalar]],[]\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
@@ -22632,7 +22571,7 @@ PTO_SHARED_INLINE void unary_special(D &dst, S &src) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[Src], %[Dst], mask=1111, last\n"
+      "B.IOT %[Src], %[Dst], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
       : [Opcode] "i"(Opcode),
@@ -22667,8 +22606,8 @@ PTO_SHARED_INLINE void ternary(D &dst, A &a, B &b, A &c) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[A], %[B], mask=1111\n"
-      "B.IOT %[C], %[Dst], mask=1111, last\n"
+      "B.IOT %[A], %[B]\n"
+      "B.IOT %[C], %[Dst], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
       : [Opcode] "i"(Opcode), [Type] "i"(type_traits<typename A::DType>::TypeCode),
@@ -22708,7 +22647,7 @@ PTO_SHARED_INLINE void convert(D &dst, S &src) {
         "B.DATR %D[__pto_DstType], RNONE\n"
         "B.DIM %[Col], 0, ->lb0\n"
         "B.DIM %[Row], 0, ->lb1\n"
-        "B.IOT %[Src], %[Dst], mask=1111, last\n"
+        "B.IOT %[Src], %[Dst], last\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
         :
         : [Opcode] "i"(Opcode),
@@ -22728,7 +22667,7 @@ PTO_SHARED_INLINE void convert(D &dst, S &src) {
         "B.DIM %[Col], 0, ->lb0\n"
         "B.DIM %[Row], 0, ->lb1\n"
         "B.DIM zero, %c[Cols], ->lb2\n"
-        "B.IOT %[Src], %[Dst], mask=1111, last\n"
+        "B.IOT %[Src], %[Dst], last\n"
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
         :
         : [Opcode] "i"(Opcode),
@@ -22768,8 +22707,8 @@ PTO_SHARED_INLINE void binary_special(D &dst, A &a, B &b) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[A], %[B], mask=1111\n"
-      "B.IOT %[Dst], mask=1111, last\n"
+      "B.IOT %[A], %[B]\n"
+      "B.IOT %[Dst], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
       : [Opcode] "i"(Opcode), [Type] "i"(type_traits<typename A::DType>::TypeCode),
@@ -22819,7 +22758,7 @@ PTO_SHARED_INLINE void reduce(D &dst, S &src) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[Src], %[Dst], mask=1111, last\n"
+      "B.IOT %[Src], %[Dst], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
       : [Opcode] "i"(Opcode),
@@ -22847,7 +22786,7 @@ PTO_SHARED_INLINE void expand(D &dst, S &src) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[Src], %[Dst], mask=1111, last\n"
+      "B.IOT %[Src], %[Dst], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
       : [Opcode] "i"(Opcode),
@@ -22872,8 +22811,8 @@ PTO_SHARED_INLINE void output_geometry_binary(D &dst, A &a, B &b) {
       "B.DIM %[Col], 0, ->lb0\n"
       "B.DIM %[Row], 0, ->lb1\n"
       "B.DIM zero, %c[Cols], ->lb2\n"
-      "B.IOT %[A], %[B], mask=1111\n"
-      "B.IOT %[Dst], mask=1111, last\n"
+      "B.IOT %[A], %[B]\n"
+      "B.IOT %[Dst], last\n"
       "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n"
       :
       : [Opcode] "i"(Opcode),
@@ -22902,8 +22841,8 @@ PTO_SHARED_INLINE void compare(D &dst, A &a, B &b) {
         "B.DIM %[Col], 0, ->lb0\n"                                           \
         "B.DIM %[Row], 0, ->lb1\n"                                           \
         "B.DIM zero, %c[Cols], ->lb2\n"                                      \
-        "B.IOT %[A], %[B], mask=1111\n"                                     \
-        "B.IOT %[Dst], mask=1111, last\n"                                   \
+        "B.IOT %[A], %[B]\n"                                     \
+        "B.IOT %[Dst], last\n"                                   \
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n" \
         :                                                                      \
         : [Type] "i"(type_traits<typename A::DType>::TypeCode),               \
@@ -22940,7 +22879,7 @@ PTO_SHARED_INLINE void compare_scalar(D &dst, S &src,
         "B.DIM %[Col], 0, ->lb0\n"                                           \
         "B.DIM %[Row], 0, ->lb1\n"                                           \
         "B.DIM zero, %c[Cols], ->lb2\n"                                      \
-        "B.IOT %[Src], %[Dst], mask=1111, last\n"                            \
+        "B.IOT %[Src], %[Dst], last\n"                            \
         "B.IOR [%[Scalar]],[]\n"                                             \
         "B.ASSEMBLE %c[Init], %c[Last], %[RegSrc], %c[Off], %c[WriterSize]\n" \
         :                                                                      \

@@ -161,7 +161,7 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
                 '"B.DIM zero, %c5, ->lb0\\n"',
                 '"B.DIM zero, %c6, ->lb1\\n"',
                 '"B.DIM zero, %c7, ->lb2\\n"',
-                '"B.IOT %3, mask=1111, last, ->%0<%Z4>\\n"'):
+                '"B.IOT %3, last, ->%0<%Z4>\\n"'):
             self.assertIn(instruction, ordinary_branch)
 
     def test_tcvt_same_type_rounding_scope_is_compile_time_checked(self) -> None:
@@ -627,18 +627,14 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         ):
             self.assertIn(spelling, docs)
 
-    # --- PE mask: 4 binary digits ---
-
-    def test_pe_masks_are_four_binary_digits(self) -> None:
-        # New/active operations use the 4-binary-digit mask spelling; store
-        # the mask=15 form is only a legacy carrier not touched by B6.
-        self.assertRegex(self.header, r"mask=1111")
+    def test_binders_have_no_encoded_participant_operand(self) -> None:
+        self.assertNotRegex(self.header, r'"B\.IO[ST][^"\n]*mask=')
 
     # --- Shared bindings use B.IOS ---
 
     def test_shared_tile_bindings_use_b_ios(self) -> None:
         self.assertNotIn("C.B.IOS", self.header)
-        self.assertRegex(self.header, r"B\.IOS %S\[Shared[AB]\], mask=1111")
+        self.assertRegex(self.header, r"B\.IOS %S\[Shared[AB]\]")
 
     def test_tload_ass_binds_existing_shared_handle_as_input(self) -> None:
         local_start = self.header.index("// TLOAD_ASS:")
@@ -650,7 +646,7 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         shared = self.header[shared_start:shared_end]
         self.assertEqual(local.count("void TLOAD_ASS("), 2)
         self.assertEqual(shared.count("void TLOAD_ASS("), 2)
-        self.assertEqual(shared.count('"B.IOS %S[d0], mask=1111\\n"'), 2)
+        self.assertEqual(shared.count('"B.IOS %S[d0]\\n"'), 2)
         self.assertEqual(shared.count('[d0] "Sr"(dst.handle_ref())'), 2)
         self.assertNotIn("->%S[d0]", shared)
         self.assertNotIn("<%Z[TileSize]>", shared)
@@ -667,7 +663,7 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         dispatch_end = self.header.index("// TSTORE: Shared Tile", unified)
         dispatch = self.header[unified:dispatch_end]
         self.assertIn("void TLOAD_CUBE_ASS(", cube)
-        self.assertIn('"B.IOT %[Dst], mask=1111, last\\n"', cube)
+        self.assertIn('"B.IOT %[Dst], last\\n"', cube)
         self.assertIn('[Dst] "Tr"(dst.data())', cube)
         self.assertNotIn("->%[Dst]", cube)
         self.assertIn("void TLOAD_ASS(cube_shape &dst, const gm_shape &src)", dispatch)
@@ -698,7 +694,7 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         ):
             self.assertRegex(block, rf"PTO_TEPL_ASS_[A-Z]+\({name},")
         packed_scalar = (
-            '"B.IOT %[Src], %[Dst], mask=1111, last\\n"'
+            '"B.IOT %[Src], %[Dst], last\\n"'
         )
         self.assertGreaterEqual(block.count(packed_scalar), 2)
         scalar = re.search(
@@ -723,13 +719,13 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         self.assertLess(compare_scalar_body.index('"B.IOR [%[Scalar]],[]\\n"'),
                         compare_scalar_body.index('"B.ASSEMBLE '))
         old_scalar_split = re.compile(
-            r'"B\.IOT %\[Src\], mask=1111\\n"\s*\\?\s*'
+            r'"B\.IOT %\[Src\]\\n"\s*\\?\s*'
             r'"B\.IOR \[%\[Scalar\]\],\[\]\\n"\s*\\?\s*'
-            r'"B\.IOT %\[Dst\], mask=1111, last\\n"'
+            r'"B\.IOT %\[Dst\], last\\n"'
         )
         self.assertIsNone(old_scalar_split.search(block))
-        self.assertIn('"B.IOT %[Src0], %[Src1], mask=1111\\n"', block)
-        self.assertIn('"B.IOT %[Dst], mask=1111, last\\n"', block)
+        self.assertIn('"B.IOT %[Src0], %[Src1]\\n"', block)
+        self.assertIn('"B.IOT %[Dst], last\\n"', block)
         # Keep the invalid legacy spelling out of actual instruction strings;
         # the explanatory comment above names it as a negative example.
         asm_block = block[block.index("namespace pto_tepl_ass_detail") :]
@@ -749,7 +745,7 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
                      "TFMA_ASS(f, a, b, c);",
                      "TSQRT_ASS(f, a);", "TCVT_ASS(d, a);", "TTRANS_ASS(f, a);"):
             self.assertIn(call, special)
-        self.assertIn('"B.IOT %[C], %[Dst], mask=1111, last\\n"', block)
+        self.assertIn('"B.IOT %[C], %[Dst], last\\n"', block)
         self.assertIn('"B.DATR %D[__pto_DstType], RNONE\\n"', block)
         self.assertNotIn("[DType]", block)
 
@@ -764,8 +760,8 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         # The common emitter owns all four immediate/runtime dimension paths.
         select = (ROOT / "include/common/pto_select.hpp").read_text()
         self.assertIn('TSEL(dst, mask, when_true, dst);', self.header)
-        self.assertIn('"B.IOT %[Predicate], %[True], mask=1111\\n"', select)
-        self.assertIn('"B.IOT %[False], mask=1111, last, ->%[Result]<%Z[Size]>\\n"', select)
+        self.assertIn('"B.IOT %[Predicate], %[True]\\n"', select)
+        self.assertIn('"B.IOT %[False], last, ->%[Result]<%Z[Size]>\\n"', select)
         self.assertIn('[False] "Tr"(when_false.data())', select)
         self.assertIn('"B.DIM zero, %c[Columns], ->LB0', select)
         self.assertIn('"B.DIM %[Columns], 0, ->LB0', select)
@@ -837,12 +833,12 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         self.assertIn("TLOAD_CUBE", self.header)
         self.assertIn("TSTORE_CUBE", self.header)
 
-    def test_cube_shared_operands_use_common_nonzero_mask(self) -> None:
-        self.assertRegex(self.header, r"B\.IOS %S\[Shared[AB]\], mask=1111")
+    def test_cube_shared_operands_bind_shared_registers(self) -> None:
+        self.assertRegex(self.header, r"B\.IOS %S\[Shared[AB]\]")
         self.assertNotRegex(self.header, r"B\.IOS %S\[Shared[AB]\], mask=0000")
 
     def test_cube_accumulator_is_explicit_and_destination_is_distinct(self) -> None:
-        self.assertIn('"B.IOT %[C], mask=1111\\n"', self.header)
+        self.assertIn('"B.IOT %[C]\\n"', self.header)
         self.assertIn('[Dst] "=&Tr"(dst.data())', self.header)
 
     def test_tprefetch_uses_element_stride(self) -> None:
@@ -856,13 +852,13 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         self.assertIn("TROWARGMIN destination must use U32 indices", self.header)
 
     def test_tgemv_uses_a_then_b_source_and_type_order(self) -> None:
-        self.assertIn('"B.IOT %[Vec], %[Mtx], mask=1111\\n"', self.header)
-        self.assertNotIn('"B.IOT %[Mtx], %[Vec], mask=1111\\n"', self.header)
+        self.assertIn('"B.IOT %[Vec], %[Mtx]\\n"', self.header)
+        self.assertNotIn('"B.IOT %[Mtx], %[Vec]\\n"', self.header)
         self.assertIn(
-            '"B.IOT %[Vec], mask=1111\\n" ".if %c[HasScaleA]\\n" '
-            '"B.IOT %[ScaleVec], mask=1111\\n" ".endif\\n" '
-            '"B.IOT %[Mtx], mask=1111\\n" ".if %c[HasScaleB]\\n" '
-            '"B.IOT %[ScaleMtx], mask=1111\\n"',
+            '"B.IOT %[Vec]\\n" ".if %c[HasScaleA]\\n" '
+            '"B.IOT %[ScaleVec]\\n" ".endif\\n" '
+            '"B.IOT %[Mtx]\\n" ".if %c[HasScaleB]\\n" '
+            '"B.IOT %[ScaleMtx]\\n"',
             self.header,
         )
         self.assertIn("PTO_MATMUL_COMMON_INPUTS(Dst, Vec, Mtx", self.header)
@@ -881,10 +877,10 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         # ScaleMask 3 has all scale operands at compile time, so every adjacent
         # Local primary/scale pair must use the architectural 2-source B.IOT.
         for packed_source in (
-            '"B.IOT %[A], %[ScaleA], mask=1111\\n"',
-            '"B.IOT %[B], %[ScaleB], mask=1111\\n"',
-            '"B.IOT %[Vec], %[ScaleVec], mask=1111\\n"',
-            '"B.IOT %[Mtx], %[ScaleMtx], mask=1111\\n"',
+            '"B.IOT %[A], %[ScaleA]\\n"',
+            '"B.IOT %[B], %[ScaleB]\\n"',
+            '"B.IOT %[Vec], %[ScaleVec]\\n"',
+            '"B.IOT %[Mtx], %[ScaleMtx]\\n"',
         ):
             self.assertIn(packed_source, self.header)
 
@@ -911,7 +907,7 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         # the ISA does not define a two-source B.IOS encoding.
         self.assertNotRegex(self.header, r'"B\.IOS[^"\\n]*,\s*%S\[')
         self.assertIn(
-            '"B.IOS %S[SharedB], mask=1111\\n" "B.IOS %S[ScaleB], mask=1111\\n"',
+            '"B.IOS %S[SharedB]\\n" "B.IOS %S[ScaleB]\\n"',
             self.header,
         )
         fixture = (ROOT / "test" / "tileop_api" / "src" /
@@ -1009,12 +1005,12 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         )
         self.assertIn('"BSTART.CUBE " OPCODE ", %D[DataTypeA]\\n"', self.header)
 
-    def test_pe_mode_rejects_unassigned_masks(self) -> None:
+    def test_legacy_pe_mode_helpers_are_removed(self) -> None:
         type_header = (ROOT / "include" / "jcore" / "type.hpp").read_text(
             encoding="utf-8"
         )
-        self.assertIn("is_valid_pe_mask", type_header)
-        self.assertIn("pe_mode_from_mask", type_header)
+        self.assertNotIn("is_valid_pe_mask", type_header)
+        self.assertNotIn("pe_mode_from_mask", type_header)
         self.assertNotIn("PEMask > 0 && PEMask < 16", self.header)
 
     def test_fp6_cube_cell_instantiation_uses_byte_carriers(self) -> None:
@@ -1101,8 +1097,8 @@ int main() { return sizeof(E3M2) + sizeof(E2M3); }
         # ReplacementTile+last -> Dst; byte-displacement indices make B.IOR
         # base-only in PTO-ISA 0.58.7.
         body = self.header[self.header.index("void MGATHER_CAS"):]
-        self.assertRegex(body, r"B\.IOT %\[Idx\], %\[Exp\], mask=1111\\n")
-        self.assertRegex(body, r"B\.IOT %\[Rep\], mask=1111, last, ->%\[Dst\]")
+        self.assertRegex(body, r"B\.IOT %\[Idx\], %\[Exp\]\\n")
+        self.assertRegex(body, r"B\.IOT %\[Rep\], last, ->%\[Dst\]")
         self.assertRegex(body, r"B\.IOR \[%\[Base\]\], \[\]")
         self.assertNotIn("%[Stride]", body)
 
@@ -1110,7 +1106,7 @@ int main() { return sizeof(E3M2) + sizeof(E2M3); }
         self.assertIn('"BSTART.TIMG2COL %D[DataType]', self.header)
         self.assertRegex(self.header, r'B\.IOR \[%\[GMBase\], zero, zero\], \[\]')
         self.assertRegex(self.header, r'B\.IOR \[%\[Param0\], %\[Param1\], %\[Param2\]\], \[\]')
-        self.assertRegex(self.header, r'B\.IOT mask=1111, last, ->%\[Dst\]')
+        self.assertRegex(self.header, r'B\.IOT last, ->%\[Dst\]')
 
     def test_timg2col_parameter_words_follow_pto_0586_layout(self) -> None:
         tile_header = PTO_TILE.read_text(encoding="utf-8")

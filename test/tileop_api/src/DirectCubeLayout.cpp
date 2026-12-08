@@ -77,15 +77,15 @@ __attribute__((noinline)) void tcvt_matrix_m16(MatrixM16Fp16 &dst,
 
 // --- 3. GMOV same-layout peer copies ---
 __attribute__((noinline)) void gmov_rowmajor(RowMajorVec &d, RowMajorVec &s) {
-  GMOV<15>(d, 0, s);
+  GMOV(d, 0, s);
 }
 
 __attribute__((noinline)) void gmov_cube_m16(CubeM16Vec &d, CubeM16Vec &s) {
-  GMOV<15>(d, 0, s);
+  GMOV(d, 0, s);
 }
 
 __attribute__((noinline)) void gmov_cube_m32(CubeM32Vec &d, CubeM32Vec &s) {
-  GMOV<15>(d, 0, s);
+  GMOV(d, 0, s);
 }
 
 // --- 3a. reduce/expand (SFU) selects the operand layout too ---

@@ -22,9 +22,9 @@ class PTO0585LayoutInterfaceTest(unittest.TestCase):
             self.assertIn(f'"BSTART.TEPL {selector},', HEADER)
 
     def test_operand_schemas(self):
-        self.assertIn('"B.IOT %[Src0], %[Src1], mask=1111\\n"', HEADER)
+        self.assertIn('"B.IOT %[Src0], %[Src1]\\n"', HEADER)
         self.assertIn(
-            '"B.IOT %[Indices], mask=1111, last, ->%[Dst]<%Z[Size]>\\n"',
+            '"B.IOT %[Indices], last, ->%[Dst]<%Z[Size]>\\n"',
             HEADER,
         )
         # TPACK has three compile-time-distinct templates (plain, INIT, and
@@ -33,7 +33,7 @@ class PTO0585LayoutInterfaceTest(unittest.TestCase):
         self.assertIn('"B.IOR [%[Gpr0],%[Gpr1],%[Gpr2]],[]\\n"', HEADER)
         self.assertIn('"B.IOR [%[Gpr3]],[]\\n"', HEADER)
         self.assertIn(
-            '"B.IOT mask=1111, last, ->%[Dst]<%Z[Size]>\\n"', HEADER
+            '"B.IOT last, ->%[Dst]<%Z[Size]>\\n"', HEADER
         )
 
     def test_usage_documentation(self):

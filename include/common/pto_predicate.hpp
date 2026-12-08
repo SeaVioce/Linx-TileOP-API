@@ -158,7 +158,7 @@ compare_scalar(Basis &source, typename Basis::DType scalar) {
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
-      "B.IOT %[Source], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+      "B.IOT %[Source], last, ->%[Result]<%Z[Size]>\n"
       "B.IOR [%[Scalar]], []\n"
       : [Result] "=Tr"(result.Carrier)
       : [Source] "Tr"(source.data()), [Scalar] "r"(scalar),
@@ -210,8 +210,8 @@ scatter(Global &destination, const Index &offsets, const Value &values,
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
-      "B.IOT %[Values], %[Offsets], mask=1111\n"
-      "B.IOT %[Predicate], mask=1111, last\n"
+      "B.IOT %[Values], %[Offsets]\n"
+      "B.IOT %[Predicate], last\n"
       "B.IOR [%[Base]], []\n"
       :
       : [Values] "Tr"(values.data()), [Offsets] "Tr"(offsets.data()),
@@ -237,8 +237,8 @@ scatter(Global &destination, const Index &offsets, const Value &values,
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
-      "B.IOT %[Values], %[Offsets], mask=1111\n"
-      "B.IOT %[Predicate], mask=1111, last\n"
+      "B.IOT %[Values], %[Offsets]\n"
+      "B.IOT %[Predicate], last\n"
       "B.IOR [%[Base],%[RangeMin],%[RangeMax]], []\n"
       :
       : [Values] "Tr"(values.data()), [Offsets] "Tr"(offsets.data()),
@@ -292,7 +292,7 @@ subview(const Predicate<Basis> &source)
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
-      "B.IOT %[Source], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+      "B.IOT %[Source], last, ->%[Result]<%Z[Size]>\n"
       "B.SUBVIEW 0, zero, %c[Offset], %c[Size]\n"
       : [Result] "=&Tr"(result.Carrier)
       : [Source] "Tr"(source.Carrier), [Offset] "i"(OffsetCells),
@@ -329,7 +329,7 @@ concatenate(const Predicate<Left> &left, const Predicate<Right> &right)
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[Columns], ->LB2\n"
-      "B.IOT %[Left], %[Left], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+      "B.IOT %[Left], %[Left], last, ->%[Result]<%Z[Size]>\n"
       "B.ASSEMBLE %c[Init], %c[Last], zero, 0, %c[WriterSize]\n"
       : [Result] "=&Tr"(result.Carrier)
       : [Left] "Tr"(left.Carrier),
@@ -344,8 +344,8 @@ concatenate(const Predicate<Left> &left, const Predicate<Right> &right)
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[Columns], ->LB2\n"
-      "B.IOT %[Right], %[Right], mask=1111, last\n"
-      "B.IOT %[Parent], mask=1111\n"
+      "B.IOT %[Right], %[Right], last\n"
+      "B.IOT %[Parent]\n"
       "B.ASSEMBLE %c[Init], %c[Last], zero, %c[Offset], %c[WriterSize]\n"
       :
       : [Parent] "Tr"(result.Carrier), [Right] "Tr"(right.Carrier),
@@ -379,7 +379,7 @@ logical(const Predicate<Left> &left, const Predicate<Right> &right)
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
-      "B.IOT %[Left], %[Right], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+      "B.IOT %[Left], %[Right], last, ->%[Result]<%Z[Size]>\n"
       : [Result] "=Tr"(result.Carrier)
       : [Left] "Tr"(left.Carrier), [Right] "Tr"(right.Carrier),
         [Operation] "i"(Operation),
@@ -432,7 +432,7 @@ logical_numeric(const Predicate<Basis> &active, const Numeric &numeric)
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
-      "B.IOT %[Predicate], %[Numeric], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+      "B.IOT %[Predicate], %[Numeric], last, ->%[Result]<%Z[Size]>\n"
       : [Result] "=Tr"(result.data())
       : [Predicate] "Tr"(active.Carrier), [Numeric] "Tr"(numeric.data()),
         [Operation] "i"(Operation),
@@ -468,7 +468,7 @@ select_scalar(Value &destination, const Predicate<Basis> &active,
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
-      "B.IOT %[Predicate], %[True], mask=1111, last, ->%[Result]<%Z[Size]>\n"
+      "B.IOT %[Predicate], %[True], last, ->%[Result]<%Z[Size]>\n"
       "B.IOR [%[Scalar]], []\n"
       : [Result] "=Tr"(destination.data())
       : [Predicate] "Tr"(active.Carrier), [True] "Tr"(when_true.data()),

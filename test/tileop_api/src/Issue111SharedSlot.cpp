@@ -15,8 +15,8 @@ using GM = global_tensor<float, RowMajor<64, 32>>;
 __attribute__((noinline)) void issue111_shared_slots(Acc &dst, GM &src,
                                                        TIMG2COLParams image,
                                                        WeightTLOADParams weight) {
-  TIMG2COL_SPART_SLOT<DN2ND, SlotA::Slot, 1, SharedA>(src, image);
-  TLOAD_SLOT<OIHW2NK, SlotB::Slot, 1, SharedB>(src, weight);
+  TIMG2COL_SPART_SLOT<DN2ND, SlotA::Slot, SharedA>(src, image);
+  TLOAD_SLOT<OIHW2NK, SlotB::Slot, SharedB>(src, weight);
   TMATMUL_SLOT<Acc, SlotA::Slot, SlotA, SlotB::Slot, SlotB>(dst);
 }
 

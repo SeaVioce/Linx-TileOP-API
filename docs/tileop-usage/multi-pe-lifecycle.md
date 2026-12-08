@@ -70,15 +70,11 @@ scoped store/copy/atomic 接口逐次选择共享域，随后满足启动发布�
 
 ## 3. 协作加载与 Shared publication
 
-启动屏障只发布启动前已经完成的共享准备。后续数据加载要使用对应 Tile 操作的参与集合、allocation mask、布局和 generation 生命周期。
+同一 Core 的 PE 共享 S0–S63。启动 PE 用 `SA_OPEN<Slot>(expected)` 建立一代，并在其他 PE 绑定前完成交接。每条成功的生产操作贡献一次。单个 PE 可以生产不同分片。分片由 CELL 偏移和 writer extent 表达；计数达到预期值、数据和覆盖都完整之后，才允许消费者读取这一代。
 
-- 普通 `TLOAD` 的 Local 输出属于对应 PE 的 Local Tile。各 PE 根据 ID 分配互不冲突的 GM 范围，再执行自己的加载、计算和存储。
-- Shared 输出是 Core 私有的持久 descriptor/payload。多 PE 协作加载必须依照该操作支持的 mask 及分片规则；mask 表示操作参与，不能改变 `SYNC.CORE` 的四 PE 成员集合。
-- 显式 range assembly 使用 `INIT/MIDDLE/LAST` 生命周期。writer 写入合法、不重叠的范围，最后的 `LAST` 原子发布完整 generation；尚未发布的 candidate 不能被消费者读取。
-- 普通卷积权重转换 `TLOAD<OHWI2NK/OIHW2NK>` 默认单 bit mask，不带 assemble carrier 时不能仅把 mask 改成多 bit 来实现协作。
-- cooperative matrix 输入必须满足完整 allocation/initialized mask `1111`、descriptor 已发布且 payload 定义完整的要求。
+例如 `SharedTileSlot<0, MatrixA>` 的两个生产者可各调用一次 `TLOAD_SLOT<SlotA, halfRows>(src, dstCell)`，另一个槽 B 由一次 `TLOAD_SLOT<SlotB>(src)` 完成。Group MATMUL 绑定两代数据，各 PE 依照 `group_M` 与自己的 PE ID 写出对应行。晚到的消费者可以读取仍然开放的已发布代。软件确认全部使用者用毕后，启动 PE 执行 `SA_CLOSE<Slot>()`，排空后可再次使用这个 ID。
 
-详见 [TLOAD](tlsu/load-store-move/TLOAD.md)、[B.SUBVIEW / B.ASSEMBLE](b-subview-b-assemble.md)、[Local 与 Shared](concepts/local-and-shared-tile.md)。`SYNC_CORE()` 不创建 Shared descriptor，也不能替代 LAST publication 或把部分初始化的 Shared 变成完整输入。
+Group `TGATHER(slot, local, dstCell)` 将本 PE 的分片写入 Shared。`TSCATTER(local, slot, srcCell)` 将已发布的 Shared 分片读至 Local。普通索引选行的重载仍以 Local index Tile 为参数。
 
 ## 4. 计算阶段的同步
 

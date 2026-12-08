@@ -157,7 +157,7 @@ class NativeLowering(unittest.TestCase):
         self.assertEqual(len(init_calls), 8)
         self.assertEqual(len(continuation_calls), 14)
         for line in continuation_calls:
-            self.assertRegex(line, r'B\.IOT \$0, mask=1111, last')
+            self.assertRegex(line, r'B\.IOT \$0, last')
             self.assertNotIn('->', line.split('B.IOT')[1].split('B.ASSEMBLE')[0])
             self.assertNotRegex(line, r'"[=+]')
         dumped = subprocess.run([
@@ -201,7 +201,7 @@ class NativeLowering(unittest.TestCase):
                 self.assertEqual(modifiers, [
                     (int(i == 0), int(i == count - 1), 0, offsets[i], sizes[i])
                     for i in range(count)])
-                self.assertEqual(len(re.findall(r'B\.IOT\s+t#1(?:\.reuse)?, mask=1111, last', text)), count)
+                self.assertEqual(len(re.findall(r'B\.IOT\s+t#1(?:\.reuse)?, last', text)), count)
                 store = re.split(r'BSTART\.TSTORE\s+', text)[1]
                 self.assertRegex(store, rf'(?:C\.B\.DIMI\s+{cols},|B\.DIM\s+zero, {cols},)\s*->lb0')
                 # The constant is materialized just before TSTORE, and its
@@ -214,7 +214,7 @@ class NativeLowering(unittest.TestCase):
         self.assertEqual([size for _, size in bindings], ['512B', '256B'])
         parent_queue, temporary_queue = (queue for queue, _ in bindings)
         parent_depth = 1 + int(temporary_queue == parent_queue)
-        references = re.findall(r'B\.IOT\s+([tu]#\d+)(?:\.reuse)?, mask=1111, last', interleaved)
+        references = re.findall(r'B\.IOT\s+([tu]#\d+)(?:\.reuse)?, last', interleaved)
         self.assertEqual(references, [f'{parent_queue}#{parent_depth}',
                                       f'{parent_queue}#{parent_depth}',
                                       f'{temporary_queue}#1'])

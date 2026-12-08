@@ -40,16 +40,6 @@ inline constexpr int local_layout_code_v =
   ".elseif %c[ElemLayout] == 31\nB.DATR CUBE_M16, Zero\n"                    \
   ".endif\n"
 
-#define PTO_PE_MASK_ASM(PREFIX, SUFFIX)                                      \
-  ".if %c[PEMask] == 0\n" PREFIX "0000" SUFFIX \
-  ".elseif %c[PEMask] == 1\n" PREFIX "0001" SUFFIX                              \
-  ".elseif %c[PEMask] == 2\n" PREFIX "0010" SUFFIX                          \
-  ".elseif %c[PEMask] == 4\n" PREFIX "0100" SUFFIX                          \
-  ".elseif %c[PEMask] == 8\n" PREFIX "1000" SUFFIX                          \
-  ".elseif %c[PEMask] == 12\n" PREFIX "1100" SUFFIX                        \
-  ".elseif %c[PEMask] == 14\n" PREFIX "1110" SUFFIX                        \
-  ".elseif %c[PEMask] == 15\n" PREFIX "1111" SUFFIX                        \
-  ".endif\n"
 
 namespace region {
 
@@ -381,17 +371,14 @@ private:
 };
 
 
-template <typename SubTile, unsigned ParticipantMask = 15>
+template <typename SubTile>
 class TileArrayOutputRef;
 
-template <typename SubTile, int Rows, int Cols, unsigned ParticipantMask = 15>
+template <typename SubTile, int Rows, int Cols>
 class TileArray {
 public:
   static_assert(Rows > 0 && Cols > 0,
                 "TileArray extents must be positive");
-  static_assert(is_valid_pe_mask(ParticipantMask) && ParticipantMask != 0,
-                "TileArray ParticipantMask must be a nonzero native PE mask");
-  static constexpr unsigned participant_mask = ParticipantMask;
   using SubTileType = SubTile;
   static constexpr int rows = Rows;
   static constexpr int cols = Cols;
@@ -446,7 +433,7 @@ public:
     __attribute__((always_inline)) Row(TileArray &array, int row)
         : array_(&array), row_(row) {}
 
-    __attribute__((always_inline)) TileArrayOutputRef<SubTile, ParticipantMask>
+    __attribute__((always_inline)) TileArrayOutputRef<SubTile>
     operator[](int col) {
       return array_->makeOutputRef(row_, col);
     }
@@ -460,19 +447,18 @@ public:
   __attribute__((always_inline)) Row row(int row) { return Row(*this, row); }
 
 private:
-  __attribute__((always_inline)) TileArrayOutputRef<SubTile, ParticipantMask>
+  __attribute__((always_inline)) TileArrayOutputRef<SubTile>
   makeOutputRef(int row, int col) {
-    return TileArrayOutputRef<SubTile, ParticipantMask>(data_, row, col, Cols,
+    return TileArrayOutputRef<SubTile>(data_, row, col, Cols,
                                        Rows * Cols, ParentSizeCode);
   }
   ParentCarrier data_;
 };
 
-template <typename SubTile, unsigned ParticipantMask>
+template <typename SubTile>
 class TileArrayOutputRef {
 public:
   using SubTileType = SubTile;
-  static constexpr unsigned participant_mask = ParticipantMask;
 
   template <typename, int, int, unsigned>
   friend class TileArray;
@@ -562,11 +548,11 @@ template <typename Parent, typename SubTile, int Rows, int Cols>
 using BorrowedTileArray =
     region::BorrowedTileArray<Parent, SubTile, Rows, Cols>;
 
-template <typename SubTile, int Rows, int Cols, unsigned ParticipantMask = 15>
-using TileArray = region::TileArray<SubTile, Rows, Cols, ParticipantMask>;
+template <typename SubTile, int Rows, int Cols>
+using TileArray = region::TileArray<SubTile, Rows, Cols>;
 
-template <typename SubTile, unsigned ParticipantMask = 15>
-using TileArrayOutputRef = region::TileArrayOutputRef<SubTile, ParticipantMask>;
+template <typename SubTile>
+using TileArrayOutputRef = region::TileArrayOutputRef<SubTile>;
 
 template <typename T>
 struct is_subtile_view : std::false_type {};
@@ -603,8 +589,8 @@ concept is_reduction_prefix_view_v = is_reduction_prefix_view<T>::value;
 
 template <typename T>
 struct is_tile_array_output_ref : std::false_type {};
-template <typename SubTile, unsigned ParticipantMask>
-struct is_tile_array_output_ref<region::TileArrayOutputRef<SubTile, ParticipantMask>>
+template <typename SubTile>
+struct is_tile_array_output_ref<region::TileArrayOutputRef<SubTile>>
     : std::true_type {};
 template <typename T>
 inline constexpr bool is_tile_array_output_ref_v =
@@ -683,10 +669,9 @@ auto TPARTVIEW(Parent &parent, std::size_t valid_elements) {
 template <typename TileType>
 void TPARTELEMENT(TileType &) = delete;
 
-template <typename Parent, typename SubTile, int Rows, int Cols,
-          unsigned ParticipantMask>
+template <typename Parent, typename SubTile, int Rows, int Cols>
 __attribute__((always_inline))
-auto TASSEMBLY(region::TileArray<SubTile, Rows, Cols, ParticipantMask> &&array) -> Parent {
+auto TASSEMBLY(region::TileArray<SubTile, Rows, Cols> &&array) -> Parent {
   static_assert(std::is_same_v<typename Parent::DType,
                                typename SubTile::DType>,
                 "TASSEMBLY parent and fragment dtypes must match");
@@ -709,7 +694,7 @@ auto TASSEMBLY(region::TileArray<SubTile, Rows, Cols, ParticipantMask> &&array) 
 #ifdef __linx
   static_assert(std::is_same_v<typename Parent::TileDType,
                                typename region::TileArray<SubTile, Rows,
-                                                          Cols, ParticipantMask>::ParentCarrier>,
+                                                          Cols>::ParentCarrier>,
                 "TASSEMBLY parent and TileArray carriers must match");
   // Closing an assembly forwards the register value. Passing the aggregate
   // carrier through assignData can materialize a byte copy in scalar memory,

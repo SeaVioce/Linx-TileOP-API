@@ -13,14 +13,14 @@ using Parent16 = SharedTile<Tile<Location::Left, uint16_t, 64, 64>>;
 // Distinct Local inputs may contain any payload; conversion is bitwise.
 extern "C" void shared_nd_singleton_m32(M32 &dst, M32 &input) {
   ND32 shared;
-  TMOV<8>(shared, input);
-  TMOV<8>(dst, shared);
+  TMOV(shared, input);
+  TMOV(dst, shared);
 }
 
 extern "C" void shared_nd_singleton_m16(M16 &dst, M16 &input) {
   ND16 shared;
-  TMOV_CUBE_TO_SHARED_ND<8>(shared, input);
-  TMOV_SHARED_ND_TO_CUBE<8>(dst, shared);
+  TMOV_CUBE_TO_SHARED_ND(shared, input);
+  TMOV_SHARED_ND_TO_CUBE(dst, shared);
 }
 
 extern "C" void shared_nd_four_pe_m32(M32 &dst, M32 &input,
@@ -59,9 +59,9 @@ using TailND = SharedTile<Tile<Location::Vec, uint32_t, 32, 4,
 using TailOutput = VecTileM32<uint32_t, 32, 4, DYNAMIC, DYNAMIC>;
 extern "C" void shared_nd_dynamic_tail(TailOutput &dst, TailInput &input) {
   TailND shared;
-  TMOV_CUBE_TO_SHARED_ND<8>(shared, input);
+  TMOV_CUBE_TO_SHARED_ND(shared, input);
   auto view = range::shared_nd_subview<4>(shared);
-  TMOV_SHARED_ND_TO_CUBE<8>(dst, view);
+  TMOV_SHARED_ND_TO_CUBE(dst, view);
 }
 
 using Packed = VecTileM16<__uint4x2, 16, 32, 11, 17>;
@@ -69,16 +69,16 @@ using PackedND = SharedTile<Tile<Location::Vec, __uint4x2, 16, 32,
                                    BLayout::RowMajor, 11, 17>>;
 extern "C" void shared_nd_packed_tail(Packed &dst, Packed &input) {
   PackedND shared;
-  TMOV_CUBE_TO_SHARED_ND<8>(shared, input);
-  TMOV_SHARED_ND_TO_CUBE<8>(dst, shared);
+  TMOV_CUBE_TO_SHARED_ND(shared, input);
+  TMOV_SHARED_ND_TO_CUBE(dst, shared);
 }
 
 using B64 = VecTileM32<uint64_t, 32, 1>;
 using B64ND = SharedTile<Tile<Location::Vec, uint64_t, 32, 1>>;
 extern "C" void shared_nd_b64(B64 &dst, B64 &input) {
   B64ND shared;
-  TMOV_CUBE_TO_SHARED_ND<8>(shared, input);
-  TMOV_SHARED_ND_TO_CUBE<8>(dst, shared);
+  TMOV_CUBE_TO_SHARED_ND(shared, input);
+  TMOV_SHARED_ND_TO_CUBE(dst, shared);
 }
 
 extern "C" void shared_nd_static_offset(M32 &dst, M32 &input) {
@@ -99,5 +99,5 @@ extern "C" void shared_nd_zero(M32 &dst) {
   // No source allocation, handle read, GPR offset check or metadata update.
   Parent32 unavailable;
   auto view = range::shared_nd_subview<32>(unavailable, ~uintptr_t{0});
-  TMOV_SHARED_ND_TO_CUBE<0>(dst, view);
+  TMOV_SHARED_ND_TO_CUBE(dst, view);
 }

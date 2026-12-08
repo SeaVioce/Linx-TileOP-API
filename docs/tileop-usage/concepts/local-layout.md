@@ -109,7 +109,7 @@ GMOV 允许 Local RowMajor、CUBE_M16、CUBE_M32 三种同布局 peer 拷贝，�
 using M32 = VecTileM32<float, 32, 32>;
 
 void copy(M32 &dst, M32 &src, uint64_t peer_tid) {
-  GMOV<15>(dst, peer_tid, src);   // BSTART.GMOV FP32 + B.DATR CUBE_M32, Zero
+  GMOV(dst, peer_tid, src);   // BSTART.GMOV FP32 + B.DATR CUBE_M32, Zero
 }
 ```
 

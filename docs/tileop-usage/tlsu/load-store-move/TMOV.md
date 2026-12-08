@@ -95,12 +95,12 @@ source `B.IOT`。
 ```cpp
 // PEMask 默认 15。完整 parent 形式可由多个 PE 读取同一个完整源；
 // 每个参与 PE 都分配一个独立 Local 目标，不按 PE identity 自动切片。
-TMOV_SHARED_ND_TO_CUBE<PEMask>(dst_cube, shared_nd);
+TMOV_SHARED_ND_TO_CUBE(dst_cube, shared_nd);
 
 // 长度、立即数偏移、运行时 base 全部以 128B 为单位。
 auto view = range::shared_nd_subview<LengthUnits, OffsetUnits>(shared_nd,
                                                               base_units);
-TMOV_SHARED_ND_TO_CUBE<PEMask>(dst_cube, view);
+TMOV_SHARED_ND_TO_CUBE(dst_cube, view);
 // 省略 base_units 使用 zero register，可直接传递临时 view。
 ```
 
@@ -195,9 +195,9 @@ using ND = SharedTile<Tile<Location::Vec, uint8_t, 32, 128>>;
 
 void roundtrip(Cube &dst, Cube &src) {
   ND shared;
-  TMOV_CUBE_TO_SHARED_ND<8>(shared, src);
+  TMOV_CUBE_TO_SHARED_ND(shared, src);
   // 显式 mask=1000 选择 PE0；Shared handle 保持在本函数内。
-  TMOV_SHARED_ND_TO_CUBE<8>(dst, shared);
+  TMOV_SHARED_ND_TO_CUBE(dst, shared);
 }
 ```
 

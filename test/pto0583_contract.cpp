@@ -2,24 +2,6 @@
 
 using namespace pto;
 
-static_assert(is_valid_pe_mask(0));
-static_assert(is_valid_pe_mask(1));
-static_assert(is_valid_pe_mask(2));
-static_assert(is_valid_pe_mask(4));
-static_assert(is_valid_pe_mask(8));
-static_assert(is_valid_pe_mask(12));
-static_assert(is_valid_pe_mask(14));
-static_assert(is_valid_pe_mask(15));
-static_assert(!is_valid_pe_mask(3));
-static_assert(!is_valid_pe_mask(5));
-static_assert(pe_mode_from_mask(15) == 7);
-static_assert(is_valid_gmov_pe_mask(3));
-static_assert(is_valid_gmov_pe_mask(5));
-static_assert(is_valid_gmov_pe_mask(10));
-static_assert(is_valid_gmov_pe_mask(13));
-static_assert(is_valid_gmov_pe_mask(15));
-static_assert(!is_valid_gmov_pe_mask(0));
-static_assert(!is_valid_gmov_pe_mask(16));
 
 static_assert(!is_gmov_type_code(__type_fp64));
 static_assert(is_gmov_type_code(__type_fp32));

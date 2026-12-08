@@ -45,7 +45,7 @@ __attribute__((noinline)) void cooperative_forms(CubeM16 &source,
 
 __attribute__((noinline)) void singleton_form(CubeM32 &source) {
   SingletonND dst;
-  TMOV_CUBE_TO_SHARED_ND<1>(dst, source);
+  TMOV_CUBE_TO_SHARED_ND(dst, source);
 }
 
 // Both writers have three valid columns in four physical columns. The
@@ -54,8 +54,8 @@ __attribute__((noinline)) void partial_valid_shape(PartialGM &gm,
                                                    PartialCube &source) {
   PartialParent parent;
   auto init = range::assemble<4, 0>(parent);
-  TMOV_CUBE_TO_SHARED_ND<1>(init, source);
+  TMOV_CUBE_TO_SHARED_ND(init, source);
   auto last = range::assemble_last<4, 4>(parent);
-  TMOV_CUBE_TO_SHARED_ND<1>(last, source);
-  TSTORE_ATOMIC_ADD<1>(gm, parent);
+  TMOV_CUBE_TO_SHARED_ND(last, source);
+  TSTORE_ATOMIC_ADD(gm, parent);
 }
