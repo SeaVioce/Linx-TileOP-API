@@ -1354,12 +1354,14 @@ public:
   int RowMaskInternal;
   int ColMaskInternal;
 
-  template <typename TileLike>
-  __attribute__((always_inline)) void SetValidShape(const TileLike &source) {
-    const int rows = source.GetValidRow();
-    const int columns = source.GetValidCol();
+  __attribute__((always_inline)) void SetValidShape(int rows, int columns) {
     if constexpr (ValidRow == DYNAMIC) RowMaskInternal = rows;
     if constexpr (ValidCol == DYNAMIC) ColMaskInternal = columns;
+  }
+
+  template <typename TileLike>
+  __attribute__((always_inline)) void SetValidShape(const TileLike &source) {
+    SetValidShape(source.GetValidRow(), source.GetValidCol());
   }
 
   template <int RowMask = ValidRow>
@@ -1384,7 +1386,19 @@ public:
     return ColMaskInternal;
   }
 
-  void assignData(TileDType data) { data_ = data; }
+  __attribute__((always_inline)) void assignData(const TileDType &data) {
+#ifdef __linx
+    if constexpr (std::is_array_v<TileRegisterType>) {
+      // The host shim stores the register in a C++ array.
+      data_ = data;
+    } else {
+      // Preserve the native Tile register value through assignment.
+      this->data() = data.Register;
+    }
+#else
+    data_ = data;
+#endif
+  }
 
   TileDType data_;
 };
@@ -2548,6 +2562,10 @@ public:
   // exposed for const sources; the non-const path keeps the same carrier.
   __attribute__((always_inline)) decltype(auto) data() { return SourceValue.data(); }
   __attribute__((always_inline)) decltype(auto) data() const { return SourceValue.data(); }
+
+  __attribute__((always_inline)) void SetValidShape(int rows, int columns) {
+    SourceValue.SetValidShape(rows, columns);
+  }
 
   template <typename TileLike>
   __attribute__((always_inline)) void SetValidShape(const TileLike &source) {

@@ -35,18 +35,6 @@ class PRGateCacheOrderTest(unittest.TestCase):
         self.assertNotIn("  automerge:", workflow)
         self.assertNotIn("pull-requests: write", workflow)
 
-    def test_element_objects_enable_generic_lowering_only(self):
-        compile_all = (ROOT / "test/tileop_api/compile.all").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn('if [[ "$testcase" == Element* ]]', compile_all)
-        self.assertIn("-linxv5-enable-generic-element=true", compile_all)
-        self.assertNotIn(
-            'CC_OPTS="${CC_OPTS:-} -resource-dir $RESOURCE_OVERLAY '
-            '-mllvm -linxv5-enable-generic-element=true"',
-            compile_all,
-        )
-
     def test_candidate_overlay_happens_after_clean_cache_save(self):
         workflow = SHARED_ACTION.read_text(encoding="utf-8")
         workflow = "\n".join("  " + line for line in workflow.splitlines())
@@ -111,19 +99,23 @@ class PRGateCacheOrderTest(unittest.TestCase):
 
     def test_gate_requires_compile_success_without_model_dependency(self):
         workflow = WORKFLOW.read_text()
-        gate = workflow.split('  gate:\n', 1)[1]
-        self.assertIn('needs: compile', gate)
+        gate = workflow.split('  gate:\n', 1)[1].split('\n  scalar-cvt-capability:', 1)[0]
+        self.assertIn('needs: [compile, scalar-cvt-capability]', gate)
         self.assertIn('if: always()', gate)
         self.assertNotIn('SuperScalarModel', workflow)
         self.assertNotIn('SSM_READ_TOKEN', workflow)
         self.assertNotIn('needs.multi-pe', workflow)
         script = gate.split('        run: |\n', 1)[1]
-        for status in ('success', 'failure', 'cancelled', 'skipped'):
-            with self.subTest(status=status):
-                result = subprocess.run(
-                    ['bash', '-e', '-c', script],
-                    env=dict(os.environ, COMPILE_RESULT=status))
-                self.assertEqual(result.returncode == 0, status == 'success')
+        statuses = ('success', 'failure', 'cancelled', 'skipped')
+        for compile_status in statuses:
+            for capability_status in statuses:
+                with self.subTest(compile=compile_status, capability=capability_status):
+                    result = subprocess.run(
+                        ['bash', '-e', '-c', script],
+                        env=dict(os.environ, COMPILE_RESULT=compile_status,
+                                 CAPABILITY_RESULT=capability_status))
+                    self.assertEqual(result.returncode == 0,
+                                     compile_status == capability_status == 'success')
         build = workflow_run_block('Build toolchain on cache miss')
         self.assertNotIn('retrying', build)
         self.assertNotIn('rm -rf', build)

@@ -3,6 +3,7 @@
 
 #include "common/pto_tile.hpp"
 #include "common/pto_local_cube_assembly.hpp"
+#include "common/pto_rounding.hpp"
 
 #include <cassert>
 #include <cstddef>
@@ -11,20 +12,6 @@
 #include <utility>
 
 namespace pto {
-
-// Rounding-mode selector used by standalone region inline-assembly helpers.
-// Keep this in the common region header because those helpers are intentionally
-// usable without including the larger jcore/template_asm.hpp header.
-enum LinxRMode {
-  LINX_RNONE = 0,
-  LINX_RNE = 1,
-  LINX_RTZ = 2,
-  LINX_RDN = 3,
-  LINX_RUP = 4,
-  LINX_RNA = 5,
-  LINX_RTO = 6,
-  LINX_RHB = 7,
-};
 
 // B.DATR.Layout codes for Local elementwise operands.
 // 29 selects CUBE_M32, 31 selects CUBE_M16, and 0 keeps the NORM default.
@@ -64,13 +51,6 @@ inline constexpr int local_layout_code_v =
   ".elseif %c[PEMask] == 15\n" PREFIX "1111" SUFFIX                        \
   ".endif\n"
 
-#if defined(__LINX_PTO_PE_DOMAIN__)
-#define PTO_PE_DOMAIN(Mask) \
-  __attribute__((annotate("pto.pe_domain", Mask), noinline))
-#else
-#define PTO_PE_DOMAIN(Mask) \
-  __attribute__((unavailable("PTO_PE_DOMAIN requires compiler support for __LINX_PTO_PE_DOMAIN__")))
-#endif
 namespace region {
 
 template <typename...>
@@ -698,271 +678,10 @@ auto TPARTVIEW(Parent &parent, std::size_t valid_elements) {
       parent, valid_elements);
 }
 
+// Retired source-language view. ElementTile remains an explicit Tile storage
+// profile; scalar indexing requires lowering in an upper-level compiler.
 template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 32 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          uint64_t>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=u64;rows=32;cols=1;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 32 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          int64_t>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=s64;rows=32;cols=1;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 32 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          uint32_t>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=u32;rows=32;cols=1;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 64 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          uint32_t>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=u32;rows=32;cols=2;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 64 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          int32_t>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=s32;rows=32;cols=2;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 64 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          __half>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=f16;rows=32;cols=2;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 64 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          uint16_t>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=u16;rows=32;cols=2;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 32 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          int32_t>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=s32;rows=32;cols=1;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_element_tile_v<TileType> &&
-           std::remove_cvref_t<TileType>::Numel == 32 &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          float>)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v1;dtype=f32;rows=32;cols=1;layout=cube_m32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-// Full-row NORM views expose the existing contiguous carrier directly. They
-// are not partitions and do not reinterpret NORM storage as CUBE_M32.  The v2
-// metadata keeps physical carrier geometry separate from the legal scalar
-// loop domain so a 128-column tail view never activates lanes 32..127.
-template <typename TileType>
-  requires(is_tile_data_v<TileType> &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          uint32_t> &&
-           std::remove_cvref_t<TileType>::Loc == Location::Vec &&
-           std::remove_cvref_t<TileType>::BFractal == BLayout::RowMajor &&
-           std::remove_cvref_t<TileType>::Rows == 1 &&
-           std::remove_cvref_t<TileType>::Cols == 128 &&
-           std::remove_cvref_t<TileType>::ValidRow == 1 &&
-           std::remove_cvref_t<TileType>::ValidCol == 128)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v2;dtype=u32;layout=norm;physical_rows=1;physical_cols=128;valid_rows=1;valid_cols=128")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_tile_data_v<TileType> &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          uint32_t> &&
-           std::remove_cvref_t<TileType>::Loc == Location::Vec &&
-           std::remove_cvref_t<TileType>::BFractal == BLayout::RowMajor &&
-           std::remove_cvref_t<TileType>::Rows == 1 &&
-           std::remove_cvref_t<TileType>::Cols == 128 &&
-           std::remove_cvref_t<TileType>::ValidRow == 1 &&
-           std::remove_cvref_t<TileType>::ValidCol == 32)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v2;dtype=u32;layout=norm;physical_rows=1;physical_cols=128;valid_rows=1;valid_cols=32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-template <typename TileType>
-  requires(is_tile_data_v<TileType> &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          uint32_t> &&
-           std::remove_cvref_t<TileType>::Loc == Location::Vec &&
-           std::remove_cvref_t<TileType>::BFractal == BLayout::RowMajor &&
-           std::remove_cvref_t<TileType>::Rows == 1 &&
-           std::remove_cvref_t<TileType>::Cols == 2048 &&
-           std::remove_cvref_t<TileType>::ValidRow == 1 &&
-           std::remove_cvref_t<TileType>::ValidCol == 2048)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v2;dtype=u32;layout=norm;physical_rows=1;physical_cols=2048;valid_rows=1;valid_cols=2048")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-  return tile.data();
-}
-
-// Exact FP32 NORM views used by scalar element loops over ordinary contiguous
-// RowMajor storage. The matrix profile exposes all 16x32 physical elements;
-// the row profile exposes one 1x32 Tile. Neither view changes layout or storage.
-template <typename TileType>
-  requires(is_tile_data_v<TileType> &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          float> &&
-           std::remove_cvref_t<TileType>::Loc == Location::Vec &&
-           std::remove_cvref_t<TileType>::BFractal == BLayout::RowMajor &&
-           std::remove_cvref_t<TileType>::SFractal == SLayout::NoneBox &&
-           std::remove_cvref_t<TileType>::Rows == 16 &&
-           std::remove_cvref_t<TileType>::Cols == 32 &&
-           std::remove_cvref_t<TileType>::ValidRow == 16 &&
-           std::remove_cvref_t<TileType>::ValidCol == 32)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v2;dtype=f32;layout=norm;physical_rows=16;physical_cols=32;valid_rows=16;valid_cols=32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-#ifdef __linx
-  using LogicalCarrier =
-      linx_tile_carrier<std::remove_cvref_t<TileType>::LogicalTileBytes, float>;
-  return reinterpret_cast<typename LogicalCarrier::RegisterType &>(tile.data());
-#else
-  return tile.data();
-#endif
-}
-
-template <typename TileType>
-  requires(is_tile_data_v<TileType> &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          float> &&
-           std::remove_cvref_t<TileType>::Loc == Location::Vec &&
-           std::remove_cvref_t<TileType>::BFractal == BLayout::RowMajor &&
-           std::remove_cvref_t<TileType>::SFractal == SLayout::NoneBox &&
-           std::remove_cvref_t<TileType>::Rows == 16 &&
-           std::remove_cvref_t<TileType>::Cols == 32 &&
-           std::remove_cvref_t<TileType>::ValidRow == 16 &&
-           std::remove_cvref_t<TileType>::ValidCol == 32)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v2;dtype=f32;layout=norm;physical_rows=16;physical_cols=32;valid_rows=16;valid_cols=32")))
-#endif
-decltype(auto) TPARTELEMENT(const TileType &tile) {
-#ifdef __linx
-  using LogicalCarrier =
-      linx_tile_carrier<std::remove_cvref_t<TileType>::LogicalTileBytes, float>;
-  return reinterpret_cast<const typename LogicalCarrier::RegisterType &>(
-      tile.data());
-#else
-  return tile.data();
-#endif
-}
-
-template <typename TileType>
-  requires(is_tile_data_v<TileType> &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          float> &&
-           std::remove_cvref_t<TileType>::Loc == Location::Vec &&
-           std::remove_cvref_t<TileType>::BFractal == BLayout::RowMajor &&
-           std::remove_cvref_t<TileType>::SFractal == SLayout::NoneBox &&
-           std::remove_cvref_t<TileType>::Rows == 1 &&
-           std::remove_cvref_t<TileType>::Cols == 32 &&
-           std::remove_cvref_t<TileType>::ValidRow == 1 &&
-           std::remove_cvref_t<TileType>::ValidCol == 32)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v2;dtype=f32;layout=norm;physical_rows=1;physical_cols=32;valid_rows=1;valid_cols=32")))
-#endif
-decltype(auto) TPARTELEMENT(TileType &tile) {
-#ifdef __linx
-  using LogicalCarrier =
-      linx_tile_carrier<std::remove_cvref_t<TileType>::LogicalTileBytes, float>;
-  return reinterpret_cast<typename LogicalCarrier::RegisterType &>(tile.data());
-#else
-  return tile.data();
-#endif
-}
-
-template <typename TileType>
-  requires(is_tile_data_v<TileType> &&
-           std::is_same_v<typename std::remove_cvref_t<TileType>::DType,
-                          float> &&
-           std::remove_cvref_t<TileType>::Loc == Location::Vec &&
-           std::remove_cvref_t<TileType>::BFractal == BLayout::RowMajor &&
-           std::remove_cvref_t<TileType>::SFractal == SLayout::NoneBox &&
-           std::remove_cvref_t<TileType>::Rows == 1 &&
-           std::remove_cvref_t<TileType>::Cols == 32 &&
-           std::remove_cvref_t<TileType>::ValidRow == 1 &&
-           std::remove_cvref_t<TileType>::ValidCol == 32)
-#if defined(__clang__) && defined(__linx)
-__attribute__((always_inline, annotate("pto.element.view:v2;dtype=f32;layout=norm;physical_rows=1;physical_cols=32;valid_rows=1;valid_cols=32")))
-#endif
-decltype(auto) TPARTELEMENT(const TileType &tile) {
-#ifdef __linx
-  using LogicalCarrier =
-      linx_tile_carrier<std::remove_cvref_t<TileType>::LogicalTileBytes, float>;
-  return reinterpret_cast<const typename LogicalCarrier::RegisterType &>(
-      tile.data());
-#else
-  return tile.data();
-#endif
-}
-
-
+void TPARTELEMENT(TileType &) = delete;
 
 template <typename Parent, typename SubTile, int Rows, int Cols,
           unsigned ParticipantMask>
@@ -992,7 +711,16 @@ auto TASSEMBLY(region::TileArray<SubTile, Rows, Cols, ParticipantMask> &&array) 
                                typename region::TileArray<SubTile, Rows,
                                                           Cols, ParticipantMask>::ParentCarrier>,
                 "TASSEMBLY parent and TileArray carriers must match");
-  result.assignData(array.carrier());
+  // Closing an assembly forwards the register value. Passing the aggregate
+  // carrier through assignData can materialize a byte copy in scalar memory,
+  // which also loses the writers' explicit PE mask.
+  if constexpr (std::is_array_v<
+                    std::remove_reference_t<decltype(result.data())>>) {
+    // The host type shim represents register storage as an ordinary array.
+    result.assignData(array.carrier());
+  } else {
+    result.data() = array.data();
+  }
 #endif
   return result;
 }

@@ -12,13 +12,17 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = (
-    'test_scalar_shareability', 'test_tsel_contract', 'test_pto059_gap_api',
+    'test_scalar_cvt', 'test_scalar_shareability', 'test_tsel_contract', 'test_pto059_gap_api',
     'test_pto_main_contract', 'test_indexed_tlsu_range', 'test_indexed_tlsu_offset_types',
     'test_issue312_bias_macro', 'test_issue314_row_expand_offset',
+    'test_issue323_ir_contract', 'test_issue323_local_timg2col_inline',
     'test_packed_bits', 'test_packed_bf16_numeric', 'test_issue325_legacy_simt',
-    'test_llvm138_narrow_tcmp', 'test_tcvt_select_regressions', 'test_predicate_adapters',
+    'test_llvm138_narrow_tcmp', 'test_tcvt_select_regressions',
+    'test_tcvt_assembly_carrier', 'test_predicate_adapters',
     'test_toolchain24_cube_layout', 'test_local_m32_tload_assembly',
-    'test_shared_nd_to_cube',
+    'test_shared_nd_to_cube', 'test_element_regions_removed',
+    'test_tile_array_participant_mask',
+    'test_static_matmul_shapes',
 )
 
 
@@ -35,7 +39,10 @@ def main():
         started = time.monotonic()
         with (output / (name + '.log')).open('w') as log:
             try:
-                process = subprocess.Popen(command, cwd=ROOT, stdout=log,
+                env = os.environ.copy()
+                if name == 'test_issue323_local_timg2col_inline':
+                    env.setdefault('LINX_TEST_OUTPUT_DIR', str(output / 'issue323'))
+                process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log,
                                            stderr=subprocess.STDOUT,
                                            start_new_session=True)
                 status = process.wait(timeout=900)
