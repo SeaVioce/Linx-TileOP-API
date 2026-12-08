@@ -43,7 +43,7 @@ void TEXPANDS(tile_shape &dst, typename tile_shape::DType s);
 - 使用 `CUBE_M32` 布局时，目标 Tile 的 `ValidRow` 不得超过 **32**。
 - CUBE 布局下目标 Tile 的物理 shape 和容量必须能够表示声明的 valid shape；物理几何由所选布局和容量规则推导。
 
-    操作数角色、数据类型组合、容量、PE mask 和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
+    操作数角色、数据类型组合、容量和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
 
 ### 有效区域与 padding
 
@@ -69,7 +69,7 @@ void TEXPANDS(tile_shape &dst, typename tile_shape::DType s);
 
 ## 异常和边界行为
 
-    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、非法 PE mask、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。`PE_MASK=0000` 时操作不产生状态或内存影响；非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
+    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
 
 ## 结果说明
 

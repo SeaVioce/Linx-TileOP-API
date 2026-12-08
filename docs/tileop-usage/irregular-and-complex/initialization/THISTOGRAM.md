@@ -47,7 +47,7 @@ void THISTOGRAM(tile_shape_out &dst, tile_shape_in &src, tile_shape_in &Idx, int
 - 源 Tile 必须为 RowMajor 的 U16 或 U32 Local Tile，filter Tile 必须为 U8 Local Tile。U16 源仅允许 `ByteId=0` 或 `1`；U32 源允许 `ByteId=0..3`。
 - 对 U16，`ByteId=0` 需要每个源行的 filter `[row,0]`，`ByteId=1` 不读取 filter；对 U32，`ByteId=0..2` 分别需要长度为 3、2、1 的全局前缀 filter，`ByteId=3` 不筛选。
 
-    操作数角色、数据类型组合、容量、PE mask 和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
+    操作数角色、数据类型组合、容量和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
 
 ### 有效区域与 padding
 
@@ -72,7 +72,7 @@ void THISTOGRAM(tile_shape_out &dst, tile_shape_in &src, tile_shape_in &Idx, int
 
 ## 异常和边界行为
 
-    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、非法 PE mask、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。`PE_MASK=0000` 时操作不产生状态或内存影响；非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
+    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
 
 ## 结果说明
 

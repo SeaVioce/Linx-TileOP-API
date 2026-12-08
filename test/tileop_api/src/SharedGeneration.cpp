@@ -15,3 +15,10 @@ void consume(Fragment &dst, const Parent &slot, uintptr_t cell) {
 }
 
 void end() { SA_CLOSE<Parent::Slot>(); }
+
+void singleton(const Fragment &fragment) {
+  SharedTile<Fragment> slot;
+  SA_OPEN(slot, 1);
+  TMOV_L2S_PUBLISH(slot, fragment);
+  SA_CLOSE(slot);
+}

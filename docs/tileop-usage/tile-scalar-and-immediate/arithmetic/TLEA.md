@@ -40,7 +40,7 @@ void TLEA(tile_shape_out &dst, tile_shape_in &src, unsigned element_bits);
 
 输入与输出的 Tile location、layout、dtype、物理 shape 和 valid region 必须满足该操作的逐项规则;除非本页明确允许,不应假定可原地执行或允许 alias。直接 S64/U64 aliasing 读取的是旧的源负载。
 
-操作数角色、数据类型组合、容量、PE mask 和 alias 必须符合上方约束;只能使用所选重载声明的操作数形式。
+操作数角色、数据类型组合、容量和 alias 必须符合上方约束;只能使用所选重载声明的操作数形式。
 
 ### 有效区域与 padding
 

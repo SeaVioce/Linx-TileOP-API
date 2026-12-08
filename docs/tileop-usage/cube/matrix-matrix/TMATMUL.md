@@ -70,7 +70,7 @@ __attribute__((always_inline)) inline void TMATMUL(
 
 **Shared B 的物理布局约定（PTO-ISA 0.58.6，pto-spec #257/#343）**：`SharedMatrixRight` 声明的是**物理存储形状**（RowMajor），而非逻辑形状。非转置（`TransB=0`）时 B 存储为 `[N, K]`（K 连续，即声明 `SharedMatrixRight<N, K>`，有效 K 取第二维）；转置（`TransB=1`）时 B 存储为 `[K, N]`（N 连续，声明 `SharedMatrixRight<K, N>`）。与 Shared A 的声明规则对称。**Shared MX ScaleB 不跟随该 primary 的转置：其物理形状始终为 `[N, ceil(K/group)]`；转置只作用于 Shared B primary。**
 
-    操作数角色、数据类型组合、容量、PE mask 和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
+    操作数角色、数据类型组合、容量和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
 
 ### 有效区域与 padding
 
@@ -97,7 +97,7 @@ __attribute__((always_inline)) inline void TMATMUL(
 
 ## 异常和边界行为
 
-    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、非法 PE mask、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。`PE_MASK=0000` 时操作不产生状态或内存影响；非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
+    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
 
 ## 结果说明
 

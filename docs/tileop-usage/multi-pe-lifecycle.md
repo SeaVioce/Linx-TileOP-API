@@ -74,6 +74,8 @@ scoped store/copy/atomic 接口逐次选择共享域，随后满足启动发布�
 
 例如 `SharedTileSlot<0, MatrixA>` 的两个生产者可各调用一次 `TLOAD_SLOT<SlotA, halfRows>(src, dstCell)`，另一个槽 B 由一次 `TLOAD_SLOT<SlotB>(src)` 完成。Group MATMUL 绑定两代数据，各 PE 依照 `group_M` 与自己的 PE ID 写出对应行。晚到的消费者可以读取仍然开放的已发布代。软件确认全部使用者用毕后，启动 PE 执行 `SA_CLOSE<Slot>()`，排空后可再次使用这个 ID。
 
+直线代码也可用 `SA_OPEN(shared, N)` 和 `SA_CLOSE(shared)` 管理由编译器分配的 Shared 寄存器。目的操作数绑定到已建立的同一个寄存器。不同 PE 经不同控制流交换数据时，应使用显式 Slot。
+
 Group `TGATHER(slot, local, dstCell)` 将本 PE 的分片写入 Shared。`TSCATTER(local, slot, srcCell)` 将已发布的 Shared 分片读至 Local。普通索引选行的重载仍以 Local index Tile 为参数。
 
 ## 4. 计算阶段的同步

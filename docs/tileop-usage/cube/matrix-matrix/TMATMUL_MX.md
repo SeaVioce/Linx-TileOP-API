@@ -125,7 +125,7 @@ PTO_SHARED_INLINE void TMATMUL_MX(tile_shape_c &c, tile_shape_a &a, tile_shape_a
 
 矩阵 MX 的 A/B 主输入分别独立选择 scale contract；普通 MX 类型使用 E8M0/group-32，而 HiF4X2 只能用于 Matrix-MX，并使用 `uint32_t`/group-64。ScaleA/ScaleB 的 storage 必须分别跟随 A/B 主输入，但 physical shape 需区分 Local 与 Shared：Local ScaleA/ScaleB 使用 CUBE_M32，valid shape 分别为 `[M, G_A]` / `[N, G_B]`；Shared ScaleA/ScaleB 使用 RowMajor，physical shape 分别为 `[M, G_A]` / `[N, G_B]`，均不随对应的 `TransA`/`TransB` 改变。转置只作用于对应的 Shared primary matrix。
 
-    操作数角色、数据类型组合、容量、PE mask 和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
+    操作数角色、数据类型组合、容量和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
 
 ### 有效区域与 padding
 
@@ -152,7 +152,7 @@ PTO_SHARED_INLINE void TMATMUL_MX(tile_shape_c &c, tile_shape_a &a, tile_shape_a
 
 ## 异常和边界行为
 
-    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、非法 PE mask、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。`PE_MASK=0000` 时操作不产生状态或内存影响；非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
+    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
 
 ## 结果说明
 

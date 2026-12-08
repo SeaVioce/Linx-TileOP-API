@@ -46,7 +46,7 @@ void TMRGSORT(DstTile &dst, LeftTile &left, RightTile &right, bool descending = 
 还必须是 2 的幂，且 `dst.Cols / 2 < combined_valid_columns`。输入各自必须已按
 相同方向排序；`TMRGSORT` 不会执行预排序。
 
-    操作数角色、数据类型组合、容量、PE mask 和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
+    操作数角色、数据类型组合、容量和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。
 
 ### 有效区域与 padding
 
@@ -76,7 +76,7 @@ void TMRGSORT(DstTile &dst, LeftTile &left, RightTile &right, bool descending = 
 
 ## 异常和边界行为
 
-    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、非法 PE mask、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。`PE_MASK=0000` 时操作不产生状态或内存影响；非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
+    类型不匹配、非法形状或布局、未初始化的输入、输出容量不足、错误的 Tile 位置或不合法的属性组合，会在编译期或执行前检查阶段被拒绝。非法调用不会发布部分输出或部分副作用。padding、alias、NaN/无穷值及 fault 行为以本页已经列出的约束和边界说明为准，未明确声明的状态不可依赖。
 
 ## 结果说明
 

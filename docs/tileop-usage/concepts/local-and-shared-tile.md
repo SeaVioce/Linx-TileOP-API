@@ -41,10 +41,7 @@ TADD(local_dst, local_lhs, local_rhs);
 `WeightTLOADParams` 携带 `ShapeGPR`/`StartGPR` 打包字段。完整接口、K 顺序、
 `Cin` padding 和窗口对齐规则见 [TLOAD 的卷积权重小节](../tlsu/load-store-move/TLOAD.md#卷积权重到-shared-nk)。
 
-该形式默认 `PEMask=1`，不带 `B.ASSEMBLE` carrier 时拒绝多 bit mask。需要多个 PE
-协作时，必须使用规范定义的 assemble range 生命周期和 LAST publication；不能把
-普通 `SharedTile` 输出参数当作 assemble carrier。generation metadata 编码辅助函数
-只编码字段，不负责 publication。
+完整权重块由发出指令的 PE 写入。多个 PE 共同写同一 parent 时，各 writer 提供明确且不重叠的 CELL 范围。消费者等完整数据发布。
 
 ## 生命周期和移动接口
 
@@ -64,10 +61,7 @@ TADD(local_dst, local_lhs, local_rhs);
   `LAST` 原子发布。同一 generation 的有效区先保存在 pending metadata 中，按
   writer offset 映射并合并，`LAST` 时才替换消费者可见的 valid rows/columns。
   同一 generation 不得混用 NORM、M322ND 和 M162ND。
-- Shared full store 使用 `TSTORE(gm, shared)` 和固定 mask `1111`；部分 store 使用
-  `TSTORE_PART<PEMask>(gm, shared)`，且 `PEMask` 必须是公开接口接受的非零集合。
-- Atomic TSTORE 的 Local CUBE 形式可使用 Predicate execution mask、`PredInv`
-  和 PE mask；Shared Atomic TSTORE 只接受 PE mask，禁止逐元素 Predicate。
+- Shared full store 使用 `TSTORE(gm, shared)`。软件通过 PE_ID 控制哪些 PE 执行写回。Local atomic TSTORE 的逐元素谓词和 PredInv 仍按相应操作数生效。
 
 ### Shared operand-role view
 
@@ -80,30 +74,28 @@ shape、layout 和 valid region；不会产生 Shared 分配、publication、复
 
 ### C++ 接口
 
-以下是 Local/Shared 移动接口的完整公开形式。`PEMask` 是编译期 PE
-participation mask，默认值为 `15`（`1111`）；可用的非零值为
-`1, 2, 4, 8, 12, 14, 15`。
+以下是 Local/Shared 移动接口的公开形式。
 
 ```cpp
-template <int PEMask = 15, is_tile_data_v LocalTile>
+template <is_tile_data_v LocalTile>
 PTO_SHARED_INLINE void TMOV_L2S_INSERT(
     SharedTile<LocalTile> &dst, const LocalTile &src);
-template <int PEMask = 15, is_tile_data_v LocalTile>
+template <is_tile_data_v LocalTile>
 PTO_SHARED_INLINE SharedTile<LocalTile>
 TMOV_L2S_INSERT(const LocalTile &src);
 
-template <int PEMask = 15, is_tile_data_v LocalTile>
+template <is_tile_data_v LocalTile>
 PTO_SHARED_INLINE void TMOV_L2S_PUBLISH(
     SharedTile<LocalTile> &dst, const LocalTile &src);
-template <int PEMask = 15, is_tile_data_v LocalTile>
+template <is_tile_data_v LocalTile>
 PTO_SHARED_INLINE SharedTile<LocalTile>
 TMOV_L2S_PUBLISH(const LocalTile &src);
 
-template <int PEMask = 15, is_tile_data_v LocalTile,
+template <is_tile_data_v LocalTile,
           is_tile_data_v LocalDst>
 PTO_SHARED_INLINE void TMOV_S2L_BROADCAST(
     LocalDst &dst, const SharedTile<LocalTile> &src);
-template <int PEMask = 15, is_tile_data_v LocalTile,
+template <is_tile_data_v LocalTile,
           is_tile_data_v LocalDst>
 PTO_SHARED_INLINE void TMOV_S2L_EXTRACT(
     LocalDst &dst, const SharedTile<LocalTile> &src);
@@ -129,12 +121,12 @@ void shared_roundtrip(float *out, float *in) {
 
   auto shared = TMOV_L2S_INSERT(src);       // SharedTile<Local>
   TMOV_S2L_BROADCAST(restored, shared);
-  TSTORE(dst, shared);                      // full mask 1111
+  TSTORE(dst, shared);
+  SA_CLOSE(shared);
 }
 ```
 
-需要只让部分 PE 写回 GM 时，将最后一行替换为
-`TSTORE_PART<12>(dst, shared)` 等合法 mask 形式。不要把 `shared` 保存到
+需要只让部分 PE 写回 GM 时，在调用点按 PE_ID 选择写者。不要把 `shared` 保存到
 普通对象、通过非内联函数传递，或把它作为普通 Local Tile 传给 `TMOV`。
 
 ### Explicit Shared slots for producer/consumer pipelines

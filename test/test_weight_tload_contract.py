@@ -38,7 +38,8 @@ class WeightTLOADContractTest(unittest.TestCase):
         block = ASM[start:end]
         for command in (
             '"BSTART.TLSU TLOAD, %D[SrcType]\\n"',
-            '"B.DATR layout%c[WeightLayout], DTYPE_NONE, Zero\\n"',
+            'B.DATR OHWI2NK, DTYPE_NONE, Zero',
+            'B.DATR OIHW2NK, DTYPE_NONE, Zero',
             '"B.DIM %[ValidK], 0, ->lb0\\n"',
             '"B.DIM %[ValidN], 0, ->lb1\\n"',
             '"B.DIM zero, %c[TotalK], ->lb2\\n"',
@@ -46,7 +47,7 @@ class WeightTLOADContractTest(unittest.TestCase):
         ):
             self.assertIn(command, block)
         self.assertIn('B.IOS ->%S[Shared]', block)
-        self.assertIn('[Shared] "=Sr"(dst.handle_ref())', block)
+        self.assertIn('[Shared] "+Sr"(dst.handle_ref())', block)
         self.assertNotIn("PEMask", block)
 
     def test_compile_fixture_exercises_weight_overload(self):

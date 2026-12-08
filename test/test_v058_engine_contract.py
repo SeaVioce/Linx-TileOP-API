@@ -1047,7 +1047,7 @@ int main() { return sizeof(E3M2) + sizeof(E2M3); }
             "BSTART.TLSU TMOV.S2L.EXTRACT",
         ):
             self.assertIn(source_form, self.header, source_form)
-        self.assertRegex(self.header, r'\[Shared\]\s+"=Sr"')
+        self.assertRegex(self.header, r'\[Shared\]\s+"\+Sr"')
         self.assertRegex(self.header, r"%S\[Shared\]")
 
     # --- retired / deleted operations: pile stubs must not emit selectors ---

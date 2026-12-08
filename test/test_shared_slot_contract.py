@@ -24,8 +24,8 @@ class SharedSlotContractTest(unittest.TestCase):
         for name in ("TLOAD_SLOT", "TIMG2COL_SPART_SLOT", "TMATMUL_SLOT"):
             self.assertIn(name, ASM)
         self.assertIn("->S%c[Slot]", ASM)
-        self.assertIn("S%c[SharedA]", ASM)
-        self.assertIn("S%c[SharedB]", ASM)
+        self.assertIn("S%c[SA]", ASM)
+        self.assertIn("S%c[SB]", ASM)
         self.assertIn("TIMG2COL_SPART_SLOT<DN2ND, SlotA::Slot", FIXTURE)
         self.assertIn("TLOAD_SLOT<OIHW2NK, SlotB::Slot", FIXTURE)
         self.assertIn("TMATMUL_SLOT<Acc, SlotA::Slot, SlotA, SlotB::Slot, SlotB>", FIXTURE)
