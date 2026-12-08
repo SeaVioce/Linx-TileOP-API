@@ -963,10 +963,49 @@ enum class TmaPadValue : int {
   ".endif\n"
 
 
+namespace pto::detail {
+// PTO IndexedTLSUMemoryIndexDataTypeLegal applies to byte displacements,
+// independently of the data payload width (and of Tile TGATHER indices).
+template <typename DType>
+inline constexpr bool indexed_tlsu_offset_dtype_legal_v =
+    type_traits<DType>::TypeCode == __type_int32 ||
+    type_traits<DType>::TypeCode == __type_uint32 ||
+    type_traits<DType>::TypeCode == __type_int64 ||
+    type_traits<DType>::TypeCode == __type_uint64;
+
+// Plain Tiles use a generic U32 C++ register carrier even when the producer
+// descriptor is FP32. Recover the original logical dtype through every
+// reinterpret view instead of inferring it from the storage carrier.
+template <typename OffsetTile>
+struct indexed_tlsu_offset_backing_dtype {
+  using type = typename OffsetTile::DType;
+};
+
+template <typename DType, typename SourceTile>
+struct indexed_tlsu_offset_backing_dtype<
+    ReinterpretedTileView<DType, SourceTile>>
+    : indexed_tlsu_offset_backing_dtype<std::remove_cvref_t<SourceTile>> {};
+
+// All checks are type traits used by static_assert; no runtime helper is
+// emitted, including when the wrapper is compiled without optimization.
+template <typename OffsetTile>
+inline constexpr bool indexed_tlsu_offset_type_legal_v =
+    indexed_tlsu_offset_dtype_legal_v<typename OffsetTile::DType> &&
+    indexed_tlsu_offset_dtype_legal_v<
+        typename indexed_tlsu_offset_backing_dtype<
+            std::remove_cvref_t<OffsetTile>>::type> &&
+    indexed_tlsu_offset_dtype_legal_v<
+        typename OffsetTile::TileDType::ScalarType>;
+} // namespace pto::detail
+
+
 template <typename tile_shape_out, typename tile_shape_offset, typename gm_shape,
           TmaPadValue Pad = TmaPadValue::Null>
 inline void MGATHER(tile_shape_out &dst, const gm_shape &src,
                     const tile_shape_offset &offset) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   static_assert(pto::detail::memory_index_type_legal_v<tile_shape_offset>,
                 "Indexed memory offsets must use S32/U32/S64/U64 byte displacements");
   // PTO 0.58.7: offset lanes are explicit byte displacements from base.
@@ -1059,6 +1098,9 @@ asm volatile(
 template <typename tile_shape_in, typename tile_shape_offset, typename gm_shape>
 inline void MSCATTER(gm_shape &dst, const tile_shape_in &src,
                      const tile_shape_offset &offset) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   static_assert(pto::detail::memory_index_type_legal_v<tile_shape_offset>,
                 "Indexed memory offsets must use S32/U32/S64/U64 byte displacements");
   // PTO 0.58.7: offset lanes are explicit byte displacements from base.
@@ -1146,6 +1188,9 @@ template <typename tile_shape_out, typename tile_shape_offset,
 inline void MGATHER_MASK(tile_shape_out &dst, const gm_shape &src,
                          const tile_shape_offset &offset,
                          const tile_shape_mask &mask) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   // One Local U8 byte (0/1) per index transaction; packed RowMajor
   // TCMP/TCMPS output is incompatible even in a U8 Tile. Mask and index
   // valid extents must agree, including runtime extents; physical
@@ -1248,6 +1293,9 @@ template <typename tile_shape_in, typename tile_shape_offset,
 inline void MSCATTER_MASK(gm_shape &dst, const tile_shape_in &src,
                           const tile_shape_offset &offset,
                           const tile_shape_mask &mask) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   // One Local U8 byte (0/1) per index transaction; packed RowMajor
   // TCMP/TCMPS output is incompatible even in a U8 Tile. Mask and index
   // valid extents must agree, including runtime extents; physical
@@ -1343,6 +1391,9 @@ template <typename tile_shape_out, typename tile_shape_offset, typename gm_shape
           TmaPadValue Pad = TmaPadValue::Null>
 inline void MGATHER(tile_shape_out &dst, const gm_shape &src,
                     const tile_shape_offset &offset, IndexedByteRange range) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   pto::detail::require_indexed_range_compiler<decltype(offset)>();
   static_assert(pto::detail::memory_index_type_legal_v<tile_shape_offset>,
                 "Indexed memory offsets must use S32/U32/S64/U64 byte displacements");
@@ -1440,6 +1491,9 @@ asm volatile(
 template <typename tile_shape_in, typename tile_shape_offset, typename gm_shape>
 inline void MSCATTER(gm_shape &dst, const tile_shape_in &src,
                      const tile_shape_offset &offset, IndexedByteRange range) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   pto::detail::require_indexed_range_compiler<decltype(offset)>();
   static_assert(pto::detail::memory_index_type_legal_v<tile_shape_offset>,
                 "Indexed memory offsets must use S32/U32/S64/U64 byte displacements");
@@ -1532,6 +1586,9 @@ template <typename tile_shape_out, typename tile_shape_offset,
 inline void MGATHER_MASK(tile_shape_out &dst, const gm_shape &src,
                          const tile_shape_offset &offset,
                          const tile_shape_mask &mask, IndexedByteRange range) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   // One Local U8 byte (0/1) per index transaction; packed RowMajor
   // TCMP/TCMPS output is incompatible even in a U8 Tile. Mask and index
   // valid extents must agree, including runtime extents; physical
@@ -1639,6 +1696,9 @@ template <typename tile_shape_in, typename tile_shape_offset,
 inline void MSCATTER_MASK(gm_shape &dst, const tile_shape_in &src,
                           const tile_shape_offset &offset,
                           const tile_shape_mask &mask, IndexedByteRange range) {
+  static_assert(pto::detail::indexed_tlsu_offset_type_legal_v<tile_shape_offset>,
+                "indexed TLSU byte offsets must use S32, U32, S64, or U64; "
+                "the original tile dtype and carrier must also use these types");
   // One Local U8 byte (0/1) per index transaction; packed RowMajor
   // TCMP/TCMPS output is incompatible even in a U8 Tile. Mask and index
   // valid extents must agree, including runtime extents; physical
