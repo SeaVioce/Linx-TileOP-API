@@ -115,8 +115,7 @@ LINX_CLANG=/path/to/build/bin/clang++ LINX_SYSROOT=/path/to/sysroot \
   python3 test/test_scalar_shareability.py
 ```
 
-The checks exercise explicit scope APIs at O0/O2/O3. When adopting PR #191,
-the mixed Scalar/TLOAD/TSTORE fixture must also migrate its ordinary input
-initialization and output read to explicit IntraCore accesses before its shared
-encoding expectations apply to the new compiler. These compile and object checks
-do not execute a PTO model or establish runtime synchronization correctness.
+The checks exercise explicit scope APIs at O0/O2/O3. The mixed
+Scalar/TLOAD/TSTORE fixture explicitly selects IntraCore for its input store
+and output load and checks the resulting object instructions. Runtime
+synchronization is exercised separately by the four-PE workload.

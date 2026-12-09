@@ -17,14 +17,12 @@ musl 分支头混用。
 未标注的外部函数、间接调用和 runtime helper 使用普通 Private ABI。
 `-mlinx-runtime-intra-abi` 和整函数 `linx_scalar_shareability` 属性已删除；
 升级时必须从 `LINX_TEST_CXXFLAGS` 及其他构建参数中移除旧选项，Driver/cc1 均会拒绝它。
-这份文档描述升级契约，不表示工作流 pin、musl 或 fixture 已完成迁移。
+本组 PR 的编译门禁使用 LLVM #210 的精确提交和 `-mlinx-single-layer`。
+日志中的 LLVM SHA 与工作流的 `LLVM_PIN` 对应。独立的 SIMT 能力测试保留其配套的编译器和 ABI。
 
-升级门禁工具链时，先按 [Scalar GM shareability](scalar-shareability.md) 迁移
-fixture、runtime adapter、launcher 和库中的共享 Scalar 访问，再更新配套 pin 并重建。
-共享初始化、拷贝和原子操作需要在实现中逐次使用显式 scoped 接口；
-只修改调用方声明或添加兼容选项不能迁移旧库。特别是
-`test/test_scalar_shareability.py` 的混合 Scalar/TLOAD/TSTORE fixture 仍含普通
-初始化和读取，切换新编译器前须改为显式 IntraCore，才能继续要求共享指令编码。
+`test/test_scalar_shareability.py` 用显式 IntraCore 写初始化 Tile 输入，用显式
+IntraCore 读检查 Tile 输出。InterCore 往返也在每次访问时选择共享域。
+其他共享数据的访问约定见 [Scalar GM shareability](scalar-shareability.md)。
 
 当前 fixture 不验收 C++ exception runtime，因此使用 `-fno-exceptions`；断言保持开启。
 `-fno-builtin` 控制 libc builtin 优化，并不选择共享域。
