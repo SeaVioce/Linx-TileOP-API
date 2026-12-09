@@ -106,11 +106,25 @@ class LLVM138NarrowTCMPTest(unittest.TestCase):
                         r"(?:C\.B\.DIMI|B\.DIM)\s+([^\n]*?),\s*->lb0", match.group(),
                     )
                     self.assertEqual(len(dimensions), 3, match.group())
-                    for dimension in dimensions:
-                        # Both constructors set this local shape to one.
-                        # Early inlining must expose it before memory scopes
-                        # make a local wrapper field an irreversible GM load.
-                        self.assertRegex(dimension, r"^(?:zero,\s*)?1$")
+                    # Both constructors set this local shape to one.  The
+                    # static carrier can encode that value directly.  The
+                    # dynamic carrier keeps one register-valued dimension,
+                    # but every producer and consumer must use the same
+                    # register initialized to one.
+                    if constructor == "static":
+                        for dimension in dimensions:
+                            self.assertRegex(dimension, r"^(?:zero,\s*)?1$")
+                    else:
+                        registers = []
+                        for dimension in dimensions:
+                            register = re.fullmatch(r"(\w+),\s*0", dimension)
+                            self.assertIsNotNone(register, dimension)
+                            registers.append(register[1])
+                        self.assertEqual(len(set(registers)), 1, dimensions)
+                        self.assertRegex(
+                            match.group(),
+                            rf"\bc\.movi\s+1,\s*->\s*{registers[0]}\b",
+                        )
 
     def test_incompatible_carriers_are_rejected(self):
         for rows in (32, 64):

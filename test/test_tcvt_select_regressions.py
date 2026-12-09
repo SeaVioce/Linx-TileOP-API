@@ -282,6 +282,13 @@ extern "C" void {name}(
         for name, op, rows, source_cols, valid in cases:
             with self.subTest(name=name, op=op, rows=rows, valid=valid):
                 reduction, store = functions[name].split('BSTART.TSTORE', 1)
+                # The function also contains compiler-generated spill/reload
+                # transfers.  Restrict this check to the TSTORE that consumes
+                # the column-reduction result.
+                store = re.split(
+                    r'\n\s*[0-9a-f]+:\s+\t(?:[CL]\.)?BSTART\.', store,
+                    maxsplit=1,
+                )[0]
                 self.assertIn(op, reduction)
                 self.assertRegex(reduction, rf'\b{valid},\s*->lb0')
                 self.assertRegex(reduction, rf'\b{rows},\s*->lb1')

@@ -23,7 +23,7 @@ def binders(block):
 
 
 def sources(binder):
-    return SOURCE_SELECTOR.findall(binder.split('mask=', 1)[0])
+    return SOURCE_SELECTOR.findall(binder)
 
 
 class TCvtAssemblyCarrier(unittest.TestCase):
@@ -58,11 +58,14 @@ class TCvtAssemblyCarrier(unittest.TestCase):
             records = binders(line.replace(r'\0A', '\n'))
             self.assertEqual(len(records), 1, line)
             binder = records[0]
-            inputs = binder.split(', mask=', 1)[0].split(', ')
+            inputs = [operand for operand in binder.split(', ')
+                      if operand != 'last']
             self.assertEqual(len(inputs), 2, binder)
             math_source, parent_ref = inputs
             self.assertTrue(math_source.endswith('.reuse'), binder)
             self.assertTrue(parent_ref.endswith('.reuse'), binder)
+            self.assertNotIn('mask=', binder)
+            self.assertRegex(binder, r',\s*last\s*$')
 
     def test_packed_parent_and_continuation_reuse(self):
         obj = self.output / 'tcvt.o'
@@ -123,7 +126,8 @@ class TCvtAssemblyCarrier(unittest.TestCase):
                 self.assertEqual(width, writer, block)
                 self.assertEqual('B.SUBVIEW' in block, subview, block)
                 self.assertEqual(len(records), 1, block)
-                self.assertRegex(records[0], r'mask=1111,\s+last')
+                self.assertNotIn('mask=', records[0])
+                self.assertRegex(records[0], r',\s*last\s*$')
                 operands = sources(records[0])
                 self.assertEqual(len(operands), 1 if init == '1' else 2, block)
                 # The math input and ParentRef are independent source slots.
