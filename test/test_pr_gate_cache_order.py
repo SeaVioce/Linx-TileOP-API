@@ -114,6 +114,25 @@ class PRGateCacheOrderTest(unittest.TestCase):
             env['TOOLCHAIN_PROFILE'] = 'full'
             self.assertNotEqual(second['content'], resolve()['content'])
 
+    def test_v56_lanes_share_candidate_and_single_layer_mode(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        macro = (ROOT / ".github/workflows/macro-coverage.yml").read_text(
+            encoding="utf-8"
+        )
+        pin = re.search(r"^      LLVM_PIN: ([0-9a-f]{40})$", workflow, re.M)[1]
+        self.assertEqual(
+            pin,
+            re.search(r"^      LLVM_PIN: ([0-9a-f]{40})$", macro, re.M)[1],
+        )
+        self.assertIn("LLVM_REF: dev-llvm15_56", workflow)
+        self.assertIn("LLVM_REF: dev-llvm15_56", macro)
+        self.assertIn("LINX_GATE_ARCH_FLAG: -mlinx-single-layer", workflow)
+        self.assertIn("LINX_GATE_ARCH_FLAG: -mlinx-single-layer", macro)
+        compile_job = workflow.split("  compile:\n", 1)[1].split("\n  gate:", 1)[0]
+        self.assertIn("LINX_TEST_CXXFLAGS: -mlinx-single-layer", compile_job)
+        capability = workflow.split("  scalar-cvt-capability:\n", 1)[1]
+        self.assertIn("LINX_TEST_CXXFLAGS: -mlinx-runtime-intra-abi", capability)
+
     def test_gate_requires_compile_success_without_model_dependency(self):
         workflow = WORKFLOW.read_text()
         gate = workflow.split('  gate:\n', 1)[1].split('\n  scalar-cvt-capability:', 1)[0]

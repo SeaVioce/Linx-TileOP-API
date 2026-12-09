@@ -66,12 +66,18 @@ runs:
           [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid component SHA: $revision" >&2; exit 1; }
         done
         PROFILE="${TOOLCHAIN_PROFILE:-full}"
+        ARCH_FLAG="${LINX_GATE_ARCH_FLAG:--mlinx-runtime-intra-abi}"
         [[ "$PROFILE" == full || "$PROFILE" == compile-runtime ]] || exit 1
+        [[ "$ARCH_FLAG" == -mlinx-single-layer ||
+           "$ARCH_FLAG" == -mlinx-runtime-intra-abi ]] || {
+          echo "Unsupported gate architecture flag: $ARCH_FLAG" >&2
+          exit 1
+        }
         TILEOP_SDK_SHA=03978fe69612959ca463e65de200248588c2f0dd
         # Exact content key: sources, SDK profile and builder changes invalidate
         # every cached artifact. Never fall back to an unrelated libc/ABI.
         CONTENT_KEY="$(printf '%s\n' "$LLVM_SOURCE_SHA" "$MUSL_SOURCE_SHA" "$LINUX_SOURCE_SHA" \
-          "$JEMALLOC_SOURCE_SHA" "$TOOLCHAIN_REF" "$PROFILE" "$TILEOP_SDK_SHA" \
+          "$JEMALLOC_SOURCE_SHA" "$TOOLCHAIN_REF" "$PROFILE" "$ARCH_FLAG" "$TILEOP_SDK_SHA" \
           "$(sha256sum tileop-api/.github/scripts/build-gate-toolchain.sh \
             tileop-api/.github/actions/prepare-toolchain/action.yml | sha256sum | cut -d' ' -f1)" \
           | sha256sum | cut -d' ' -f1)"
@@ -81,7 +87,7 @@ runs:
         echo "jemalloc=$JEMALLOC_SOURCE_SHA" >> "$GITHUB_OUTPUT"
         echo "tileop-sdk=$TILEOP_SDK_SHA" >> "$GITHUB_OUTPUT"
         echo "content=$CONTENT_KEY" >> "$GITHUB_OUTPUT"
-        echo "LLVM=$LLVM_SOURCE_SHA musl=$MUSL_SOURCE_SHA Linux=$LINUX_SOURCE_SHA jemalloc=$JEMALLOC_SOURCE_SHA profile=$PROFILE"
+        echo "LLVM=$LLVM_SOURCE_SHA musl=$MUSL_SOURCE_SHA Linux=$LINUX_SOURCE_SHA jemalloc=$JEMALLOC_SOURCE_SHA profile=$PROFILE arch=$ARCH_FLAG"
     - name: Restore complete ABI-scoped toolchain cache
       id: cache-llvm-v3
       uses: actions/cache/restore@v4
@@ -154,7 +160,8 @@ runs:
         done
         if [ "${TOOLCHAIN_PROFILE:-full}" = compile-runtime ]; then
           "$TOOLCHAIN_INSTALL_DIR/bin/clang" --target=linx64v5-unknown-linux-musl \
-            -mlinx-runtime-intra-abi -fsyntax-only -x c /dev/null
+            "${LINX_GATE_ARCH_FLAG:--mlinx-runtime-intra-abi}" \
+            -fsyntax-only -x c /dev/null
         fi
         "$TOOLCHAIN_INSTALL_DIR/bin/clang" --version
     - name: Save LLVM build cache

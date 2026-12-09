@@ -6,6 +6,11 @@ root="$(cd "$1" && pwd)"
 llvm="$root/src/llvm-project"
 install="$root/output/linx_blockisa_llvm_musl"
 threads="${CMAKE_BUILD_PARALLEL_LEVEL:-4}"
+arch_flag="${LINX_GATE_ARCH_FLAG:--mlinx-runtime-intra-abi}"
+case "$arch_flag" in
+  -mlinx-single-layer|-mlinx-runtime-intra-abi) ;;
+  *) echo "Unsupported gate architecture flag: $arch_flag" >&2; exit 1 ;;
+esac
 export CCACHE_BASEDIR="$root"
 export CCACHE_NOHASHDIR=true
 export PATH="/usr/lib/ccache:$PATH"
@@ -35,7 +40,7 @@ for tool in clang clang++; do
 done
 # Reject an incompatible compiler before starting any target runtime build.
 "$install/bin/clang" --target=linx64v5-linux-musl \
-  -mlinx-runtime-intra-abi -fsyntax-only -x c /dev/null
+  "$arch_flag" -fsyntax-only -x c /dev/null
 
 make -C "$root/src/linux-linxisa" headers_install ARCH=linx \
   INSTALL_HDR_PATH="$install/sysroot/usr"
@@ -51,7 +56,7 @@ mkdir -p "$root/build/build-musl"
   make install syslibdir="$install/sysroot/usr/lib"
 )
 
-runtime_flags="-O2 -nostdlib -mcpu=janus -mlinx-single-layer -mlinx-runtime-intra-abi --sysroot=$install/sysroot"
+runtime_flags="-O2 -nostdlib -mcpu=janus $arch_flag --sysroot=$install/sysroot"
 cmake -S "$llvm/compiler-rt" -B "$root/build/build-compiler-rt-musl" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=linx64v5 \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
