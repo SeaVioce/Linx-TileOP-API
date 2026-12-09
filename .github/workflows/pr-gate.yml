@@ -29,7 +29,7 @@ jobs:
       LLVM_REPO: https://github.com/LinxISA/llvm-project.git
       LLVM_REF: dev-llvm15_56
       # Companion v56 candidate from LinxISA/llvm-project#210.
-      LLVM_PIN: 17e56b42713650213a174fc2b820659b41a1372b
+      LLVM_PIN: b85989bdfc134a7edde1ba2cb4555c56e246764f
       # v56's musl pairing removes the retired runtime IntraCore ABI flag.
       MUSL_PIN: 9f7b2ba781d7486a6af739324e8f77f60034c410
       LINUX_PIN: 12342453fa8c0bbcd30493c45eca14ecae852931
