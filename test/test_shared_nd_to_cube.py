@@ -263,7 +263,8 @@ class NativeLowering(unittest.TestCase):
             if name == "shared_nd_invalid_offset":
                 self.assertIn("@llvm.trap()", body)
                 before_trap = body.split("@llvm.trap()", 1)[0]
-                self.assertNotRegex(before_trap, r"asm sideeffect|\bstore |\bbr ")
+                self.assertIn("B.DATR M322ND", before_trap)
+                self.assertNotRegex(before_trap, r"B\.DATR ND2M32|\bstore |\bbr ")
                 continue
             reverse = [line for line in body.splitlines()
                        if "asm sideeffect" in line and "B.DATR ND2M32" in line]

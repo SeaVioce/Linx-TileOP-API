@@ -95,7 +95,9 @@ extern "C" void shared_nd_static_offset(M32 &dst, M32 &input) {
   TMOV_SHARED_ND_TO_CUBE(dst, view);
 }
 
-extern "C" void shared_nd_invalid_offset(M32 &dst, Parent32 &src) {
+extern "C" void shared_nd_invalid_offset(M32 &dst, M32 &input) {
+  ND32 src;
+  TMOV_CUBE_TO_SHARED_ND(src, input);
   auto view = range::shared_nd_subview<32>(src, ~uintptr_t{0});
   TMOV_SHARED_ND_TO_CUBE(dst, view);
 }
