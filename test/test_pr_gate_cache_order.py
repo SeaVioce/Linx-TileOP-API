@@ -129,9 +129,20 @@ class PRGateCacheOrderTest(unittest.TestCase):
         self.assertIn("LINX_GATE_ARCH_FLAG: -mlinx-single-layer", workflow)
         self.assertIn("LINX_GATE_ARCH_FLAG: -mlinx-single-layer", macro)
         compile_job = workflow.split("  compile:\n", 1)[1].split("\n  gate:", 1)[0]
+        compile_musl = re.search(
+            r"^      MUSL_PIN: ([0-9a-f]{40})$", compile_job, re.M
+        )[1]
+        self.assertEqual(
+            compile_musl,
+            re.search(r"^      MUSL_PIN: ([0-9a-f]{40})$", macro, re.M)[1],
+        )
         self.assertIn("LINX_TEST_CXXFLAGS: -mlinx-single-layer", compile_job)
         capability = workflow.split("  scalar-cvt-capability:\n", 1)[1]
         self.assertIn("LINX_TEST_CXXFLAGS: -mlinx-runtime-intra-abi", capability)
+        self.assertNotEqual(
+            compile_musl,
+            re.search(r"^      MUSL_PIN: ([0-9a-f]{40})$", capability, re.M)[1],
+        )
 
     def test_gate_requires_compile_success_without_model_dependency(self):
         workflow = WORKFLOW.read_text()
