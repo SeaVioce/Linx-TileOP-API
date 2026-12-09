@@ -132,7 +132,9 @@ def check_paths(body, pe, rows, m, runtime_rows=None):
         assert len(visited) < 1000, 'unexpected CFG cycle'
         for line in blocks[block]:
             if 'BSTART.TIMG2COL' in line:
-                assert 'mask=1111, last, ->' in line, 'collective mask changed'
+                assert 'mask=' not in line and re.search(
+                    r'B\.IOT last, ->\$0<\$\{\d+:Z\}>', line
+                ), 'expected the issuing PE to bind its Local TIMG2COL destination'
                 producers += 1
                 assert producers == 1, 'multiple producers on a path'
             elif (re.search(r'@llvm\.linx\.blk\.t(?:store|load)', line)

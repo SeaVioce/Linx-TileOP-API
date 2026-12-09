@@ -151,7 +151,7 @@ extern "C" void select(D&d,const D&p,const D&t,const D&f) {TSEL(d,p,t,f);}
             r' = (?:tail )?call <[^\n]*@llvm\.linx\.blk\.tload', result.stdout))
         self.assertEqual(loads + transports, 3, result.stdout)
         shape_stores = re.findall(
-            r'call void @llvm\.linx\.scalar\.store\(ptr ([^,]+), i64 [^,]+, i32 4, i32 1\)',
+            r'\bstore i32 [^,]+, ptr ([^,]+),',
             result.stdout)
         self.assertEqual(len(shape_stores), 2, result.stdout)
         self.assertEqual(len(set(shape_stores)), 2, result.stdout)

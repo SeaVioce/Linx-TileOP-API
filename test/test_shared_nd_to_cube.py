@@ -251,7 +251,7 @@ class NativeLowering(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0, case)
                 self.assertIn(diagnostic, result.stderr)
 
-    def test_ir_binders_geometry_and_noop(self):
+    def test_ir_binders_geometry_and_invalid_offset(self):
         output = self.directory / "reverse.ll"
         self.compile("-S", "-emit-llvm", str(FIXTURES / "SharedNDToCube.cpp"),
                      "-o", str(output))
@@ -260,8 +260,10 @@ class NativeLowering(unittest.TestCase):
             output.read_text(), re.M | re.S))
         self.assertEqual(len(sections), 9)
         for name, body in sections.items():
-            if name == "shared_nd_zero":
-                self.assertNotRegex(body, r"asm |load |store |llvm\.trap|call ")
+            if name == "shared_nd_invalid_offset":
+                self.assertIn("@llvm.trap()", body)
+                before_trap = body.split("@llvm.trap()", 1)[0]
+                self.assertNotRegex(before_trap, r"asm sideeffect|\bstore |\bbr ")
                 continue
             reverse = [line for line in body.splitlines()
                        if "asm sideeffect" in line and "B.DATR ND2M32" in line]
@@ -279,20 +281,20 @@ class NativeLowering(unittest.TestCase):
             else:
                 self.assertNotIn("B.SUBVIEW", line)
         for name, values in {
-            "shared_nd_singleton_m32": (8, 21, 6, 128, 32),
-            "shared_nd_singleton_m16": (8, 22, 5, 64, 16),
-            "shared_nd_dynamic_tail": (8, 21, 3, 3, 19),
-            "shared_nd_packed_tail": (8, 22, 2, 17, 11),
-            "shared_nd_b64": (8, 21, 2, 1, 32),
+            "shared_nd_singleton_m32": (21, 6, 128, 32),
+            "shared_nd_singleton_m16": (22, 5, 64, 16),
+            "shared_nd_dynamic_tail": (21, 3, 3, 19),
+            "shared_nd_packed_tail": (22, 2, 17, 11),
+            "shared_nd_b64": (21, 2, 1, 32),
         }.items():
             tail = ", ".join("i32 " + str(v) for v in values)
             reverse = next(line for line in sections[name].splitlines()
                            if "asm sideeffect" in line and "B.DATR ND2M32" in line)
             self.assertIn(tail, reverse, name)
         self.assertRegex(sections["shared_nd_dynamic_tail"],
-                         r"@llvm\.linx\.scalar\.store\(ptr [^,]+, i64 19, i32 4, i32 1\)")
+                         r"\bstore i32 19, ptr %dst,")
         self.assertRegex(sections["shared_nd_dynamic_tail"],
-                         r"@llvm\.linx\.scalar\.store\(ptr [^,]+, i64 3, i32 4, i32 1\)")
+                         r"\bstore i32 3, ptr %[\w.]+,")
         self.assertIn("@llvm.trap", sections["shared_nd_four_pe_m32"])
 
     def test_assembly_register_binding(self):

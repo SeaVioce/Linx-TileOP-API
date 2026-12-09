@@ -42,11 +42,8 @@ extern "C" void static_matrix(D &d, A &a, B &b) { TMATMUL(d,a,b); }
 
     def test_cooperative_operands(self):
         body, matrix, ir = self.compile_matrix('cooperative_matrix', r'''
-// Scope the diagnostic fixture explicitly, without a global runtime ABI
-// override. Redirect the header's builtin diagnostic to this explicitly
-// scoped declaration for the duration of the include.
-extern "C" int matmul_test_printf(const char *, ...)
-    __attribute__((linx_scalar_shareability("intra")));
+// Keep the range-guard diagnostic visible as an external call in the IR.
+extern "C" int matmul_test_printf(const char *, ...);
 #define __builtin_printf matmul_test_printf
 #include <common/pto_tileop.hpp>
 #undef __builtin_printf
@@ -63,7 +60,7 @@ extern "C" void cooperative_matrix(D &d, A &a, S &b, size_t groupM) {
         self.assertRegex(matrix, r'i64 %\w+, i64 16, i64 32,')
         self.assertRegex(body, r'icmp u(?:gt|lt) i64 .*12[78]')
         self.assertIn('@matmul_test_printf(', body)
-        self.assertIn('"linx-scalar-shareability"="intra"', ir)
+        self.assertNotIn('"linx-scalar-shareability"', ir)
 
 
 if __name__ == '__main__':

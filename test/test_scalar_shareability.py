@@ -35,9 +35,9 @@ extern "C" int count(int *num, int *hist, int threshold) {
 extern "C" int alloc(int *num) {
   return scalar_atomic<MemoryScope::IntraCore, AtomicOperation::Add>(num, 1);
 }
-extern "C" PTO_SCALAR_SHAREABILITY("inter") unsigned long defaults(unsigned long *p) {
-  *static_cast<volatile unsigned long *>(p) = 37;
-  return *static_cast<volatile unsigned long *>(p);
+extern "C" unsigned long inter_roundtrip(unsigned long *p) {
+  scalar_store<MemoryScope::InterCore>(p, 37UL);
+  return scalar_load<MemoryScope::InterCore>(p);
 }
 '''
         with tempfile.TemporaryDirectory() as tmp:
@@ -80,13 +80,13 @@ using TileF = Tile<Location::Vec, float, 2, 1024, BLayout::RowMajor, -1, -1>;
 using GlobalF = global_tensor<float, RowMajor<-1, -1>>;
 extern "C" float mixed(float *input, float *output, int rows, int cols) {
   GlobalF src(input, rows, cols), dst(output, rows, cols);
-  input[0] = 1.25f;
+  scalar_store<MemoryScope::IntraCore>(input, 1.25f);
   TileF tile(rows, cols);
   TLOAD(tile, src);
   TSTORE(dst, tile);
   // This is a compile/encoding fixture. A real consumer must perform the
   // architecture's required completion and synchronization before this read.
-  return output[0];
+  return scalar_load<MemoryScope::IntraCore>(output);
 }
 '''
         with tempfile.TemporaryDirectory() as tmp:

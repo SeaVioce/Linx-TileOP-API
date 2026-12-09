@@ -74,11 +74,11 @@ predicate::scatter(destination, offsets, values, active);'''
                     self.assertNotIn("TLOAD, S64", text)
                     self.assertIn("ND2M32", text)
 
-    def test_atomic_tstore_execution_and_pe_masks(self):
+    def test_atomic_tstore_execution_mask_and_inversion(self):
         body = '''auto active = predicate::compare_scalar<CmpMode::GE>(values, threshold);
-TSTORE_ATOMIC_ADD<1>(destination, values, active);
-TSTORE_ATOMIC_MAX<4, true>(destination, values, active);
-TSTORE_ATOMIC_DEC<0>(destination, values, active);'''
+TSTORE_ATOMIC_ADD(destination, values, active);
+TSTORE_ATOMIC_MAX<true>(destination, values, active);
+TSTORE_ATOMIC_DEC(destination, values, active);'''
         obj = self.output / "atomic-tstore.o"
         result = self.compile(body, "-c", "-o", str(obj))
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -86,9 +86,7 @@ TSTORE_ATOMIC_DEC<0>(destination, values, active);'''
             str(CXX.parent / "llvm-objdump"), "-d",
             "--disassembler-options=no-tile-macros", str(obj)], text=True)
         self.assertEqual(text.count("BSTART.TSTORE\t"), 3, text)
-        self.assertIn("mask=0001", text)
-        self.assertIn("mask=0100", text)
-        self.assertIn("mask=0000", text)
+        self.assertNotRegex(text, r"B\.IOT[^\n]*mask=")
         self.assertIn("nosat, 1, 0", text)
         self.assertNotIn("nosat, 1, 1", text)
 
@@ -103,10 +101,10 @@ using Global = global_tensor<uint32_t, RowMajor<64, 4>>;
 void test(Global &destination, Cube &source) {
   Parent parent;
   auto init = range::assemble<4, 0>(parent);
-  TMOV_CUBE_TO_SHARED_ND<1>(init, source);
+  TMOV_CUBE_TO_SHARED_ND(init, source);
   auto last = range::assemble_last<4, 4>(parent);
-  TMOV_CUBE_TO_SHARED_ND<1>(last, source);
-  TSTORE_ATOMIC_ADD<1>(destination, parent);
+  TMOV_CUBE_TO_SHARED_ND(last, source);
+  TSTORE_ATOMIC_ADD(destination, parent);
 }
 ''')
         obj = self.output / "cube-shared-valid.o"
@@ -121,9 +119,9 @@ void test(Global &destination, Cube &source) {
         self.assertRegex(text, r"C\.B\.DIMI\s+4,\s+->lb2")
         # LAST and the final store must consume the INIT's Shared identity,
         # even when the source Local Tile is reloaded across memory clobbers.
-        bindings = re.findall(r"B\.IOS\s+mask=0001,\s+->(S\d+)<", text)
+        bindings = re.findall(r"B\.IOS\s+->(S\d+)<", text)
         self.assertEqual(len(bindings), 1, text)
-        self.assertEqual(re.findall(r"B\.IOS\s+(S\d+)(?:\.reuse)?,\s+mask=0001", text),
+        self.assertEqual(re.findall(r"B\.IOS\s+(S\d+)(?:\.reuse)?[ \t]*$", text, re.M),
                          bindings * 2, text)
 
     def test_no_uninitialized_predicate(self):

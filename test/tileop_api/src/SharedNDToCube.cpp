@@ -95,9 +95,7 @@ extern "C" void shared_nd_static_offset(M32 &dst, M32 &input) {
   TMOV_SHARED_ND_TO_CUBE(dst, view);
 }
 
-extern "C" void shared_nd_zero(M32 &dst) {
-  // No source allocation, handle read, GPR offset check or metadata update.
-  Parent32 unavailable;
-  auto view = range::shared_nd_subview<32>(unavailable, ~uintptr_t{0});
+extern "C" void shared_nd_invalid_offset(M32 &dst, Parent32 &src) {
+  auto view = range::shared_nd_subview<32>(src, ~uintptr_t{0});
   TMOV_SHARED_ND_TO_CUBE(dst, view);
 }

@@ -7,7 +7,7 @@ BASIC = '''
 entry:
   %pe = call i64 @llvm.linx.get.thread.id()
   %guard = icmp eq i64 %pe, 0
-  %tile = call <128 x i32> asm sideeffect "BSTART.TIMG2COL B.IOT mask=1111, last, ->", ""()
+  %tile = call <128 x i32> asm sideeffect "BSTART.TIMG2COL B.IOT last, ->$0<${10:Z}>", ""()
   br i1 %guard, label %store, label %exit
 store:
   call void asm sideeffect "BSTART.TLSU TSTORE, FP32", ""()

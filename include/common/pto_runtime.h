@@ -7,12 +7,13 @@
 /* Platform ABI, not an ISA launch instruction. Keep layout in sync with musl,
  * Linux and TileOP. The launcher publishes this immutable descriptor before
  * entering the same PC on PE0..3, with separate valid stacks and TLS. */
-#ifndef PTO_RUNTIME_INTRA
-#if defined(__linx) && defined(__clang__)
+#if !defined(PTO_RUNTIME_INTRA) && defined(__linx) && defined(__clang__)
+#if __has_attribute(linx_scalar_shareability)
 #define PTO_RUNTIME_INTRA __attribute__((linx_scalar_shareability("intra")))
-#else
-#define PTO_RUNTIME_INTRA
 #endif
+#endif
+#ifndef PTO_RUNTIME_INTRA
+#define PTO_RUNTIME_INTRA
 #endif
 
 #define PTO_RUNTIME_GROUP_CONTEXT_MAGIC 0x50544f47u

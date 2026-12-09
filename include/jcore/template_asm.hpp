@@ -3847,6 +3847,7 @@ void TLOAD_CUBE_ASS(cube_shape &dst, const gm_shape &src) {
 template <is_global_data_v gm_shape, is_tile_data_v tile_shape>
   requires(!tile_shape::IsCubeLayout || is_subview_v<tile_shape> ||
            is_assemble_v<tile_shape>)
+__attribute__((always_inline)) inline
 void TSTORE(gm_shape &dst, tile_shape &src) {
   static_assert(!is_assemble_v<tile_shape>,
                 "B.ASSEMBLE is destination-only and cannot wrap a TSTORE source");
@@ -4062,6 +4063,7 @@ void TSTORE(gm_shape &dst, tile_shape &src) {
 template <TmaPadValue Pad = TmaPadValue::Zero, is_local_tile_v cube_shape,
           is_global_data_v gm_shape>
   requires(cube_shape::IsCubeLayout)
+__attribute__((always_inline)) inline
 void TLOAD_CUBE(cube_shape &dst, gm_shape &src) {
   if constexpr (is_assemble_v<cube_shape>) {
     static_assert(!is_assemble_v<cube_shape>,
@@ -4298,6 +4300,7 @@ asm volatile(
 // exported.
 template <is_global_data_v gm_shape, is_local_tile_v cube_shape>
   requires(cube_shape::IsCubeLayout)
+__attribute__((always_inline)) inline
 void TSTORE_CUBE(gm_shape &dst, const cube_shape &src) {
   static_assert(!is_assemble_v<cube_shape>,
                 "B.ASSEMBLE is destination-only and cannot wrap a TSTORE source");
@@ -4579,6 +4582,7 @@ PTO_SHARED_INLINE void TSTORE(
 // the explicit expert interfaces.
 template <is_tile_data_v cube_shape, is_global_data_v gm_shape>
   requires(cube_shape::IsCubeLayout)
+__attribute__((always_inline)) inline
 void TLOAD(cube_shape &dst, gm_shape &src) {
   TLOAD_CUBE(dst, src);
 }
@@ -4592,6 +4596,7 @@ void TLOAD_ASS(cube_shape &dst, const gm_shape &src) {
 template <is_global_data_v gm_shape, is_tile_data_v cube_shape>
   requires(cube_shape::IsCubeLayout && !is_subview_v<cube_shape> &&
            !is_assemble_v<cube_shape>)
+__attribute__((always_inline)) inline
 void TSTORE(gm_shape &dst, const cube_shape &src) {
   TSTORE_CUBE(dst, src);
 }
@@ -19847,6 +19852,7 @@ PTO_SHARED_INLINE void reduce(Dst &dst, Src &src) {
 } // namespace pto_column_arg_detail
 
 template <is_tile_data_v Dst, is_tile_data_v Src>
+__attribute__((always_inline)) inline
 void TCOLARGMAX(Dst &dst, Src &src) {
   static_assert(std::is_same_v<typename Dst::DType, uint32_t>,
                 "TCOLARGMAX destination must use U32 indices");
@@ -19854,6 +19860,7 @@ void TCOLARGMAX(Dst &dst, Src &src) {
 }
 
 template <is_tile_data_v Dst, is_tile_data_v Src>
+__attribute__((always_inline)) inline
 void TCOLARGMIN(Dst &dst, Src &src) {
   static_assert(std::is_same_v<typename Dst::DType, uint32_t>,
                 "TCOLARGMIN destination must use U32 indices");
