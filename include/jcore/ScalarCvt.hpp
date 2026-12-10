@@ -10,9 +10,6 @@ template <class...> struct linx_cvt_false { enum { value = 0 }; };
 template <int RMode> struct linx_valid_rmode {
   enum { value = RMode >= pto::LINX_RNONE && RMode <= pto::LINX_RHB };
 };
-template <int Sat> struct linx_valid_sat {
-  enum { value = Sat == LINX_NOSAT || Sat == LINX_SAT };
-};
 
 // FCVTZ supplies the result and numeric flags. Only fractional FP32 values
 // need correction for RTO/RHB; every FP32 with |x| >= 2^23 is integral.

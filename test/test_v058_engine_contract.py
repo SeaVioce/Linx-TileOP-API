@@ -147,7 +147,8 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
 
     def test_tcvt_emits_dimensions_before_terminating_iot(self) -> None:
         tcvt = re.search(
-            r'(?s)template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,'
+            r'(?s)template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,'
+            r'\s*is_tile_data_v tile_shape_out,'
             r'\s*is_tile_data_v tile_shape_in>\n'
             r'void TCVT_T\(.*?\n}\n\n\n// PTO ISA 0.58 generic Local-to-Local TMOV',
             self.header,
@@ -157,12 +158,34 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         ordinary_branch = carrier.split('} else {', 1)[1]
         for instruction in (
                 '"BSTART.TEPL 27, %D1\\n"',
-                '".if %c[RMode] == 0\\nB.DATR %D2, RNONE\\n"',
+                'PTO_TCVT_DATR_ASM("%D2")',
                 '"B.DIM zero, %c5, ->lb0\\n"',
                 '"B.DIM zero, %c6, ->lb1\\n"',
                 '"B.DIM zero, %c7, ->lb2\\n"',
                 '"B.IOT %3, mask=1111, last, ->%0<%Z4>\\n"'):
             self.assertIn(instruction, ordinary_branch)
+
+    def test_tile_and_matrix_saturation_reach_datr(self) -> None:
+        tcvt_asm = (ROOT / "include/common/pto_tcvt_asm.hpp").read_text()
+        self.assertIn(r'".if %c[Saturate]\nB.DATR " OPERANDS ", sat\n"', tcvt_asm)
+        self.assertIn(r'".else\nB.DATR " OPERANDS NOSAT_SUFFIX', tcvt_asm)
+        for mode in ("RNONE", "RNE", "RTZ", "RTM", "RTP", "RNA", "RTO", "RHB"):
+            self.assertIn(f'PTO_DATR_SAT_ASM(DST ", {mode}", "")', tcvt_asm)
+        tile_tcvt = self.header.split("void TCVT_T(", 1)[1].split("\n}\n", 1)[0]
+        self.assertEqual(tile_tcvt.count('PTO_TCVT_DATR_ASM("%D2")'), 8)
+        self.assertEqual(tile_tcvt.count('[Saturate] "i"(Sat == LINX_SAT)'), 8)
+        self.assertIn("TCVT_T<RMode, Sat>(dst, src);", self.header)
+        matrix_header = self.header.split("#define PTO_MATMUL_HEADER", 1)[1].split(
+            "#define PTO_MATMUL_COMMON_INPUTS", 1
+        )[0]
+        self.assertEqual(matrix_header.count("PTO_DATR_SAT_ASM"), 28)
+        self.assertIn('[Saturate] "i"(matrix_datr_saturates<Attr>())', self.header)
+        matrix_sat = self.header.split("constexpr bool matrix_datr_saturates()", 1)[1].split(
+            "\n}", 1
+        )[0]
+        for unsupported in ("None", "VSHIFTS322S16", "SHIFTS322S16"):
+            self.assertIn(f"Attr.PreQuant != FixpPreQuantMode::{unsupported}", matrix_sat)
+        self.assertIn("!(Attr.CubeCtrl & CubeCtrlRawAccumulator)", matrix_sat)
 
     def test_tcvt_same_type_rounding_scope_is_compile_time_checked(self) -> None:
         self.assertIn("is_tcvt_same_type_round_integral_fp", self.header)
@@ -181,11 +204,13 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
                       "PREFIX", "TILEARRAY"):
             self.assertIn(f"SHOULD_FAIL_TCVT_SAME_TYPE_RTO_{dtype}", negative)
         # The emitter still carries RTO for unrelated legal conversion pairs.
-        self.assertIn("RTO\\n", self.header)
+        tcvt_asm = (ROOT / "include/common/pto_tcvt_asm.hpp").read_text()
+        self.assertIn('PTO_DATR_SAT_ASM(DST ", RTO", "")', tcvt_asm)
 
     def test_tcvt_cube_layout_closure_uses_destination_tsize(self) -> None:
         tcvt = re.search(
-            r'(?s)template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,'
+            r'(?s)template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,'
+            r'\s*is_tile_data_v tile_shape_out,'
             r'\s*is_tile_data_v tile_shape_in>\n'
             r'void TCVT_T\(.*?\n}\n\n\n// PTO ISA 0.58 generic Local-to-Local TMOV',
             self.header,
@@ -206,7 +231,8 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
     def test_tcvt_cube_m_encodes_only_source_valid_col_and_row(self) -> None:
         """CUBE-M TCVT must omit the non-defaultable LB2 field."""
         tcvt = re.search(
-            r'(?s)template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,'
+            r'(?s)template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,'
+            r'\s*is_tile_data_v tile_shape_out,'
             r'\s*is_tile_data_v tile_shape_in>\n'
             r'void TCVT_T\(.*?\n}\n\n\n// PTO ISA 0.58 generic Local-to-Local TMOV',
             self.header,
@@ -493,7 +519,8 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         # legality predicate (issue #267): a Vec-location CUBE_M16/M32 tile is
         # convertible, and only the CUBE layout and valid shape are preserved.
         tcvt = re.search(
-            r'(?s)template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,'
+            r'(?s)template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,'
+            r'\s*is_tile_data_v tile_shape_out,'
             r'\s*is_tile_data_v tile_shape_in>\n'
             r'void TCVT_T\(.*?\n}\n\n\n// PTO ISA 0.58 generic Local-to-Local TMOV',
             self.header,
@@ -941,11 +968,11 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         tile = PTO_TILE.read_text(encoding="utf-8")
         self.assertIn('".if %c[PreQuant] == 0 && %c[CCTRL] == 0\\n"', self.header)
         self.assertIn(
-            '"B.DATR %D[DataTypeB], byte0, Zero, RNONE, NOSAT\\n"',
+            'PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNONE", ", NOSAT")',
             self.header,
         )
         self.assertIn(
-            '"B.DATR %D[DataTypeB], byte0, Zero, RNE, NOSAT\\n"', self.header
+            'PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNE", ", NOSAT")', self.header
         )
         self.assertIn("matrix_accumulator_type_code", tile)
         self.assertIn("MatrixNumericClass::Unsigned", tile)

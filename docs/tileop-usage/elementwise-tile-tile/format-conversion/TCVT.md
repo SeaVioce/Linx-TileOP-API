@@ -8,11 +8,13 @@
 ## C++ 接口
 
 ```cpp
-template <int RMode = LINX_RNONE, is_tile_data_v DstTile,
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          is_tile_data_v DstTile,
           is_tile_data_v SrcTile>
 void TCVT(DstTile &dst, SrcTile &src);
 
-template <int RMode = LINX_RNONE, is_tile_data_v DstTile,
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          is_tile_data_v DstTile,
           is_tile_data_v SrcTile>
 void TCVT_T(DstTile &dst, SrcTile &src);  // 同上（兼容别名）
 ```
@@ -53,6 +55,15 @@ no-op。跨类型转换、scalar conversion、E8M0/E6M2 及 packed 类型不适�
 注意 E8M0 的 RNE 语义是几何中点（√2），不等价于 floor；尾数在
 (√2, 2) 区间的输入用默认 RNE 会进位到 ceil，因此 MX scale 链路必须
 显式选择 `LINX_RDN`。
+
+### 饱和模式（Sat）
+
+`LINX_NOSAT` 是默认值，保留原有转换行为。选择 `LINX_SAT` 后，超出
+目标类型表示范围的有限结果会被限制在相应的边界。它与舍入模式独立：
+
+```cpp
+TCVT<LINX_RNE, LINX_SAT>(dst_fp16, src_fp32);
+```
 
 ### Destination assembly：`TCVT_ASS`
 

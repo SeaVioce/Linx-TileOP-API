@@ -21,5 +21,11 @@ static_assert(LINX_RNONE == 0 && LINX_RNE == 1 && LINX_RTZ == 2 &&
 
 enum LinxSat { LINX_NOSAT = 0, LINX_SAT = 1 };
 static_assert(LINX_NOSAT == 0 && LINX_SAT == 1);
+
+namespace detail {
+template <int Sat> struct linx_valid_sat {
+  enum { value = Sat == LINX_NOSAT || Sat == LINX_SAT };
+};
+} // namespace detail
 } // namespace pto
 #endif

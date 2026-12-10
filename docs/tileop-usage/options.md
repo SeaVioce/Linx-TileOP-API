@@ -144,6 +144,19 @@ struct Options;
 builder 返回新 options，可以继续链式配置。也可以显式写
 `fixp::Options<FixpAttr::keep_acc()>{}`，但常用 helper 更易读。
 
+### CUBE 结果饱和（Sat）
+
+矩阵和矩阵向量运算默认使用 `LINX_NOSAT`。可以通过 `FixpAttr::with_sat`
+或选项链开启饱和，使超出目标类型范围的转换结果限制在边界上：
+
+```cpp
+TMATMUL<FixpAttr::f16().with_sat(LINX_SAT)>(dst, a, b);
+TMATMUL(dst, a, b, fixp::f16().with_sat<LINX_SAT>());
+```
+
+该选项编码在 `B.DATR` 中。无预量化、固定移位模式以及 raw accumulator
+输出不能启用饱和。
+
 ## 4. B.FPATR 字段
 
 业务字段的表达顺序为：
@@ -534,7 +547,9 @@ TMATMUL_MX_BIAS(d, local_a, scale_a, shared_b, scale_b, bias, options, groupM);
 - CScale 必须为 Local U8 `CUBE_M32` Tile，valid shape 为 `M x 1`，且 accumulator 为 FP32；
 - `B.DATR` 负责 destination conversion controls。B.FPATR 存在时按 PreQuantMode 分派：
   `None`、fixed floating（含 `F322F16`/`F322BF16` 及 QF322*Pre 固定舍入模式 25/26/28/32-37）
-  和 fixed shift 模式一律发射 `RMode=RNONE`；仅可编程整数模式保留 `RNE` 舍入选择；`Sat` 始终为 0；
+  和 fixed shift 模式使用 `RMode=RNONE`，其余预量化模式沿用 `RNE`。
+  `Sat` 默认是 `LINX_NOSAT`，支持饱和的目标转换可设置 `LINX_SAT`。
+  `None`、fixed shift 和 raw accumulator 输出要求 `LINX_NOSAT`。
 - 完整 bundle 的 field、B.DATR、operand count、alias、shape 和 allocation preflight 在
   消费 source 或产生 destination effect 前完成。
 

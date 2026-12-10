@@ -68,7 +68,7 @@ def translate_default_rules(text: str) -> str:
     rules = []
 
     if "AType as BType" in text:
-        rules.append("数据类型编码始终使用 `AType`；省略 `B.DATR` 时，`BType` 沿用 `AType`，舍入模式使用 `RNE`，并关闭饱和处理。")
+        rules.append("数据类型编码使用 `AType`。指令省略 `B.DATR` 时，`BType` 沿用 `AType`，舍入使用 `RNE`，饱和关闭。")
     elif "PadValue=Null" in text or "PadValue is Null" in text:
         suffix = "，布局使用 `NORM`" if "Layout=NORM" in text or "selects NORM" in text else ""
         rules.append(f"省略 `B.DATR` 时，padding 值使用 `Null`{suffix}。")
@@ -528,7 +528,7 @@ def valid_region_rules(name: str) -> str:
             "| 物理容量 / SizeCode | 只决定容量，不重新定义逻辑 shape。 |\n"
             "| 输出 padding | 除非本操作明确规定填充值或传播规则，否则视为不可依赖。 |")
 
-def default_values(sigs: list[str], spec_text: str = "") -> str:
+def default_values(sigs: list[str], spec_text: str = "", name: str = "") -> str:
     rows = []
     for signature in sigs:
         params = signature[signature.find("(") + 1:signature.rfind(")")]
@@ -551,6 +551,11 @@ def default_values(sigs: list[str], spec_text: str = "") -> str:
         encoded = re.sub(r"\bPTO-SPEC\b", "this page", encoded)
         encoded = re.sub(r"\bASL-bound\b", "", encoded)
         result += "\n\n### 编码字段和省略值\n\n" + translate_default_rules(encoded)
+
+    if name.startswith(("TMATMUL", "TGEMV")):
+        result += "\n\n" + (
+            'C++ API 发出 `B.DATR` 时，`PreQuant=None`、固定浮点舍入和固定移位模式使用 `RNONE`，其余预量化模式沿用 `RNE`。`Sat` 默认为 `LINX_NOSAT`，支持饱和的目标转换可通过 `FixpAttr::with_sat(LINX_SAT)` 或 `with_sat<LINX_SAT>()` 开启。无预量化、固定移位和 raw accumulator 输出要求 `LINX_NOSAT`。'
+        )
 
     result += "\n\n`fixp::Options` 内部字段的默认值和合法组合见 [Options 指南](../../options.md)。"
     return result
@@ -959,7 +964,7 @@ def render(name: str, spec: Path, header: str, existing: str = "") -> str:
 
 ## 默认值
 
- {default_values(sigs, text)}
+ {default_values(sigs, text, name)}
 
 ## 异常和边界行为
 

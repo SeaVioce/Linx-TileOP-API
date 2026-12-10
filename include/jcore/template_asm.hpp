@@ -11,6 +11,7 @@
 #include "common/pto_indexed_mask.hpp"
 #include "common/pto_tile_region.hpp"
 #include "common/pto_row_expand_asm.hpp"
+#include "common/pto_tcvt_asm.hpp"
 
 using namespace pto;
 
@@ -106,25 +107,6 @@ atomic_tstore_carrier(const Predicate<Basis> &);
   (Source::ValidCol == DYNAMIC || Source::ValidCol == 1 ||                     \
    (Source::IsCubeLayout && Source::ValidCol >= 1 &&                           \
     Source::ValidCol <= Source::CubeCellCols))
-
-// TCVT for a CUBE_M16/M32 source preserves the Tile descriptors' CUBE layout,
-// while B.DATR.Layout remains NORM and is therefore omitted. B.DATR carries
-// only the destination dtype and rounding mode: TileOperandsLegal_TCVT requires
-// CurrentBundleDataLayout() == TileDataLayout_NORM for a CUBE M-format source
-// (pto-spec a7331d2b, issue #178). The destination CELL shape and TSize are
-// derived independently from the destination DataType. CUBE-M TCVT encodes
-// source ValidCol/ValidRow in LB0/LB1 and omits LB2; the omitted field has the
-// architectural default value 1. Consecutive B.DATR instructions do not merge
-// attributes.
-#define PTO_CUBE_TCVT_DATR_ASM                                                 \
-  ".if %c[RMode] == 0\nB.DATR %D2, RNONE\n"                                    \
-  ".elseif %c[RMode] == 1\nB.DATR %D2, RNE\n"                                  \
-  ".elseif %c[RMode] == 2\nB.DATR %D2, RTZ\n"                                  \
-  ".elseif %c[RMode] == 3\nB.DATR %D2, RTM\n"                                  \
-  ".elseif %c[RMode] == 4\nB.DATR %D2, RTP\n"                                  \
-  ".elseif %c[RMode] == 5\nB.DATR %D2, RNA\n"                                  \
-  ".elseif %c[RMode] == 6\nB.DATR %D2, RTO\n"                                  \
-  ".elseif %c[RMode] == 7\nB.DATR %D2, RHB\n.endif\n"
 
 // Generic TEPL wrappers bind operands directly from `data()` and therefore do
 // not attach B.SUBVIEW.  A TPARTVIEW fragment must go through the dedicated
@@ -227,11 +209,23 @@ void ACCCVT_RMAX_SCALE_NZ2DN(tile_shape_max &, tile_shape_out &,
 // LINX_RNONE keeps the historical TCVT encoding (operation default, i.e.
 // RNE). LINX_RDN is the RTM floor needed by MX E8M0 scale quantization
 // (OCP MX 6.3).
-template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,
+// TCVT for a CUBE_M16/M32 source preserves the Tile descriptors' CUBE layout,
+// while B.DATR.Layout remains NORM and is therefore omitted. B.DATR carries
+// the destination dtype, rounding mode, and saturation. TileOperandsLegal_TCVT
+// requires CurrentBundleDataLayout() == TileDataLayout_NORM for a CUBE M-format source
+// (pto-spec a7331d2b, issue #178). The destination CELL shape and TSize are
+// derived independently from the destination DataType. CUBE-M TCVT encodes
+// source ValidCol/ValidRow in LB0/LB1 and omits LB2; the omitted field has the
+// architectural default value 1. Consecutive B.DATR instructions do not merge
+// attributes.
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          is_tile_data_v tile_shape_out,
           is_tile_data_v tile_shape_in>
 void TCVT_T(tile_shape_out &dst, tile_shape_in &src) {
   static_assert(RMode >= LINX_RNONE && RMode <= LINX_RHB,
                 "TCVT RMode must be a LinxRMode value");
+  static_assert(pto::detail::linx_valid_sat<Sat>::value,
+                "TCVT Sat must be a LinxSat value");
   static_assert(is_legal_tcvt_datatype_pair(
                     type_traits<typename tile_shape_in::DType>::TypeCode,
                     type_traits<typename tile_shape_out::DType>::TypeCode),
@@ -270,7 +264,7 @@ void TCVT_T(tile_shape_out &dst, tile_shape_in &src) {
     if constexpr (tile_shape_in::ValidCol > 0 && tile_shape_in::ValidRow > 0) {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      PTO_CUBE_TCVT_DATR_ASM
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
       "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
@@ -282,12 +276,12 @@ asm volatile(
         "i"(tile_shape_in::ValidCol),
         "i"(tile_shape_in::ValidRow),
         [ElemLayout] "i"(local_layout_code_v<tile_shape_out>),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
     else if constexpr (tile_shape_in::ValidCol > 0 && tile_shape_in::ValidRow < 0) {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      PTO_CUBE_TCVT_DATR_ASM
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
       "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
@@ -299,12 +293,12 @@ asm volatile(
         "i"(tile_shape_in::ValidCol),
         [tcvt_row] "r"(src.GetValidRow()),
         [ElemLayout] "i"(local_layout_code_v<tile_shape_out>),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
     else if constexpr (tile_shape_in::ValidCol < 0 && tile_shape_in::ValidRow > 0) {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      PTO_CUBE_TCVT_DATR_ASM
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
       "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
@@ -316,12 +310,12 @@ asm volatile(
         [tcvt_col] "r"(src.GetValidCol()),
         "i"(tile_shape_in::ValidRow),
         [ElemLayout] "i"(local_layout_code_v<tile_shape_out>),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
     else {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      PTO_CUBE_TCVT_DATR_ASM
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
       "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
@@ -333,7 +327,7 @@ asm volatile(
         [tcvt_col] "r"(src.GetValidCol()),
         [tcvt_row] "r"(src.GetValidRow()),
         [ElemLayout] "i"(local_layout_code_v<tile_shape_out>),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
   } else {
     static_assert(!tile_shape_out::IsCubeLayout,
@@ -374,15 +368,7 @@ asm volatile(
     if constexpr (tile_shape_in::ValidCol > 0 && tile_shape_in::ValidRow > 0) {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      ".if %c[RMode] == 0\nB.DATR %D2, RNONE\n"
-      ".elseif %c[RMode] == 1\nB.DATR %D2, RNE\n"
-      ".elseif %c[RMode] == 2\nB.DATR %D2, RTZ\n"
-      ".elseif %c[RMode] == 3\nB.DATR %D2, RTM\n"
-      ".elseif %c[RMode] == 4\nB.DATR %D2, RTP\n"
-      ".elseif %c[RMode] == 5\nB.DATR %D2, RNA\n"
-      ".elseif %c[RMode] == 6\nB.DATR %D2, RTO\n"
-      ".elseif %c[RMode] == 7\nB.DATR %D2, RHB\n"
-      ".endif\n"
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
@@ -395,20 +381,12 @@ asm volatile(
         "i"(tile_shape_in::ValidCol),
         "i"(tile_shape_in::ValidRow),
         "i"(tile_shape_out::Cols),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
     else if constexpr (tile_shape_in::ValidCol > 0 && tile_shape_in::ValidRow < 0) {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      ".if %c[RMode] == 0\nB.DATR %D2, RNONE\n"
-      ".elseif %c[RMode] == 1\nB.DATR %D2, RNE\n"
-      ".elseif %c[RMode] == 2\nB.DATR %D2, RTZ\n"
-      ".elseif %c[RMode] == 3\nB.DATR %D2, RTM\n"
-      ".elseif %c[RMode] == 4\nB.DATR %D2, RTP\n"
-      ".elseif %c[RMode] == 5\nB.DATR %D2, RNA\n"
-      ".elseif %c[RMode] == 6\nB.DATR %D2, RTO\n"
-      ".elseif %c[RMode] == 7\nB.DATR %D2, RHB\n"
-      ".endif\n"
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
@@ -421,20 +399,12 @@ asm volatile(
         "i"(tile_shape_in::ValidCol),
         [tcvt_row] "r"(src.GetValidRow()),
         "i"(tile_shape_out::Cols),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
     else if constexpr (tile_shape_in::ValidCol < 0 && tile_shape_in::ValidRow > 0) {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      ".if %c[RMode] == 0\nB.DATR %D2, RNONE\n"
-      ".elseif %c[RMode] == 1\nB.DATR %D2, RNE\n"
-      ".elseif %c[RMode] == 2\nB.DATR %D2, RTZ\n"
-      ".elseif %c[RMode] == 3\nB.DATR %D2, RTM\n"
-      ".elseif %c[RMode] == 4\nB.DATR %D2, RTP\n"
-      ".elseif %c[RMode] == 5\nB.DATR %D2, RNA\n"
-      ".elseif %c[RMode] == 6\nB.DATR %D2, RTO\n"
-      ".elseif %c[RMode] == 7\nB.DATR %D2, RHB\n"
-      ".endif\n"
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
@@ -447,20 +417,12 @@ asm volatile(
         [tcvt_col] "r"(src.GetValidCol()),
         "i"(tile_shape_in::ValidRow),
         "i"(tile_shape_out::Cols),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
     else {
 asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      ".if %c[RMode] == 0\nB.DATR %D2, RNONE\n"
-      ".elseif %c[RMode] == 1\nB.DATR %D2, RNE\n"
-      ".elseif %c[RMode] == 2\nB.DATR %D2, RTZ\n"
-      ".elseif %c[RMode] == 3\nB.DATR %D2, RTM\n"
-      ".elseif %c[RMode] == 4\nB.DATR %D2, RTP\n"
-      ".elseif %c[RMode] == 5\nB.DATR %D2, RNA\n"
-      ".elseif %c[RMode] == 6\nB.DATR %D2, RTO\n"
-      ".elseif %c[RMode] == 7\nB.DATR %D2, RHB\n"
-      ".endif\n"
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM %[tcvt_col], 0, ->lb0\n"
       "B.DIM %[tcvt_row], 0, ->lb1\n"
       "B.DIM zero, %c7, ->lb2\n"
@@ -473,7 +435,7 @@ asm volatile(
         [tcvt_col] "r"(src.GetValidCol()),
         [tcvt_row] "r"(src.GetValidRow()),
         "i"(tile_shape_out::Cols),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
     );    }
   }
 }
@@ -6650,76 +6612,76 @@ namespace pto_matmul_detail {
 // QF322BF16Pre(34), VQF322BF16Pre(36), and VQF322FP8Pre(37); all of these
 // must emit RNONE. Only the programmable integer pre-quant modes retain
 // the RNE spelling through the trailing fallback.
-#define PTO_MATMUL_HEADER(OPCODE, EXTRA_ATTRS)                                  \
-  "BSTART.CUBE " OPCODE ", %D[DataTypeA]\n"                                      \
-  ".if %c[PreQuant] == 0 && %c[CCTRL] == 0\n"                                    \
-  "B.DATR %D[DataTypeB], byte0, Zero, RNONE, NOSAT\n"                            \
-  ".elseif %c[PreQuant] == 0 && %c[CCTRL] == 1\n"                                \
-  "B.DATR %D[DataTypeB], byte0, Max, RNONE, NOSAT\n"                             \
-  ".elseif %c[PreQuant] == 0 && %c[CCTRL] == 2\n"                                \
-  "B.DATR %D[DataTypeB], byte0, Min, RNONE, NOSAT\n"                             \
-  ".elseif %c[PreQuant] == 0 && %c[CCTRL] == 3\n"                                \
-  "B.DATR %D[DataTypeB], byte0, Null, RNONE, NOSAT\n"                            \
-  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 0\n" \
-  "B.DATR %D[DataTypeB], byte0, Zero, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 1\n" \
-  "B.DATR %D[DataTypeB], byte0, Max, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 2\n" \
-  "B.DATR %D[DataTypeB], byte0, Min, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 3\n" \
-  "B.DATR %D[DataTypeB], byte0, Null, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 0\n" \
-  "B.DATR %D[DataTypeB], byte0, Zero, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 1\n" \
-  "B.DATR %D[DataTypeB], byte0, Max, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 2\n" \
-  "B.DATR %D[DataTypeB], byte0, Min, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 3\n" \
-  "B.DATR %D[DataTypeB], byte0, Null, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 0\n" \
-  "B.DATR %D[DataTypeB], byte0, Zero, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 1\n" \
-  "B.DATR %D[DataTypeB], byte0, Max, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 2\n" \
-  "B.DATR %D[DataTypeB], byte0, Min, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 3\n" \
-  "B.DATR %D[DataTypeB], byte0, Null, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 0\n" \
-  "B.DATR %D[DataTypeB], byte0, Zero, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 1\n" \
-  "B.DATR %D[DataTypeB], byte0, Max, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 2\n" \
-  "B.DATR %D[DataTypeB], byte0, Min, RNONE, NOSAT\n" \
-  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 3\n" \
-  "B.DATR %D[DataTypeB], byte0, Null, RNONE, NOSAT\n" \
-  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || " \
-  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || " \
-  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || " \
-  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 0\n" \
-  "B.DATR %D[DataTypeB], byte0, Zero, RNONE, NOSAT\n"              \
-  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || " \
-  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || " \
-  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || " \
-  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 1\n" \
-  "B.DATR %D[DataTypeB], byte0, Max, RNONE, NOSAT\n"               \
-  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || " \
-  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || " \
-  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || " \
-  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 2\n" \
-  "B.DATR %D[DataTypeB], byte0, Min, RNONE, NOSAT\n"               \
-  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || " \
-  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || " \
-  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || " \
-  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 3\n" \
-  "B.DATR %D[DataTypeB], byte0, Null, RNONE, NOSAT\n"              \
-  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 0\n"                                \
-  "B.DATR %D[DataTypeB], byte0, Zero, RNE, NOSAT\n"                              \
-  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 1\n"                                \
-  "B.DATR %D[DataTypeB], byte0, Max, RNE, NOSAT\n"                               \
-  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 2\n"                                \
-  "B.DATR %D[DataTypeB], byte0, Min, RNE, NOSAT\n"                               \
-  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 3\n"                                \
-  "B.DATR %D[DataTypeB], byte0, Null, RNE, NOSAT\n"                              \
+#define PTO_MATMUL_HEADER(OPCODE, EXTRA_ATTRS)                               \
+  "BSTART.CUBE " OPCODE ", %D[DataTypeA]\n"                                  \
+  ".if %c[PreQuant] == 0 && %c[CCTRL] == 0\n"                                \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 0 && %c[CCTRL] == 1\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Max, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 0 && %c[CCTRL] == 2\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Min, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 0 && %c[CCTRL] == 3\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Null, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 0\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 1\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Max, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 2\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Min, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 1 && %c[CCTRL] == 3\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Null, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 0\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 1\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Max, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 2\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Min, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 12 && %c[CCTRL] == 3\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Null, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 0\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 1\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Max, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 2\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Min, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 13 && %c[CCTRL] == 3\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Null, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 0\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 1\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Max, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 2\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Min, RNONE", ", NOSAT")            \
+  ".elseif %c[PreQuant] == 16 && %c[CCTRL] == 3\n"                           \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Null, RNONE", ", NOSAT")           \
+  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || "                    \
+  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || "                             \
+  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || "                             \
+  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 0\n"            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNONE", ", NOSAT")           \
+  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || "                    \
+  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || "                             \
+  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || "                             \
+  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 1\n"            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Max, RNONE", ", NOSAT")            \
+  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || "                    \
+  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || "                             \
+  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || "                             \
+  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 2\n"            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Min, RNONE", ", NOSAT")            \
+  ".elseif (%c[PreQuant] == 25 || %c[PreQuant] == 26 || "                    \
+  "%c[PreQuant] == 28 || %c[PreQuant] == 32 || "                             \
+  "%c[PreQuant] == 33 || %c[PreQuant] == 34 || "                             \
+  "%c[PreQuant] == 36 || %c[PreQuant] == 37) && %c[CCTRL] == 3\n"            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Null, RNONE", ", NOSAT")           \
+  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 0\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Zero, RNE", ", NOSAT")             \
+  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 1\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Max, RNE", ", NOSAT")              \
+  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 2\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Min, RNE", ", NOSAT")              \
+  ".elseif %c[PreQuant] != 0 && %c[CCTRL] == 3\n"                            \
+  PTO_DATR_SAT_ASM("%D[DataTypeB], byte0, Null, RNE", ", NOSAT")             \
   ".endif\n" EXTRA_ATTRS                                                     \
   "B.DIM %[M], 0, ->lb0\n"                                                   \
   "B.DIM zero, %c[N], ->lb1\n"                                               \
@@ -6762,7 +6724,21 @@ inline size_t matrix_valid_col(const Matrix &matrix) {
   "%c[GroupMaxEn], %c[RowMaxInit], %c[MaxAbsEn], %c[TransA], %c[TransB], " \
   "%c[CScaleEn]\n"
 
+template <FixpAttr Attr>
+constexpr bool matrix_datr_saturates() {
+  static_assert(pto::detail::linx_valid_sat<Attr.Sat>::value,
+                "Matrix Sat must be a LinxSat value");
+  static_assert(Attr.Sat == LINX_NOSAT ||
+                    (Attr.PreQuant != FixpPreQuantMode::None &&
+                     Attr.PreQuant != FixpPreQuantMode::VSHIFTS322S16 &&
+                     Attr.PreQuant != FixpPreQuantMode::SHIFTS322S16 &&
+                     !(Attr.CubeCtrl & CubeCtrlRawAccumulator)),
+                "Matrix SAT requires a saturation-capable PreQuant mode");
+  return Attr.Sat == LINX_SAT;
+}
+
 #define PTO_FIXP_ATTR_INPUTS \
+  [Saturate] "i"(matrix_datr_saturates<Attr>()), \
   [PreQuant] "i"(static_cast<uint8_t>(Attr.PreQuant)), \
   [ReluMode] "i"(static_cast<uint8_t>(Attr.Relu)), \
   [GroupNCode] "i"(Attr.GroupNCode), [RowMaxEn] "i"(Attr.RowMaxEn), \
@@ -7302,7 +7278,7 @@ PTO_SHARED_INLINE void matmul_slot_impl(Dst &dst) {
       tile_type_traits<typename Dst::TileDType>::TilesizeCode;
   asm volatile(
       "BSTART.CUBE TMATMUL, FP32\n"
-      "B.DATR FP32, byte0, Zero, RNONE, NOSAT\n"
+      PTO_DATR_SAT_ASM("FP32, byte0, Zero, RNONE", ", NOSAT")
       PTO_FIXP_ATTR
       "B.DIM zero, %c[M], ->lb0\n"
       "B.DIM zero, %c[N], ->lb1\n"
@@ -15383,10 +15359,11 @@ void TSUBC(tile_shape &dst, tile_shape &src0, tile_shape &src1, tile_shape &src2
 
 // TCVT: elementwise type conversion (opcode 27, already has TCVT_T)
 // Use TCVT_T(dst, src) for this; TCVT is aliased below for convenience.
-template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          is_tile_data_v tile_shape_out,
           is_tile_data_v tile_shape_in>
 void TCVT(tile_shape_out &dst, tile_shape_in &src) {
-  TCVT_T<RMode>(dst, src);
+  TCVT_T<RMode, Sat>(dst, src);
 }
 //===--- TEPL Mode 1: tile-scalar elementwise ops (BSTART.TEPL) ---===//
 // opcode = Mode(1) * 32 + Function = 32 + Function.
@@ -16790,7 +16767,8 @@ PTO_PREFIX_SCALAR_WRAPPER(TMULS, 34)
 // TCVT from a reduction-prefix source (PTO #311). The view's logical valid
 // shape and CUBE layout are preserved; only the destination dtype (and
 // RMode) may differ, mirroring the ordinary CUBE_M16/M32 TCVT contract.
-template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          is_tile_data_v tile_shape_out,
           typename View>
   requires(std::is_same_v<typename View::DType,
                           typename View::SubTileType::DType> &&
@@ -16800,6 +16778,10 @@ template <int RMode = LINX_RNONE, is_tile_data_v tile_shape_out,
            tile_shape_out::ValidCol == View::ValidCol &&
            tile_shape_out::BFractal == View::BFractal)
 void TCVT(tile_shape_out &dst, View &src) {
+  static_assert(RMode >= LINX_RNONE && RMode <= LINX_RHB,
+                "TCVT RMode must be a LinxRMode value");
+  static_assert(pto::detail::linx_valid_sat<Sat>::value,
+                "TCVT Sat must be a LinxSat value");
   static_assert(tile_shape_out::BFractal == View::BFractal,
                 "TCVT CUBE_M16/M32 conversion must preserve the CUBE layout");
   static_assert(
@@ -16814,7 +16796,7 @@ void TCVT(tile_shape_out &dst, View &src) {
   const uintptr_t prefix_base_units = src.GetRangeBase();
   asm volatile(
       "BSTART.TEPL 27, %D1\n"
-      PTO_CUBE_TCVT_DATR_ASM
+      PTO_TCVT_DATR_ASM("%D2")
       "B.DIM zero, %c5, ->lb0\n"
       "B.DIM zero, %c6, ->lb1\n"
       "B.IOT %3, mask=1111, last, ->%0<%Z4>\n"
@@ -16828,7 +16810,7 @@ void TCVT(tile_shape_out &dst, View &src) {
         "i"(View::ValidRow),
         "r"(prefix_base_units),
         [ElemLayout] "i"(local_layout_code_v<tile_shape_out>),
-        [RMode] "i"(RMode)
+        [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
   );
 }
 

@@ -7,6 +7,7 @@
 #include <type_traits>
 
 #include "pto_memory.hpp"
+#include "common/pto_rounding.hpp"
 
 namespace pto {
 
@@ -201,6 +202,13 @@ struct FixpAttr {
   bool TransB = false;
   bool CScaleEn = false;
   CubeControl CubeCtrl = CubeCtrlNone;
+  LinxSat Sat = LINX_NOSAT;
+
+  constexpr FixpAttr with_sat(LinxSat Mode) const {
+    FixpAttr Attr = *this;
+    Attr.Sat = Mode;
+    return Attr;
+  }
 
   // CUBE InternalAcc control setters (PTO-ISA 0.58.6, spec#236). CCTRL[0]
   // (raw accumulator D) forbids final post-process; CCTRL[1] (ACC-only
@@ -2203,6 +2211,15 @@ struct Options {
       : QuantDescriptor(QuantDescriptor), LReluDescriptor(LReluDescriptor),
         Quant(Quant), Relu(Relu), RowIn(RowIn), RowOut(RowOut),
         GroupOut(GroupOut), CScale(CScale) {}
+
+  template <LinxSat Mode>
+  __attribute__((always_inline)) constexpr auto with_sat() const {
+    constexpr FixpAttr NewAttr = Attr.with_sat(Mode);
+    return Options<NewAttr, QuantTile, ReluTile, RowMaxIn, RowMaxOut,
+                   GroupMaxOut, CScaleTile>(QuantDescriptor, LReluDescriptor,
+                                           Quant, Relu, RowIn, RowOut,
+                                           GroupOut, CScale);
+  }
 
   template <bool Enable = true>
   __attribute__((always_inline)) constexpr auto transpose_a() const {

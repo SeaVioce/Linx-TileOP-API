@@ -3,6 +3,7 @@
 
 #include "common/pto_tile_region.hpp"
 #include "common/pto_row_expand_asm.hpp"
+#include "common/pto_tcvt_asm.hpp"
 
 namespace pto {
 
@@ -786,18 +787,8 @@ PTO_REGION_ALWAYS_INLINE void TMOV(
 // one-to-one; this mirrors the ordinary TCVT_T emitter (jcore/template_asm.hpp)
 // so the assembly producer that writes a slot can request MX-scale rounding
 // (e.g. LINX_RDN -> RTM floor for BF16 -> E8M0). %D2 is the destination dtype.
-#define PTO_REGION_TCVT_DATR_ASM                                             \
-  ".if %c[RMode] == 0\nB.DATR %D2, RNONE\n"                                 \
-  ".elseif %c[RMode] == 1\nB.DATR %D2, RNE\n"                               \
-  ".elseif %c[RMode] == 2\nB.DATR %D2, RTZ\n"                               \
-  ".elseif %c[RMode] == 3\nB.DATR %D2, RTM\n"                               \
-  ".elseif %c[RMode] == 4\nB.DATR %D2, RTP\n"                               \
-  ".elseif %c[RMode] == 5\nB.DATR %D2, RNA\n"                               \
-  ".elseif %c[RMode] == 6\nB.DATR %D2, RTO\n"                               \
-  ".elseif %c[RMode] == 7\nB.DATR %D2, RHB\n.endif\n"
-
-template <int ParentSize, bool Init, bool Last, int RMode, typename SubTile,
-          typename In>
+template <int ParentSize, bool Init, bool Last, int RMode, int Sat,
+          typename SubTile, typename In>
 PTO_REGION_ALWAYS_INLINE void
 pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
   // TCVT ASL (format-conversion/TCVT.asl): "For a CUBE_M16 or CUBE_M32
@@ -824,8 +815,10 @@ pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
                        SubTile::Cols == In::Cols),
                 "TCVT assembly slot requires equal physical Rows/Cols for "
                 "ordinary (RowMajor) sources");
-  static_assert(RMode >= 0 && RMode <= 7,
+  static_assert(RMode >= LINX_RNONE && RMode <= LINX_RHB,
                 "TCVT RMode must be a LinxRMode value");
+  static_assert(pto::detail::linx_valid_sat<Sat>::value,
+                "TCVT Sat must be a LinxSat value");
   static_assert(
       !(RMode == LINX_RTO &&
         is_tcvt_same_type_round_integral_fp(
@@ -845,7 +838,7 @@ pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
   const uintptr_t range_base_units = dst.range_base_units();
 #define PTO_REGION_TCVT_ASSEMBLY_PREFIX                                    \
   "BSTART.TEPL 27, %D1\n"                                                  \
-  PTO_REGION_TCVT_DATR_ASM                                                 \
+  PTO_TCVT_DATR_ASM("%D2")                                                   \
   "B.DIM zero, %c4, ->lb0\n"                                               \
   "B.DIM zero, %c5, ->lb1\n"
 #define PTO_REGION_TCVT_ASSEMBLY_SUFFIX                                    \
@@ -860,7 +853,7 @@ pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
   "i"(SubTile::Cols),                                                        \
   "i"(ParentSize),                                                           \
   "r"(range_base_units), "i"(writer_size), "i"(Init), "i"(Last),            \
-  [RMode] "i"(RMode)
+  [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
   if constexpr (Init) {
     if constexpr (SourceCubeM) {
       asm volatile(PTO_REGION_TCVT_ASSEMBLY_PREFIX
@@ -904,30 +897,31 @@ pto_region_tcvt_assemble(region::TileArrayOutputRef<SubTile> &dst, In &src) {
 #undef PTO_REGION_TCVT_ASSEMBLY_PREFIX
 }
 
-template <int ParentSize, int RMode, typename SubTile, typename In>
+template <int ParentSize, int RMode, int Sat, typename SubTile, typename In>
 PTO_REGION_ALWAYS_INLINE void
 pto_region_tcvt_phase(region::TileArrayOutputRef<SubTile> &dst, In &src) {
   if (dst.slot_count() == 1)
-    pto_region_tcvt_assemble<ParentSize, true, true, RMode>(dst, src);
+    pto_region_tcvt_assemble<ParentSize, true, true, RMode, Sat>(dst, src);
   else if (dst.ordinal() == 0)
-    pto_region_tcvt_assemble<ParentSize, true, false, RMode>(dst, src);
+    pto_region_tcvt_assemble<ParentSize, true, false, RMode, Sat>(dst, src);
   else if (dst.ordinal() == dst.slot_count() - 1)
-    pto_region_tcvt_assemble<ParentSize, false, true, RMode>(dst, src);
+    pto_region_tcvt_assemble<ParentSize, false, true, RMode, Sat>(dst, src);
   else
-    pto_region_tcvt_assemble<ParentSize, false, false, RMode>(dst, src);
+    pto_region_tcvt_assemble<ParentSize, false, false, RMode, Sat>(dst, src);
 }
 
 // RMode selects the B.DATR rounding mode (LinxRMode; default LINX_RNONE keeps
 // the operation-default encoding). LINX_RDN (RTM floor) is the mode MX E8M0
 // scale quantization needs, so the algorithmic producer that writes a slot can
 // request it directly, e.g. TCVT<LINX_RDN>(destinations[0][col], scale).
-template <int RMode = 0, typename SubTile, is_tile_data_v In>
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          typename SubTile, is_tile_data_v In>
 PTO_REGION_ALWAYS_INLINE void TCVT(region::TileArrayOutputRef<SubTile> dst,
                                    In &src) {
   switch (dst.parent_size_code()) {
 #define PTO_REGION_PARENT_CASE(N)                                             \
   case N:                                                                     \
-    pto_region_tcvt_phase<N, RMode>(dst, src);                                \
+    pto_region_tcvt_phase<N, RMode, Sat>(dst, src);                          \
     break
     PTO_REGION_PARENT_CASE(1);
     PTO_REGION_PARENT_CASE(2);
@@ -946,10 +940,9 @@ PTO_REGION_ALWAYS_INLINE void TCVT(region::TileArrayOutputRef<SubTile> dst,
     __builtin_trap();
   }
 }
-#undef PTO_REGION_TCVT_DATR_ASM
 
-template <int ParentSize, bool Init, bool Last, typename SubTile,
-          typename Parent, typename SourceSubTile>
+template <int ParentSize, bool Init, bool Last, int RMode, int Sat,
+          typename SubTile, typename Parent, typename SourceSubTile>
 PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
     region::TileArrayOutputRef<SubTile> &dst,
     region::SubTileView<Parent, SourceSubTile> &src) {
@@ -968,6 +961,16 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
                     type_traits<typename SourceSubTile::DType>::TypeCode,
                     type_traits<typename SubTile::DType>::TypeCode),
                 "Illegal TCVT datatype pair");
+  static_assert(RMode >= LINX_RNONE && RMode <= LINX_RHB,
+                "TCVT RMode must be a LinxRMode value");
+  static_assert(pto::detail::linx_valid_sat<Sat>::value,
+                "TCVT Sat must be a LinxSat value");
+  static_assert(
+      !(RMode == LINX_RTO &&
+        is_tcvt_same_type_round_integral_fp(
+            type_traits<typename SourceSubTile::DType>::TypeCode,
+            type_traits<typename SubTile::DType>::TypeCode)),
+      "TCVT region RTO is illegal for same-type FP16/BF16/FP32/FP64");
   // PTO-ISA #265 (issue #702): field 5 is the writer extent in every phase.
   constexpr int writer_size =
       tile_type_traits<typename SubTile::TileDType>::TilesizeCode;
@@ -981,7 +984,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
   const uintptr_t destination_base_units = dst.range_base_units();
 #define PTO_REGION_TCVT_SUBVIEW_ASSEMBLY_BODY                               \
   "BSTART.TEPL 27, %D1\n"                                                  \
-  "B.DATR %D2, RNONE\n"                                                    \
+  PTO_TCVT_DATR_ASM("%D2")                                                   \
   "B.DIM zero, %c4, ->lb0\n"                                               \
   "B.DIM zero, %c5, ->lb1\n"                                               \
   "B.IOT %3, mask=1111, last, ->%0<%Z6>\n"                                 \
@@ -989,7 +992,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
   "B.ASSEMBLE %c11, %c12, %9, 0, %c10\n"
 #define PTO_REGION_TCVT_SUBVIEW_CONT_BODY                                   \
   "BSTART.TEPL 27, %D1\n"                                                  \
-  "B.DATR %D2, RNONE\n"                                                    \
+  PTO_TCVT_DATR_ASM("%D2")                                                   \
   "B.DIM zero, %c4, ->lb0\n"                                                   \
   "B.DIM zero, %c5, ->lb1\n"                                                   \
   "B.IOT %3.reuse, %0.reuse, mask=1111, last\n"                                       \
@@ -1004,7 +1007,7 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
   "r"(source_base_units),                                                   \
   "i"(tile_type_traits<typename SourceSubTile::TileDType>::TilesizeCode),   \
   "r"(destination_base_units), "i"(writer_size),                          \
-  "i"(Init), "i"(Last)
+  "i"(Init), "i"(Last), [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
   if constexpr (Init) {
     asm volatile(PTO_REGION_TCVT_SUBVIEW_ASSEMBLY_BODY
                  : [Dst] "=Tr"(dst.template parent_data<ParentSize>())
@@ -1020,31 +1023,33 @@ PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble(
   }
 #undef PTO_REGION_TCVT_SUBVIEW_ASSEMBLY_INPUTS
 #undef PTO_REGION_TCVT_SUBVIEW_ASSEMBLY_BODY
+#undef PTO_REGION_TCVT_SUBVIEW_CONT_BODY
 }
 
-template <int ParentSize, typename SubTile, typename Parent,
+template <int ParentSize, int RMode, int Sat, typename SubTile, typename Parent,
           typename SourceSubTile>
 PTO_REGION_ALWAYS_INLINE void pto_region_tcvt_subview_assemble_phase(
     region::TileArrayOutputRef<SubTile> &dst,
     region::SubTileView<Parent, SourceSubTile> &src) {
   if (dst.slot_count() == 1)
-    pto_region_tcvt_subview_assemble<ParentSize, true, true>(dst, src);
+    pto_region_tcvt_subview_assemble<ParentSize, true, true, RMode, Sat>(dst, src);
   else if (dst.ordinal() == 0)
-    pto_region_tcvt_subview_assemble<ParentSize, true, false>(dst, src);
+    pto_region_tcvt_subview_assemble<ParentSize, true, false, RMode, Sat>(dst, src);
   else if (dst.ordinal() == dst.slot_count() - 1)
-    pto_region_tcvt_subview_assemble<ParentSize, false, true>(dst, src);
+    pto_region_tcvt_subview_assemble<ParentSize, false, true, RMode, Sat>(dst, src);
   else
-    pto_region_tcvt_subview_assemble<ParentSize, false, false>(dst, src);
+    pto_region_tcvt_subview_assemble<ParentSize, false, false, RMode, Sat>(dst, src);
 }
 
-template <typename SubTile, typename Parent, typename SourceSubTile>
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          typename SubTile, typename Parent, typename SourceSubTile>
 PTO_REGION_ALWAYS_INLINE void TCVT(
     region::TileArrayOutputRef<SubTile> dst,
     region::SubTileView<Parent, SourceSubTile> &src) {
   switch (dst.parent_size_code()) {
 #define PTO_REGION_TCVT_SUBVIEW_PARENT_CASE(N)                              \
   case N:                                                                   \
-    pto_region_tcvt_subview_assemble_phase<N>(dst, src);                    \
+    pto_region_tcvt_subview_assemble_phase<N, RMode, Sat>(dst, src);         \
     break
     PTO_REGION_TCVT_SUBVIEW_PARENT_CASE(1);
     PTO_REGION_TCVT_SUBVIEW_PARENT_CASE(2);
@@ -1064,7 +1069,8 @@ PTO_REGION_ALWAYS_INLINE void TCVT(
   }
 }
 
-template <is_tile_data_v Out, typename Parent, typename SubTile>
+template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
+          is_tile_data_v Out, typename Parent, typename SubTile>
 PTO_REGION_ALWAYS_INLINE void
 TCVT(Out &dst, region::SubTileView<Parent, SubTile> &src) {
   constexpr bool source_cube = SubTile::BFractal == BLayout::CubeM16 ||
@@ -1083,11 +1089,21 @@ TCVT(Out &dst, region::SubTileView<Parent, SubTile> &src) {
                     type_traits<typename SubTile::DType>::TypeCode,
                     type_traits<typename Out::DType>::TypeCode),
                 "Illegal TCVT datatype pair");
+  static_assert(RMode >= LINX_RNONE && RMode <= LINX_RHB,
+                "TCVT RMode must be a LinxRMode value");
+  static_assert(pto::detail::linx_valid_sat<Sat>::value,
+                "TCVT Sat must be a LinxSat value");
+  static_assert(
+      !(RMode == LINX_RTO &&
+        is_tcvt_same_type_round_integral_fp(
+            type_traits<typename SubTile::DType>::TypeCode,
+            type_traits<typename Out::DType>::TypeCode)),
+      "TCVT region RTO is illegal for same-type FP16/BF16/FP32/FP64");
   const uintptr_t region_base_units = src.GetRangeBase();
   if constexpr (source_cube) {
     asm volatile(
         "BSTART.TEPL 27, %D1\n"
-        "B.DATR %D2, RNONE\n"
+        PTO_TCVT_DATR_ASM("%D2")
         "B.DIM zero, %c4, ->lb0\n"
         "B.DIM zero, %c5, ->lb1\n"
         "B.IOT %3, mask=1111, last, ->%0<%Z6>\n"
@@ -1099,12 +1115,13 @@ TCVT(Out &dst, region::SubTileView<Parent, SubTile> &src) {
           "i"(std::remove_reference_t<decltype(src)>::ValidRow),
           "i"(tile_type_traits<typename Out::TileDType>::TilesizeCode),
           "r"(region_base_units),
-          "i"(tile_type_traits<typename SubTile::TileDType>::TilesizeCode)
+          "i"(tile_type_traits<typename SubTile::TileDType>::TilesizeCode),
+          [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
         : "memory");
   } else {
     asm volatile(
         "BSTART.TEPL 27, %D1\n"
-        "B.DATR %D2, RNONE\n"
+        PTO_TCVT_DATR_ASM("%D2")
         "B.DIM zero, %c4, ->lb0\n"
         "B.DIM zero, %c5, ->lb1\n"
         "B.DIM zero, %c6, ->lb2\n"
@@ -1118,7 +1135,8 @@ TCVT(Out &dst, region::SubTileView<Parent, SubTile> &src) {
           "i"(SubTile::Cols),
           "i"(tile_type_traits<typename Out::TileDType>::TilesizeCode),
           "r"(region_base_units),
-          "i"(tile_type_traits<typename SubTile::TileDType>::TilesizeCode)
+          "i"(tile_type_traits<typename SubTile::TileDType>::TilesizeCode),
+          [RMode] "i"(RMode), [Saturate] "i"(Sat == LINX_SAT)
         : "memory");
   }
 }
