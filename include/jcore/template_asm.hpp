@@ -3125,6 +3125,24 @@ void TLOAD(tile_shape &dst, gm_shape &src) {
         "plain TLOAD requires an INIT assemble carrier (the session-opening "
         "slot); use TLOAD_ASS for the subsequent MIDDLE/LAST slots");
   }
+  // Issue #370: a static RowMajor destination whose rounded SizeCode capacity
+  // is not an integral number of physical rows compiles today but traps in the
+  // gfrun TLOAD writer, so reject it here instead. The destination descriptor
+  // is the parent Tile even for assemble carriers.
+  if constexpr (is_assemble_v<tile_shape>) {
+    using DstParent = typename tile_shape::ParentTile;
+    if constexpr (is_plain_tile_v<DstParent>) {
+      static_assert(
+          tile_whole_row_capacity_v<DstParent, typename gm_shape::DType>,
+          "TLOAD RowMajor destination capacity must be an integral number of "
+          "physical rows");
+    }
+  } else if constexpr (is_plain_tile_v<tile_shape>) {
+    static_assert(
+        tile_whole_row_capacity_v<tile_shape, typename gm_shape::DType>,
+        "TLOAD RowMajor destination capacity must be an integral number of "
+        "physical rows");
+  }
   const size_t valid_col = dst.GetValidCol();
   const size_t valid_row = dst.GetValidRow();
   constexpr unsigned WriterSizeCode = [] {

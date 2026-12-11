@@ -1790,6 +1790,42 @@ template <typename T>
 constexpr bool is_boxed_tile =
   is_tile<T>::value && (is_tile<T>::layout_enum != SLayout::NoneBox);
 
+// Exact Tile<> detection. View and carrier types (Subview, Assemble,
+// ReinterpretedTileView) forward a parent's storage statics, so checks that
+// interpret StorageBytes together with the element type must not leak into
+// them.
+template <typename T> struct is_plain_tile : std::false_type {};
+template <Location Loc_, typename Element_, const int Rows_, const int Cols_,
+          const BLayout BFractal_, const int RowValid_, const int ColValid_,
+          const SLayout SFractal_, const int SFractalSize_, const PadValue PadVal_,
+          const CompactMode Compact_, const bool ElementProfile_>
+struct is_plain_tile<Tile<Loc_, Element_, Rows_, Cols_, BFractal_, RowValid_,
+                          ColValid_, SFractal_, SFractalSize_, PadVal_, Compact_,
+                          ElementProfile_>> : std::true_type {};
+
+template <typename T>
+inline constexpr bool is_plain_tile_v = is_plain_tile<T>::value;
+
+// Issue #370: the TMA TLOAD writer requires the rounded SizeCode capacity of a
+// static RowMajor Tile to hold an integral number of physical rows. Dynamic
+// valid extents and packed sub-byte carriers keep the runtime gfrun check.
+template <typename T, typename SourceElement>
+inline constexpr bool tile_whole_row_capacity_v = []() constexpr {
+  constexpr int ElementBits = tile_element_bits_v<SourceElement>;
+  if constexpr (T::BFractal != BLayout::RowMajor ||
+                T::SFractal != SLayout::NoneBox || ElementBits < 8 ||
+                T::ValidRow < 0 || T::ValidCol < 0 || T::Cols <= 0) {
+    return true;
+  } else {
+    constexpr long long RowBits =
+        static_cast<long long>(T::Cols) * ElementBits;
+    constexpr long long CapacityBits =
+        static_cast<long long>(T::StorageBytes) * 8;
+    return CapacityBits % RowBits == 0 &&
+           CapacityBits >= static_cast<long long>(T::ValidRow) * RowBits;
+  }
+}();
+
 template <typename tile_shape> struct is_Nz_layout {
   static constexpr bool value = !tile_shape::isRowMajor &&
                                 tile_shape::isBoxedLayout &&

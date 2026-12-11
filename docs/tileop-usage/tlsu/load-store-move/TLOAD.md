@@ -185,6 +185,8 @@ Local parent 的等价形态是先对 `range::assemble<...>(parent)` 的第一�
 
 ## 约束
 
+普通 Local `TLOAD` 加载到有效行列均为静态的非 boxed RowMajor Tile 时，分配容量必须是物理行宽的整数倍，并且能容纳全部有效行。行宽按物理列数和 GM 源元素位宽计算。比如加载 33 个 FP32 元素时，可使用物理列数为 64、有效列数为 33 的 Tile；GM 仍只需要 33 个元素。动态有效区域和 packed sub-byte 类型的检查仍由运行时处理。
+
 `TLOAD/TSTORE` 的 GM row stride in **bytes**，而不是元素数；普通 Tile 与 CUBE Tile 分别走普通传输和布局转换路径。source/destination 的顺序不可互换。
 
     操作数角色、数据类型组合、容量、PE mask 和 alias 必须符合上方约束；只能使用所选重载声明的操作数形式。

@@ -55,6 +55,7 @@ ISSUE288_CASES="layout dtype shape valid_shape"
 ISSUE299_CASES="layout dtype shape valid_shape location capacity"
 ISSUE398399_CASES="atomic_add_dtype atomic_inc_dtype atomic_cube_n8 atomic_mask_rowmajor atomic_mask_shape atomic_mask_shared atomic_pe_mask cube_shared_dtype cube_shared_cols cube_shared_capacity cube_shared_writer_size"
 ISSUE423_CASES="dtype columns parent n8 layout rcpe m16_b64 offset range length size_code mask assemble slot old_subview temporary"
+ISSUE370_CASES="rowmajor_tail rowmajor_tail_f16 rowmajor_tail_2d rowmajor_tail_even rowmajor_tail_partial rowmajor_tail_assemble rowmajor_source_width"
 PASS=0; FAIL=0
 
 # A negative suite is meaningless when every compile is rejected before the
@@ -63,7 +64,7 @@ PASS=0; FAIL=0
 # SharedRange.cpp intentionally contains the retired TLOAD_ASS/RowMajor
 # Assemble example; it is not a valid positive preflight for the current API.
 # Keep the actual range legality checks below independent of that fixture.
-for source in TStoreShared.cpp PostProcessNegatives.cpp TStoreSharedNegatives.cpp CubeTCvt.cpp TCvtCubeNegatives.cpp TCvtSameTypeRounding.cpp GMov.cpp TileArrayCube.cpp RangeSubview.cpp SharedNDToCube.cpp SharedNDToCubeNegatives.cpp; do
+for source in TStoreShared.cpp PostProcessNegatives.cpp TStoreSharedNegatives.cpp CubeTCvt.cpp TCvtCubeNegatives.cpp TCvtSameTypeRounding.cpp GMov.cpp TileArrayCube.cpp RangeSubview.cpp SharedNDToCube.cpp SharedNDToCubeNegatives.cpp Issue370Negatives.cpp; do
   stem=${source%.cpp}
   if ! "$CXX" "${FLAGS[@]}" "src/$source" -o "$OUT/$stem.o" \
       >"$OUT/$stem.stdout" 2>"$OUT/$stem.stderr"; then
@@ -153,6 +154,13 @@ for c in $ISSUE423_CASES; do
   define=SHOULD_FAIL_423_$(echo "$c" | tr '[:lower:]' '[:upper:]')
   expect_rejected "issue423_$c" "$define" SharedNDToCubeNegatives.cpp \
     'Shared-ND-to-CUBE TMOV|Shared ND subview|64-bit CUBE_M16|no matching function|deleted function'
+done
+# Issue #370: a static RowMajor TLOAD destination whose rounded SizeCode
+# capacity is not an integral number of physical rows is rejected in headers.
+for c in $ISSUE370_CASES; do
+  define=SHOULD_FAIL_370_$(echo "$c" | tr '[:lower:]' '[:upper:]')
+  expect_rejected "issue370_$c" "$define" Issue370Negatives.cpp \
+    'TLOAD RowMajor destination capacity must be an integral number of physical rows'
 done
 expect_rejected "thistogram_retired" "SHOULD_FAIL_THISTOGRAM_RETIRED" \
   TColSumNegatives.cpp "THISTOGRAM is retired"

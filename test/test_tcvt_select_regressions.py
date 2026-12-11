@@ -122,51 +122,39 @@ void mismatch(S &s, D &d) { TCVT(d,s); }
         self.assertIn('destination capacity must contain the source descriptor physical rows',
                       result.stdout)
 
-    def test_odd_tload_to_tcvt_rejects_insufficient_capacity(self):
-        # #330: valid_rows=8 does not describe the full TLOAD allocation.
-        # FP16 has floor(128 / 6)=21 physical rows; FP32 needs 252 bytes.
+    def test_odd_tcvt_rejects_insufficient_destination_capacity(self):
+        # Exercise conversion legality independently of the source producer.
+        # FP16/BF16 have floor(128 / 6)=21 physical rows, requiring 252 B
+        # of FP32 destination storage. Packed FP4 profiles require 1024 B.
         for dtype in ('__half', '__bf16', '__fp4_e2m1x2', '__fp4_e1m2x2'):
             with self.subTest(dtype=dtype):
-                result = self.build(f'''
-extern "C" void undersized({dtype} *input, float *output) {{
-  global_tensor<{dtype}, RowMajor<8, 3>> gm(input);
-  global_tensor<float, RowMajor<8, 3>> out(output);
-  Tile<Location::Vec, {dtype}, 8, 3> src;
-  Tile<Location::Vec, float, 8, 3> dst;
-  TLOAD(src, gm); TCVT(dst, src); TSTORE(out, dst);
-}}
-''', '-c', '-o', str(self.output / 'undersized.o'))
+                result = self.build(f"""
+using S = Tile<Location::Vec, {dtype}, 8, 3>;
+using D = Tile<Location::Vec, float, 8, 3>;
+void undersized(S &src, D &dst) {{ TCVT(dst, src); }}
+""", '-fsyntax-only')
                 self.assertNotEqual(result.returncode, 0, result.stdout)
                 self.assertIn(
                     'destination capacity must contain the source descriptor physical rows',
                     result.stdout)
 
-    def test_odd_tload_to_tcvt_uses_sufficient_destination_capacity(self):
+    def test_odd_tcvt_uses_sufficient_destination_capacity(self):
         for dtype, rows, capacity in (('__half', 21, 256),
                                       ('__bf16', 21, 256),
                                       ('__fp4_e2m1x2', 64, 1024),
                                       ('__fp4_e1m2x2', 64, 1024)):
             with self.subTest(dtype=dtype):
-                body = f'''
+                body = f"""
 using S = Tile<Location::Vec, {dtype}, 8, 3>;
 using D = Tile<Location::Vec, float, {rows}, 3, BLayout::RowMajor, 8, 3>;
 static_assert(ordinary_tcvt_physical_rows_v<S> == {rows});
 static_assert(D::StorageBytes == {capacity});
-extern "C" void sufficient({dtype} *input, float *output) {{
-  global_tensor<{dtype}, RowMajor<8, 3>> gm(input);
-  global_tensor<float, RowMajor<8, 3>> out(output);
-  S src; D dst;
-  TLOAD(src, gm); TCVT(dst, src); TSTORE(out, dst);
-}}
-'''
+extern "C" void sufficient(S &src, D &dst) {{ TCVT(dst, src); }}
+"""
                 result = self.build(body, '-c', '-o', str(self.output / 'sufficient.o'))
                 self.assertEqual(result.returncode, 0, result.stdout)
-                self.assertGreater((self.output / 'sufficient.o').stat().st_size, 0)
                 result = self.build(body, '-S', '-o', '-')
                 self.assertEqual(result.returncode, 0, result.stdout)
-                self.assertIn('TLOAD', result.stdout)
-                self.assertIn('TCVT', result.stdout)
-                self.assertIn('TSTORE', result.stdout)
                 conversion = re.search(r'BSTART\.TEPL\s+TCVT.*?B\.IOT[^\n]*',
                                        result.stdout, re.DOTALL)
                 self.assertIsNotNone(conversion, result.stdout)
@@ -177,17 +165,13 @@ extern "C" void sufficient({dtype} *input, float *output) {{
                         rf'(?:B\.DIM\s+zero,\s*|C\.B\.DIMI\s*){value},\s*->lb{dimension}')
 
     def test_odd_narrowing_does_not_require_equal_allocation_derived_rows(self):
-        result = self.build('''
-extern "C" void narrow(float *input, __half *output) {
-  global_tensor<float, RowMajor<8, 3>> gm(input);
-  global_tensor<__half, RowMajor<8, 3>> out(output);
-  Tile<Location::Vec, float, 8, 3> src;
-  Tile<Location::Vec, __half, 8, 3> dst;
-  static_assert(ordinary_tcvt_physical_rows_v<decltype(src)> == 10);
-  static_assert(ordinary_tcvt_physical_rows_v<decltype(dst)> == 21);
-  TLOAD(src, gm); TCVT(dst, src); TSTORE(out, dst);
-}
-''', '-c', '-o', str(self.output / 'narrow-odd.o'))
+        result = self.build("""
+using S = Tile<Location::Vec, float, 8, 3>;
+using D = Tile<Location::Vec, __half, 8, 3>;
+static_assert(ordinary_tcvt_physical_rows_v<S> == 10);
+static_assert(ordinary_tcvt_physical_rows_v<D> == 21);
+extern "C" void narrow(S &src, D &dst) { TCVT(dst, src); }
+""", '-c', '-o', str(self.output / 'narrow-odd.o'))
         self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_physical_column_mismatch_is_illegal(self):
