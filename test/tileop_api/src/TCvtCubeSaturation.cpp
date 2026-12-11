@@ -39,6 +39,56 @@ extern "C" void matmul_nosat(D &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::f16().with_sat<LINX_NOSAT>());
 }
 
+using Fragment = CubeTileM32<float, 32, 16>;
+using Parent = CubeTileM32<float, 32, 64>;
+using FragmentDst = CubeTileM32<__bf16, 32, 16>;
+using Reduction = VecTileM32<float, 32, 128, 32, 1>;
+using Prefix = VecTileM32<float, 32, 1, 32, 1>;
+using PrefixDst = VecTileM32<__half, 32, 1, 32, 1>;
+
+#define PTO_CVT_PAIR(NAME, Dst, Src, VIEW)                                     \
+  extern "C" void NAME##_sat(Dst &dst, Src &src) {                             \
+    auto view = VIEW;                                                         \
+    TCVT<LINX_RNE, LINX_SAT>(dst, view);                                       \
+  }                                                                           \
+  extern "C" void NAME##_default(Dst &dst, Src &src) {                         \
+    auto view = VIEW;                                                         \
+    TCVT(dst, view);                                                          \
+  }
+
+PTO_CVT_PAIR(tcvt_subview, FragmentDst, Parent,
+             (TPARTVIEW<Fragment, 1, 4>(src)[0][0]))
+PTO_CVT_PAIR(tcvt_prefix, PrefixDst, Reduction, TREDUCEPREFIXVIEW<Prefix>(src))
+#undef PTO_CVT_PAIR
+
+using Acc = CubeAccumulatorM32<float, 32, 32>;
+using Bias = CubeBias<float, 32>;
+using GD = CubeAccumulatorM16<__half, 1, 16>;
+using GA = CubeTileM16<float, 1, 32>;
+using GB = CubeTileN8<float, 32, 16>;
+using MXD = CubeAccumulatorM16<__half, 16, 16>;
+using MXA = CubeTileM16<__fp8_e4m3, 16, 32>;
+using MXB = CubeTileN8<__fp8_e5m2, 32, 16>;
+using Scale = Tile<Location::Scaling, __fp8_e8m0, 32, 4,
+                   BLayout::CubeM32, 16, 1>;
+
+#define PTO_MATRIX_PAIR(NAME, OP, PARAMS, ...)                                 \
+  extern "C" void NAME##_sat PARAMS {                                         \
+    OP(__VA_ARGS__, fixp::f16().with_sat<LINX_SAT>());                         \
+  }                                                                           \
+  extern "C" void NAME##_default PARAMS {                                     \
+    OP(__VA_ARGS__, fixp::f16());                                              \
+  }
+
+PTO_MATRIX_PAIR(gemv, TGEMV, (GD &d, GB &b, GA &a), d, b, a)
+PTO_MATRIX_PAIR(matmul_acc, TMATMUL_ACC, (D &d, Acc &c, A &a, B &b), d, c, a, b)
+PTO_MATRIX_PAIR(matmul_bias, TMATMUL_BIAS, (D &d, A &a, B &b, Bias &bias),
+                d, a, b, bias)
+PTO_MATRIX_PAIR(matmul_mx, TMATMUL_MX,
+                (MXD &d, MXA &a, Scale &sa, MXB &b, Scale &sb),
+                d, a, sa, b, sb)
+#undef PTO_MATRIX_PAIR
+
 #if defined(PTO_RUNTIME_TCVT)
 // One full RowMajor tile, including positive/negative overflow and controls.
 alignas(32) static float input[8][16] = {{70000.0f, -70000.0f, 1.5f, -2.0f}};

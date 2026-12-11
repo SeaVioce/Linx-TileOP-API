@@ -20,6 +20,10 @@ PROFILES = {
     'tcvt_cube_nosat': False,
     'matmul_sat': True,
     'matmul_nosat': False,
+    **{f'{path}_{mode}': mode == 'sat'
+       for path in ('tcvt_subview', 'tcvt_prefix', 'gemv', 'matmul_acc',
+                    'matmul_bias', 'matmul_mx')
+       for mode in ('sat', 'default')},
 }
 
 
@@ -40,15 +44,21 @@ class TileSaturation(unittest.TestCase):
         for name, sat in PROFILES.items():
             with self.subTest(function=name):
                 self.assertIn(name, funcs, asm)
-                opcode = 'TCVT' if name.startswith('tcvt') else 'TMATMUL'
+                opcode = (r'TEPL\s+TCVT' if name.startswith('tcvt') else
+                          r'(?:CUBE\s+)?TGEMV' if name.startswith('gemv') else
+                          r'(?:CUBE\s+)?TMATMUL')
                 blocks = re.split(r'(?im)\bBSTART\.', funcs[name])
                 ops = [b for b in blocks if re.match(
-                    rf'(?:TEPL\s+)?{opcode}\b', b, re.I)]
+                    rf'{opcode}(?=[.,_\s]|MX)', b, re.I)]
                 self.assertEqual(len(ops), 1, funcs[name])
+                if name.startswith(('tcvt_subview', 'tcvt_prefix')):
+                    self.assertRegex(ops[0], r'(?i)\bB\.SUBVIEW\b')
                 datr = re.findall(r'(?im)\bB\.DATR\s+([^\n]+)', ops[0])
                 self.assertEqual(len(datr), 1, ops[0])
                 fields = [field.strip().lower() for field in datr[0].split(',')]
                 self.assertEqual('sat' in fields, sat, datr[0])
+                if not name.startswith('tcvt'):
+                    self.assertEqual('nosat' in fields, not sat, datr[0])
 
     @unittest.skipUnless(os.environ.get('LINX_GFRUN'), 'LINX_GFRUN is required')
     def test_tcvt_overflow_results(self):

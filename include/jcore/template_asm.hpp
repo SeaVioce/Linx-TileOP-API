@@ -15362,6 +15362,7 @@ void TSUBC(tile_shape &dst, tile_shape &src0, tile_shape &src1, tile_shape &src2
 template <int RMode = LINX_RNONE, int Sat = LINX_NOSAT,
           is_tile_data_v tile_shape_out,
           is_tile_data_v tile_shape_in>
+  requires(!pto_prefix_view<std::remove_const_t<tile_shape_in>>)
 void TCVT(tile_shape_out &dst, tile_shape_in &src) {
   TCVT_T<RMode, Sat>(dst, src);
 }
