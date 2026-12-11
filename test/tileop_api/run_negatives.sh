@@ -63,7 +63,7 @@ PASS=0; FAIL=0
 # SharedRange.cpp intentionally contains the retired TLOAD_ASS/RowMajor
 # Assemble example; it is not a valid positive preflight for the current API.
 # Keep the actual range legality checks below independent of that fixture.
-for source in TStoreShared.cpp PostProcessNegatives.cpp TStoreSharedNegatives.cpp CubeTCvt.cpp TCvtCubeNegatives.cpp TCvtSameTypeRounding.cpp GMov.cpp TileArrayCube.cpp RangeSubview.cpp SharedNDToCube.cpp SharedNDToCubeNegatives.cpp; do
+for source in TRowSumLayoutNegatives.cpp TStoreShared.cpp PostProcessNegatives.cpp TStoreSharedNegatives.cpp CubeTCvt.cpp TCvtCubeNegatives.cpp TCvtSameTypeRounding.cpp GMov.cpp TileArrayCube.cpp RangeSubview.cpp SharedNDToCube.cpp SharedNDToCubeNegatives.cpp; do
   stem=${source%.cpp}
   if ! "$CXX" "${FLAGS[@]}" "src/$source" -o "$OUT/$stem.o" \
       >"$OUT/$stem.stdout" 2>"$OUT/$stem.stderr"; then
@@ -89,6 +89,11 @@ expect_rejected() {
     FAIL=$((FAIL+1))
   fi
 }
+
+for c in CUBE_TO_ROWMAJOR ROWMAJOR_TO_CUBE SUBVIEW_LAYOUT; do
+  expect_rejected "trowsum_$c" "SHOULD_FAIL_TROWSUM_$c" \
+    TRowSumLayoutNegatives.cpp 'TROWSUM destination layout must match the source layout'
+done
 
 for c in $ROWARG_CASES; do
   define=SHOULD_FAIL_TROWARG$(echo "$c" | tr '[:lower:]' '[:upper:]')_NON_U32

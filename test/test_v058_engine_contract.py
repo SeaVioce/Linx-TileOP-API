@@ -368,11 +368,9 @@ class LinxISAV058EngineContractTest(unittest.TestCase):
         self.assertIn('PTO_ROW_EXPAND_CUBE_DATR_ASM("CUBE_M32",', row_layout)
         self.assertIn('PTO_ROW_EXPAND_CUBE_DATR_ASM("CUBE_M16",', row_layout)
         self.assertIn("%c[BroadcastByteOffset]", row_layout)
-        # Reductions read the source geometry through B.DIM and normally
-        # require the destination layout to match, so the selector comes from
-        # the source. TROWSUM deliberately has no physical destination-layout
-        # restriction.
-        for op in ("TCOLMAX",):
+        # Reductions read the source geometry through B.DIM and require
+        # the destination layout to match, so the selector comes from the source.
+        for op in ("TROWSUM", "TCOLMAX"):
             match = re.search(r'^void ' + op + r'\(.*?\n}\n', self.header,
                               re.S | re.M)
             body = match.group(0)

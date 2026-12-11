@@ -94,6 +94,9 @@ PTO_REGION_ALWAYS_INLINE void TROWSUM(
                 "TROWSUM source valid shape must fit the source view");
   static_assert(Out::ValidRow == SubTile::ValidRow && Out::ValidCol == 1,
                 "TROWSUM destination must be one column with source row count");
+  static_assert(Out::BFractal == SubTile::BFractal,
+                "TROWSUM destination layout must match the source "
+                "layout (B.DATR.Layout is shared by both operands)");
   pto_region_unary<64>(dst, src);
 }
 

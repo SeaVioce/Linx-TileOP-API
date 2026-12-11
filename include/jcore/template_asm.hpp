@@ -18677,6 +18677,9 @@ void TPARTMIN(tile_shape &dst, tile_shape &src0, tile_shape &src1) {
 template <is_tile_data_v tile_shape_out, is_tile_data_v tile_shape_in>
 void TROWSUM(tile_shape_out &dst, tile_shape_in &src) {
   PTO_NO_SUBTILE_VIEW_ASSERT(tile_shape_in);
+  static_assert(tile_shape_out::BFractal == tile_shape_in::BFractal,
+                "TROWSUM destination layout must match the source "
+                "layout (B.DATR.Layout is shared by both operands)");
   // ASL (row reduction): B.DIM describes the SOURCE geometry
   // (ValidCol/ValidRow/Col); the destination is rule-derived: one
   // column, ValidRow = source.ValidRow.
