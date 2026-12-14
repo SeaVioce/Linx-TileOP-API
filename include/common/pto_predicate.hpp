@@ -140,21 +140,14 @@ compare_scalar(Basis &source, typename Basis::DType scalar) {
                 "Predicate comparison currently supports FP32/S32/U32");
   Predicate<Basis> result;
   asm volatile(
+      // TCMPS inherits the CUBE layout from the source descriptor.
       "BSTART.TEPL 45, %D[Type]\n"
-      ".if %c[Layout] == 31\n"
-      ".if %c[Mode] == 0\nB.DATR CUBE_M16, DTYPE_NONE, Zero, EQ, RNONE\n"
-      ".elseif %c[Mode] == 1\nB.DATR CUBE_M16, DTYPE_NONE, Zero, NE, RNONE\n"
-      ".elseif %c[Mode] == 2\nB.DATR CUBE_M16, DTYPE_NONE, Zero, LT, RNONE\n"
-      ".elseif %c[Mode] == 3\nB.DATR CUBE_M16, DTYPE_NONE, Zero, GT, RNONE\n"
-      ".elseif %c[Mode] == 4\nB.DATR CUBE_M16, DTYPE_NONE, Zero, LE, RNONE\n"
-      ".else\nB.DATR CUBE_M16, DTYPE_NONE, Zero, GE, RNONE\n.endif\n"
-      ".elseif %c[Layout] == 29\n"
-      ".if %c[Mode] == 0\nB.DATR CUBE_M32, DTYPE_NONE, Zero, EQ, RNONE\n"
-      ".elseif %c[Mode] == 1\nB.DATR CUBE_M32, DTYPE_NONE, Zero, NE, RNONE\n"
-      ".elseif %c[Mode] == 2\nB.DATR CUBE_M32, DTYPE_NONE, Zero, LT, RNONE\n"
-      ".elseif %c[Mode] == 3\nB.DATR CUBE_M32, DTYPE_NONE, Zero, GT, RNONE\n"
-      ".elseif %c[Mode] == 4\nB.DATR CUBE_M32, DTYPE_NONE, Zero, LE, RNONE\n"
-      ".else\nB.DATR CUBE_M32, DTYPE_NONE, Zero, GE, RNONE\n.endif\n.endif\n"
+      ".if %c[Mode] == 0\nB.DATR Zero, EQ\n"
+      ".elseif %c[Mode] == 1\nB.DATR Zero, NE\n"
+      ".elseif %c[Mode] == 2\nB.DATR Zero, LT\n"
+      ".elseif %c[Mode] == 3\nB.DATR Zero, GT\n"
+      ".elseif %c[Mode] == 4\nB.DATR Zero, LE\n"
+      ".else\nB.DATR Zero, GE\n.endif\n"
       "B.DIM zero, %c[Columns], ->LB0\n"
       "B.DIM zero, %c[Rows], ->LB1\n"
       "B.DIM zero, %c[PhysicalColumns], ->LB2\n"
@@ -164,7 +157,6 @@ compare_scalar(Basis &source, typename Basis::DType scalar) {
       : [Source] "Tr"(source.data()), [Scalar] "r"(scalar),
         [Type] "i"(type_traits<typename Basis::DType>::TypeCode),
         [Mode] "i"(static_cast<int>(Mode)),
-        [Layout] "i"(Basis::BFractal == BLayout::CubeM16 ? 31 : 29),
         [Rows] "i"(Basis::ValidRow), [Columns] "i"(Basis::ValidCol),
         [PhysicalColumns] "i"(Basis::Cols),
         [Size] "i"(tile_type_traits<typename Predicate<Basis>::Storage::TileDType>::TilesizeCode));

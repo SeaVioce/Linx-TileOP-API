@@ -2,6 +2,7 @@ import shlex
 import os
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -85,12 +86,92 @@ TSTORE_ATOMIC_DEC<0>(destination, values, active);'''
         text = subprocess.check_output([
             str(CXX.parent / "llvm-objdump"), "-d",
             "--disassembler-options=no-tile-macros", str(obj)], text=True)
+        self.assertRegex(
+            text,
+            r"BSTART\.TEPL\s+TCMPS, U32[^\n]*\n"
+            r"[^\n]*B\.DATR\s+NORM\.normal, Zero, GE\s*\n",
+        )
         self.assertEqual(text.count("BSTART.TSTORE\t"), 3, text)
         self.assertIn("mask=0001", text)
         self.assertIn("mask=0100", text)
         self.assertIn("mask=0000", text)
         self.assertIn("nosat, 1, 0", text)
         self.assertNotIn("nosat, 1, 1", text)
+
+    def test_compare_scalar_inherits_cube_layout(self):
+        source = self.output / "compare-layout.cpp"
+        modes = ("EQ", "NE", "LT", "GT", "LE", "GE")
+        source.write_text("#include <common/pto_tileop.hpp>\nusing namespace pto;\n" +
+                          "".join(
+            f'extern "C" void compare_m{rows}_{mode}(VecTileM{rows}<int32_t, '
+            f'{rows}, 8> &src, int32_t threshold) {{\n'
+            f'  auto pred = predicate::compare_scalar<CmpMode::{mode}>(src, threshold);\n'
+            '  asm volatile("" : : "Tr"(predicate::detail::atomic_tstore_carrier(pred)));\n'
+            '}\n'
+            for rows in (16, 32) for mode in modes))
+        obj = self.output / "compare-layout.o"
+        result = subprocess.run(self.flags + ["-c", str(source), "-o", str(obj)],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        text = subprocess.check_output([
+            str(CXX.parent / "llvm-objdump"), "-d",
+            "--disassembler-options=no-tile-macros", str(obj)], text=True)
+        parts = re.split(r"(?m)^[0-9a-f]+ <([^>]+)>:[ \t]*$", text)
+        functions = dict(zip(parts[1::2], parts[2::2]))
+        for rows in (16, 32):
+            for mode in modes:
+                with self.subTest(rows=rows, mode=mode):
+                    # The disassembler may omit EQ, the default comparison.
+                    comparison = r"(?:, EQ)?" if mode == "EQ" else f", {mode}"
+                    self.assertRegex(
+                        functions[f"compare_m{rows}_{mode}"],
+                        r"BSTART\.TEPL\s+TCMPS, S32[^\n]*\n"
+                        rf"[^\n]*B\.DATR\s+NORM\.normal, Zero{comparison}[^\S\n]*\n",
+                    )
+
+    def test_hosted_atomic_add_values(self):
+        model = os.environ.get("LINX_GFRUN")
+        worker = os.environ.get("LINX_GROUP_WORKER")
+        if not model or not worker:
+            self.skipTest("set LINX_GFRUN and LINX_GROUP_WORKER (group_worker.c)")
+        target_flags = [
+            "--target=linx64v5-unknown-linux-musl", "--sysroot", str(SYSROOT),
+            "-mcpu=janus", "-O2", "-ffreestanding", "-fno-builtin",
+            "-fno-stack-protector",
+        ]
+        adapter_obj, worker_obj, case_obj, elf = (
+            self.output / name for name in
+            ("adapter.o", "group-worker.o", "atomic-values.o", "atomic-values.elf")
+        )
+
+        def run(argv, timeout=90):
+            result = subprocess.run(argv, cwd=self.output, text=True,
+                                    capture_output=True, timeout=timeout)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            return result.stdout
+
+        for source, obj in (
+            (ROOT / "test/common/gfrun_runtime_adapter.c", adapter_obj),
+            (Path(worker).resolve(), worker_obj),
+        ):
+            run([str(CXX.with_name("clang")), *target_flags,
+                 "-mlinx-runtime-intra-abi", "-I" + str(ROOT / "include"),
+                 "-c", str(source), "-o", str(obj)])
+        source = ROOT / "test/tileop_api/src/PredicateAtomicAddRuntime.cpp"
+        run(self.flags + target_flags + ["-c", str(source), "-o", str(case_obj)])
+        run([str(CXX.with_name("ld.lld")), "-m", "elf64llinxv5", "-e", "_start",
+             "-o", str(elf), *map(str, (adapter_obj, worker_obj, case_obj))])
+        symbols = run([str(CXX.with_name("llvm-nm")), str(elf)])
+        symbol = re.search(r"(?m)^([0-9a-f]+)\s+\w\s+observed$", symbols)
+        self.assertIsNotNone(symbol, symbols)
+        dump = self.output / "atomic-values.bin"
+        log = run([str(Path(model).resolve()), "-f", str(elf), "-s",
+                   "softcore.multiThreadNum=4", "--dump-memory",
+                   f"0x{symbol[1]}:2048:{dump}"])
+        self.assertRegex(log, r"hosted_common_entry_v1 formal_End=1 formal_Abort=0 status=0")
+        normal = (10,) + (0,) * 255
+        inverted = (0, 400) + (0,) * 254
+        self.assertEqual(struct.unpack("<512i", dump.read_bytes()), normal + inverted)
 
     def test_cooperative_cube_shared_publishes_valid_shape(self):
         source = self.output / "cube-shared-valid.cpp"
