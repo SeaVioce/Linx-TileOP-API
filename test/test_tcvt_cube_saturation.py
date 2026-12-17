@@ -75,7 +75,7 @@ class TileSaturation(unittest.TestCase):
         build = self.compile(
             '-DPTO_SATURATION_RUNTIME',
             f'-DPTO_RUNTIME_{operation.upper()}', '-ffreestanding', '-fno-builtin',
-            '-fno-exceptions', '-mlinx-runtime-intra-abi', '-ffunction-sections',
+            '-fno-exceptions', '-ffunction-sections',
             '-c', str(SOURCE), '-o', str(obj))
         self.assertEqual(build.returncode, 0, build.stdout)
         layout.write_text("""PHDRS { text PT_LOAD FLAGS(5); data PT_LOAD FLAGS(6); }
